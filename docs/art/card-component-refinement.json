@@ -1,0 +1,5567 @@
+{
+  "date": "2026-11-10",
+  "status": "比較制作完了・遼の採否待ち。効果欄V7のみ今回正式採用。",
+  "figma": {
+    "fileKey": "gUZsXbWb8OvKxjAbhdLxCs",
+    "page": "120:131",
+    "entry": "434:12506",
+    "ringReview": "431:11988",
+    "effectLayoutReview": "431:12222",
+    "costReview": "431:12433",
+    "paperBlendReview": "430:11878",
+    "placementReview": "431:12548"
+  },
+  "approved": {
+    "cardSize": [
+      590,
+      860
+    ],
+    "outline": 10,
+    "effectPanel": "398:6133",
+    "statGold": "V5",
+    "statShadow": "V5"
+  },
+  "scope": [
+    "効果シンボルの金リング",
+    "効果1〜4個の配置",
+    "コスト金属化と非金属比較",
+    "型番書体・座標の保持",
+    "バイオーム紙マスク8種類の部品化",
+    "現状整数配置と改善配置の比較"
+  ],
+  "ring": {
+    "status": "未決・V2候補",
+    "file": "materials/frames/effects/EFFECT_RING_GOLD_V002.png",
+    "tool": "built-in image_gen",
+    "materialReference": "materials/frames/stats/STAT_ATTACK_EMPTY_V005.png",
+    "method": "白い効果図案を変更せず、金リングだけ差し替える。生成PNG本来alphaを維持。Figma CROPで透明余白を整理。",
+    "prompt": "Use case: precise-object-edit / supporting material reference. Create ONE perfectly circular thin antique gold metal ring for a BIOLOGUE card effect symbol. Reference image is MATERIAL AND COLOR ONLY, not the hexagonal shape. Ring outer diameter fills 88 percent of square canvas, center is fully transparent and outside fully transparent. Broadly slim double concentric raised gold rails with narrow dark recessed seam, total radial rim thickness about 3.5 percent of diameter, comparable to thin original effect icon ring. Warm bright ochre old gold, exact granular worn gold tonality of reference V5 stat frame, subtle irregular patina and minute scratches, coherent upper-left light, restrained dark inner bevel. Not shiny plastic, not smooth flat gradient, not excessively black, not dull desaturated brass. Perfect front view circular symmetric geometry, no perspective. No backing disk, no paper interior, no digits, no emblems, no words, no jewels, no rivets, no ground shadow. One ring only centered, generous fully transparent margin preserving every gold edge and shallow attached bevel. Production reusable bitmap with alpha.",
+    "size": [
+      108,
+      108
+    ],
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "imageHash": "61fa0cb66461da8ff0932ddb1b5c77d3a78c1ada",
+    "crop": [
+      [
+        0.9,
+        0,
+        0.05
+      ],
+      [
+        0,
+        0.9,
+        0.05
+      ]
+    ],
+    "component": "431:11991",
+    "effectComponents": [
+      {
+        "component": "431:11998",
+        "name": "Effect=Taunt / Gold Ring V2 CANDIDATE",
+        "review": "431:12003"
+      },
+      {
+        "component": "431:12009",
+        "name": "Effect=Nature Blessings / Gold Ring V2 CANDIDATE",
+        "review": "431:12014"
+      },
+      {
+        "component": "431:12020",
+        "name": "Effect=Swarm / Gold Ring V2 CANDIDATE",
+        "review": "431:12025"
+      },
+      {
+        "component": "431:12031",
+        "name": "Effect=Hunt / Gold Ring V2 CANDIDATE",
+        "review": "431:12036"
+      },
+      {
+        "component": "431:12042",
+        "name": "Effect=Flying / Gold Ring V2 CANDIDATE",
+        "review": "431:12047"
+      },
+      {
+        "component": "431:12053",
+        "name": "Effect=Reach / Gold Ring V2 CANDIDATE",
+        "review": "431:12058"
+      },
+      {
+        "component": "431:12064",
+        "name": "Effect=Hidden / Gold Ring V2 CANDIDATE",
+        "review": "431:12069"
+      },
+      {
+        "component": "431:12075",
+        "name": "Effect=Hardshell / Gold Ring V2 CANDIDATE",
+        "review": "431:12090"
+      },
+      {
+        "component": "431:12100",
+        "name": "Effect=Penetration / Gold Ring V2 CANDIDATE",
+        "review": "431:12110"
+      },
+      {
+        "component": "431:12119",
+        "name": "Effect=First Strike / Gold Ring V2 CANDIDATE",
+        "review": "431:12129"
+      },
+      {
+        "component": "431:12138",
+        "name": "Effect=Poison / Gold Ring V2 CANDIDATE",
+        "review": "431:12150"
+      },
+      {
+        "component": "431:12159",
+        "name": "Effect=Websnare / Gold Ring V2 CANDIDATE",
+        "review": "431:12171"
+      },
+      {
+        "component": "431:12180",
+        "name": "Effect=Spawn / Gold Ring V2 CANDIDATE",
+        "review": "431:12190"
+      },
+      {
+        "component": "431:12199",
+        "name": "Effect=Parasitism / Gold Ring V2 CANDIDATE",
+        "review": "431:12213"
+      },
+      {
+        "component": "433:12464",
+        "name": "BIOLOGUE / Effect / E_BSC_001 Ambush / Gold V2 CANDIDATE",
+        "review": "433:12470"
+      },
+      {
+        "component": "433:12477",
+        "name": "BIOLOGUE / Effect / E_BSC_003 Metamorphosis / Gold V2 CANDIDATE",
+        "review": "433:12483"
+      },
+      {
+        "component": "433:12490",
+        "name": "BIOLOGUE / Effect / E_BSC_006 Leap / Gold V2 CANDIDATE",
+        "review": "433:12496"
+      },
+      {
+        "component": "433:12503",
+        "name": "BIOLOGUE / Effect / E_BSC_009 Alert / Gold V2 CANDIDATE",
+        "review": "433:12509"
+      },
+      {
+        "component": "433:12516",
+        "name": "BIOLOGUE / Effect / E_BSC_012 Humus Gift / Gold V2 CANDIDATE",
+        "review": "433:12522"
+      },
+      {
+        "component": "433:12529",
+        "name": "BIOLOGUE / Effect / E_BSC_013 Immutable / Gold V2 CANDIDATE",
+        "review": "433:12535"
+      },
+      {
+        "component": "433:12542",
+        "name": "BIOLOGUE / Effect / E_BSC_014 Symbiosis / Gold V2 CANDIDATE",
+        "review": "433:12548"
+      }
+    ],
+    "inventory": {
+      "BSC": 14,
+      "A01": 7,
+      "total": 21
+    },
+    "whiteArt": "元部品/素材を再利用。既存の黒背景は輝度マスクで透明化。図案そのものは描き直さない。"
+  },
+  "fixedHeaderAndId": {
+    "name": {
+      "text": "Wolf",
+      "font": "Tinos Regular",
+      "size": 51.099998474121094,
+      "xy": [
+        146,
+        34
+      ]
+    },
+    "role": {
+      "text": "Predator",
+      "font": "Tinos Regular",
+      "size": 23.163970947265625,
+      "xy": [
+        148,
+        89
+      ]
+    },
+    "tribe": {
+      "xy": [
+        467,
+        37
+      ],
+      "size": [
+        83.1177749633789,
+        83.1177749633789
+      ],
+      "note": "種族名は文章では獣族等、〇〇族と表記。図案は現行を保持。"
+    },
+    "serial": {
+      "text": "B08",
+      "font": "Tinos Regular",
+      "size": 23.163970947265625,
+      "xy": [
+        491,
+        800
+      ],
+      "box": [
+        98.78752899169922,
+        26.570436477661133
+      ],
+      "note": "原本実測値を保持。書体・太さ・位置は遼が完了扱いと決定。"
+    },
+    "status": "確定：遼が2026-11-10に完了扱いを明示。Wolf原本の位置・書体を共通基準として維持。"
+  },
+  "notChanged": [
+    "ゲームの効果計算",
+    "app素材/コード",
+    "BCE仮B07/B09/蝶",
+    "マップ用の種類図案"
+  ],
+  "effectLayouts": {
+    "status": "仮置き・未採用",
+    "frameSize": [
+      516,
+      286.2139892578125
+    ],
+    "source": "398:6133",
+    "sourceScaling": "516/515.3164672851562, uniform; no text or icon stretching",
+    "patterns": [
+      {
+        "count": 1,
+        "component": "431:12225",
+        "size": 108,
+        "x": [
+          204
+        ],
+        "y": 96
+      },
+      {
+        "count": 2,
+        "component": "431:12245",
+        "size": 108,
+        "x": [
+          132,
+          276
+        ],
+        "y": 96
+      },
+      {
+        "count": 3,
+        "component": "431:12275",
+        "size": 108,
+        "x": [
+          72,
+          204,
+          336
+        ],
+        "y": 96
+      },
+      {
+        "count": 4,
+        "component": "431:12321",
+        "size": 88,
+        "x": [
+          55,
+          161,
+          267,
+          373
+        ],
+        "y": 106
+      }
+    ],
+    "alternative": {
+      "component": "431:12377",
+      "size": 72,
+      "x": [
+        174,
+        270
+      ],
+      "y": [
+        70,
+        148
+      ]
+    },
+    "recommendation": "1〜3個108px、4個88pxの横一列。",
+    "disclaimer": "図案の組み合わせは配置説明。カードルールを変更しない。"
+  },
+  "cost": {
+    "status": "仮置き・未採用",
+    "component": "431:12436",
+    "size": [
+      109.00689697265625,
+      109.00689697265625
+    ],
+    "original": "401:7052",
+    "base": "原本コスト3の紙色と数字の画素を保持",
+    "outerRing": [
+      10,
+      10,
+      89,
+      89
+    ],
+    "innerRing": [
+      18,
+      18,
+      73,
+      73
+    ],
+    "ringComponent": "431:11991",
+    "review": "431:12433",
+    "limitation": "今回の外観比較はコスト3で制作。数字差替え共通部品化と他コストへの展開は採用後。"
+  },
+  "paperBlend": {
+    "status": "既存方式を整理・今回の採用は未決",
+    "review": "430:11878",
+    "source": "343:2994",
+    "components": [
+      {
+        "id": "430:11883",
+        "w": 590,
+        "h": 860,
+        "masks": 2
+      },
+      {
+        "id": "430:11913",
+        "w": 590,
+        "h": 860,
+        "masks": 2
+      },
+      {
+        "id": "430:11943",
+        "w": 590,
+        "h": 860,
+        "masks": 2
+      },
+      {
+        "id": "430:11973",
+        "w": 590,
+        "h": 860,
+        "masks": 2
+      },
+      {
+        "id": "430:12003",
+        "w": 590,
+        "h": 860,
+        "masks": 2
+      },
+      {
+        "id": "430:12033",
+        "w": 590,
+        "h": 860,
+        "masks": 2
+      },
+      {
+        "id": "430:12063",
+        "w": 590,
+        "h": 860,
+        "masks": 2
+      },
+      {
+        "id": "430:12093",
+        "w": 590,
+        "h": 860,
+        "masks": 2
+      }
+    ],
+    "size": [
+      590,
+      860
+    ],
+    "sourceAlphaHashes": [
+      "de8c86410881745cfd18a53e3755282731a58577",
+      "4887e5c716c145600ff3859cebc27af98ffd4e75"
+    ],
+    "sourceFile": "archive/2026-09-29_pre-vscode/カードFigma素材フォルダ/ChatGPT_Image_2026年5月15日_04_54_10-removebg-preview.png",
+    "method": "正方形画の上へ、既存粒状alphaと旧外周alphaで各背景と同じ内紙のIMAGE CROPを表示する2マスク構造を重ねる。絵自体を丸く切らない。",
+    "paperBounds": [
+      9,
+      9,
+      572,
+      842
+    ],
+    "grainBounds": [
+      37.34217071533203,
+      117.48001098632812,
+      515.6759643554688,
+      521.4269409179688
+    ],
+    "sourceHashToFileNote": "粒状alphaの元PNGはSHA1一致。旧外周alphaの元ファイルは未特定。",
+    "output": "Figmaの編集可能な8独立部品、単体8例＋装着8例。PNG書き出しは未実施。"
+  },
+  "placement": {
+    "status": "仮置き・遼採否待ち",
+    "cards": [
+      {
+        "id": "431:12551",
+        "plain": true,
+        "proposed": false
+      },
+      {
+        "id": "431:12636",
+        "plain": true,
+        "proposed": true
+      },
+      {
+        "id": "431:12734",
+        "plain": false,
+        "proposed": false
+      },
+      {
+        "id": "431:12815",
+        "plain": false,
+        "proposed": true
+      }
+    ],
+    "current": "元の整数化配置。新採用の金V5・影V5を現行寸法111.3x159 /107.45x153.5で使用。",
+    "proposed": {
+      "attack": [
+        35,
+        572,
+        112,
+        160
+      ],
+      "health": [
+        443,
+        572,
+        112,
+        160
+      ],
+      "effectPanel": [
+        37,
+        574,
+        516,
+        286.2139892578125
+      ],
+      "singleEffect": [
+        241,
+        670,
+        108,
+        108
+      ]
+    },
+    "fixed": {
+      "name": [
+        146,
+        34
+      ],
+      "role": [
+        148,
+        89
+      ],
+      "tribe": [
+        467,
+        37
+      ],
+      "serial": [
+        491,
+        800
+      ]
+    },
+    "layerOrder": [
+      "背景9px",
+      "正方形イラスト",
+      "粒状紙縁/外紙マスク",
+      "効果欄V7＋効果図案",
+      "名前/役割/型番/種族",
+      "攻撃・体力V5＋影V5",
+      "コスト"
+    ],
+    "integerPolicy": "X/Yは整数。フォントサイズ・原本の比率・部品内部可視中心は維持。590x860カードは伸ばさない。"
+  },
+  "validation": {
+    "date": "2026-11-10",
+    "parentVisualQA": "PASS:金リング21、効果配置5、コスト2、配置4、紙単体8/装着8、数値126。重ね順/内円/下辺余白修正後に再確認。",
+    "structuralErrors": [],
+    "assembledSets": [
+      {
+        "id": "405:10031",
+        "count": 21
+      },
+      {
+        "id": "405:10402",
+        "count": 21
+      },
+      {
+        "id": "405:10805",
+        "count": 21
+      },
+      {
+        "id": "405:11208",
+        "count": 21
+      },
+      {
+        "id": "405:11611",
+        "count": 21
+      },
+      {
+        "id": "405:12014",
+        "count": 21
+      }
+    ],
+    "linkedBadges": 126,
+    "cardTexts": [
+      {
+        "id": "431:12551",
+        "width": 590,
+        "height": 860,
+        "text": [
+          {
+            "id": "431:12561",
+            "text": "Wolf",
+            "x": 146,
+            "y": 34,
+            "size": 51.099998474121094,
+            "font": {
+              "family": "Tinos",
+              "style": "Regular"
+            }
+          },
+          {
+            "id": "431:12562",
+            "text": "Predator",
+            "x": 148,
+            "y": 89,
+            "size": 23.163970947265625,
+            "font": {
+              "family": "Tinos",
+              "style": "Regular"
+            }
+          },
+          {
+            "id": "431:12563",
+            "text": "B08",
+            "x": 491,
+            "y": 800,
+            "size": 23.163970947265625,
+            "font": {
+              "family": "Tinos",
+              "style": "Regular"
+            }
+          }
+        ]
+      },
+      {
+        "id": "431:12636",
+        "width": 590,
+        "height": 860,
+        "text": [
+          {
+            "id": "431:12646",
+            "text": "Wolf",
+            "x": 146,
+            "y": 34,
+            "size": 51.099998474121094,
+            "font": {
+              "family": "Tinos",
+              "style": "Regular"
+            }
+          },
+          {
+            "id": "431:12647",
+            "text": "Predator",
+            "x": 148,
+            "y": 89,
+            "size": 23.163970947265625,
+            "font": {
+              "family": "Tinos",
+              "style": "Regular"
+            }
+          },
+          {
+            "id": "431:12648",
+            "text": "B08",
+            "x": 491,
+            "y": 800,
+            "size": 23.163970947265625,
+            "font": {
+              "family": "Tinos",
+              "style": "Regular"
+            }
+          }
+        ]
+      },
+      {
+        "id": "431:12734",
+        "width": 590,
+        "height": 860,
+        "text": [
+          {
+            "id": "431:12744",
+            "text": "Wolf",
+            "x": 146,
+            "y": 34,
+            "size": 51.099998474121094,
+            "font": {
+              "family": "Tinos",
+              "style": "Regular"
+            }
+          },
+          {
+            "id": "431:12745",
+            "text": "Predator",
+            "x": 148,
+            "y": 89,
+            "size": 23.163970947265625,
+            "font": {
+              "family": "Tinos",
+              "style": "Regular"
+            }
+          },
+          {
+            "id": "431:12746",
+            "text": "B08",
+            "x": 491,
+            "y": 800,
+            "size": 23.163970947265625,
+            "font": {
+              "family": "Tinos",
+              "style": "Regular"
+            }
+          }
+        ]
+      },
+      {
+        "id": "431:12815",
+        "width": 590,
+        "height": 860,
+        "text": [
+          {
+            "id": "431:12825",
+            "text": "Wolf",
+            "x": 146,
+            "y": 34,
+            "size": 51.099998474121094,
+            "font": {
+              "family": "Tinos",
+              "style": "Regular"
+            }
+          },
+          {
+            "id": "431:12826",
+            "text": "Predator",
+            "x": 148,
+            "y": 89,
+            "size": 23.163970947265625,
+            "font": {
+              "family": "Tinos",
+              "style": "Regular"
+            }
+          },
+          {
+            "id": "431:12827",
+            "text": "B08",
+            "x": 491,
+            "y": 800,
+            "size": 23.163970947265625,
+            "font": {
+              "family": "Tinos",
+              "style": "Regular"
+            }
+          }
+        ]
+      }
+    ],
+    "notTested": [
+      "ゲーム組込み",
+      "実機性能",
+      "印刷"
+    ]
+  },
+  "revisionV2": {
+    "date": "2026-11-10",
+    "status": "比較制作・親構造/画像監査完了。横一列のみ確定、他は遼の採否待ち。",
+    "decisions": {
+      "effectDirection": "確定：横一列",
+      "otherNewAssets": "未決：今回の新素材・サイズ・最終配置は比較候補"
+    },
+    "figma": {
+      "page": "120:131",
+      "biomeReview": "453:12506",
+      "ringReview": "454:14129",
+      "costReview": "455:14304",
+      "placementDiagram": "458:14657"
+    },
+    "biomeBlend": {
+      "review": "453:12506",
+      "completeCards": {
+        "withoutGlow": 8,
+        "withGlow": 8,
+        "total": 16
+      },
+      "paperOnlyExamples": 8,
+      "mainComponents": {
+        "normal": 8,
+        "glow": 8,
+        "total": 16
+      },
+      "cardSource": "335:2210",
+      "values": "旧見本の表示比較値を再利用。現行ゲームの数値変更ではない。",
+      "photoBounds": [
+        37,
+        108,
+        516,
+        516
+      ],
+      "alphaFadeEachEdge": 51.6,
+      "grainMaskHash": "de8c86410881745cfd18a53e3755282731a58577",
+      "paper": "背景と同じ紙面CROPを使用",
+      "unusedOuterMaskHash": "4887e5c716c145600ff3859cebc27af98ffd4e75",
+      "reason": "下部の余計な透明の抜きを除去",
+      "environmentVariation": "少数のネイティブの縁パーツ。動物画像の生成なし。",
+      "assemblyNodes": [
+        {
+          "biome": "BASIC｜比較列",
+          "card": "453:12631",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:676",
+            "BIOLOGUE / Photo Fringe V2 / BASIC": "453:12513",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9694",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10081",
+            "Cost V3 / 3": "455:14252",
+            "Effect=Hunt / Gold Ring V3 Single Rim CANDIDATE": "454:13966"
+          }
+        },
+        {
+          "biome": "BASIC｜比較列",
+          "card": "453:12719",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:676",
+            "BIOLOGUE / Photo Fringe V2 Glow / BASIC": "453:12550",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9694",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10081",
+            "Cost V3 / 3": "455:14252",
+            "Effect=Hunt / Gold Ring V3 Single Rim CANDIDATE": "454:13966"
+          }
+        },
+        {
+          "biome": "MICROCOSM｜比較列",
+          "card": "453:12930",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:678",
+            "BIOLOGUE / Photo Fringe V2 / MICROCOSM": "453:12812",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9678",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10065",
+            "Cost V3 / 3": "455:14252"
+          }
+        },
+        {
+          "biome": "MICROCOSM｜比較列",
+          "card": "453:13016",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:678",
+            "BIOLOGUE / Photo Fringe V2 Glow / MICROCOSM": "453:12849",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9678",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10065",
+            "Cost V3 / 3": "455:14252"
+          }
+        },
+        {
+          "biome": "PLAINS｜比較列",
+          "card": "453:13225",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:680",
+            "BIOLOGUE / Photo Fringe V2 / PLAINS": "453:13107",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9694",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10081",
+            "Cost V3 / 2": "455:14230"
+          }
+        },
+        {
+          "biome": "PLAINS｜比較列",
+          "card": "453:13311",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:680",
+            "BIOLOGUE / Photo Fringe V2 Glow / PLAINS": "453:13144",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9694",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10081",
+            "Cost V3 / 2": "455:14230"
+          }
+        },
+        {
+          "biome": "FOREST｜比較列",
+          "card": "453:13520",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:682",
+            "BIOLOGUE / Photo Fringe V2 / FOREST": "453:13402",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9758",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10081",
+            "Cost V3 / 4": "455:14274"
+          }
+        },
+        {
+          "biome": "FOREST｜比較列",
+          "card": "453:13606",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:682",
+            "BIOLOGUE / Photo Fringe V2 Glow / FOREST": "453:13439",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9758",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10081",
+            "Cost V3 / 4": "455:14274"
+          }
+        },
+        {
+          "biome": "OCEAN｜比較列",
+          "card": "453:13815",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:684",
+            "BIOLOGUE / Photo Fringe V2 / OCEAN": "453:13697",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9742",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10161",
+            "Cost V3 / 5": "455:14296"
+          }
+        },
+        {
+          "biome": "OCEAN｜比較列",
+          "card": "453:13901",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:684",
+            "BIOLOGUE / Photo Fringe V2 Glow / OCEAN": "453:13734",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9742",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10161",
+            "Cost V3 / 5": "455:14296"
+          }
+        },
+        {
+          "biome": "DRYLANDS｜比較列",
+          "card": "453:14110",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:686",
+            "BIOLOGUE / Photo Fringe V2 / DRYLANDS": "453:13992",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9742",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10129",
+            "Cost V3 / 5": "455:14296"
+          }
+        },
+        {
+          "biome": "DRYLANDS｜比較列",
+          "card": "453:14196",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:686",
+            "BIOLOGUE / Photo Fringe V2 Glow / DRYLANDS": "453:14029",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9742",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10129",
+            "Cost V3 / 5": "455:14296"
+          }
+        },
+        {
+          "biome": "COLDLANDS｜比較列",
+          "card": "453:14405",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:688",
+            "BIOLOGUE / Photo Fringe V2 / COLDLANDS": "453:14287",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9710",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10113",
+            "Cost V3 / 4": "455:14274"
+          }
+        },
+        {
+          "biome": "COLDLANDS｜比較列",
+          "card": "453:14491",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:688",
+            "BIOLOGUE / Photo Fringe V2 Glow / COLDLANDS": "453:14324",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9710",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10113",
+            "Cost V3 / 4": "455:14274"
+          }
+        },
+        {
+          "biome": "ABYSS｜比較列",
+          "card": "453:14700",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:690",
+            "BIOLOGUE / Photo Fringe V2 / ABYSS": "453:14582",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9710",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10065",
+            "Cost V3 / 3": "455:14252"
+          }
+        },
+        {
+          "biome": "ABYSS｜比較列",
+          "card": "453:14786",
+          "parts": {
+            "BIOLOGUE / Card Background / 9px CONFIRMED": "237:690",
+            "BIOLOGUE / Photo Fringe V2 Glow / ABYSS": "453:14619",
+            "BIOLOGUE / Effect Panel / V7 CONFIRMED": "398:6133",
+            "BIOLOGUE / Stat Badge 0–20 / Attack / Normal": "405:9710",
+            "BIOLOGUE / Stat Badge 0–20 / Health / Normal": "405:10065",
+            "Cost V3 / 3": "455:14252"
+          }
+        }
+      ],
+      "glowCorrection": "粒状光の外周にも左右/上下12%のalphaフェードをかけ、発光上端の直線を除去。元の粒状マスクは保持。"
+    },
+    "ringV3": {
+      "status": "未決・比較候補",
+      "component": "454:13946",
+      "review": "454:14129",
+      "design": "外側の太めの輪郭線1本",
+      "whiteArtCount": 21,
+      "whiteArt": "元図案を維持",
+      "file": "materials/frames/effects/EFFECT_RING_GOLD_V003.png",
+      "hash": "2fb07f25666f5f027c43148c67d790f9fae55f51",
+      "tool": "built-in image_gen",
+      "reference": "materials/frames/stats/STAT_ATTACK_EMPTY_V005.png",
+      "generatedContent": "色・質感参照によるリングのみ。数字・生物なし。",
+      "prompt": "Use case: precise-object-edit. Generate ONE circular antique-gold metal ring, using the attached BIOLOGUE V5 stat frame ONLY as material/color reference. Perfect frontal circle centered in square canvas. ONE broad raised gold rim, NOT two parallel concentric rails, no second inner decorative ring. Outer diameter 88% canvas, radial rim thickness 4% outer diameter. Worn granular warm golden metal with organic patina, rich shallow bevel, upper-left lighting. Match reference gold, not desaturated. Ring inside and outside completely transparent. No disk, numbers, symbols, rivets, words, ground shadow. Single reusable asset with genuine alpha, generous transparent margin.",
+      "crop": [
+        [
+          0.88,
+          0,
+          0.06
+        ],
+        [
+          0,
+          0.88,
+          0.06
+        ]
+      ],
+      "effectComponents": [
+        {
+          "source": "431:11998",
+          "component": "454:13948",
+          "jp": "挑発",
+          "en": "Taunt",
+          "ringCount": 1,
+          "review": "454:14134"
+        },
+        {
+          "source": "431:12009",
+          "component": "454:13954",
+          "jp": "自然の恵み",
+          "en": "Nature Blessings",
+          "ringCount": 1,
+          "review": "454:14142"
+        },
+        {
+          "source": "431:12020",
+          "component": "454:13960",
+          "jp": "群れ",
+          "en": "Swarm",
+          "ringCount": 1,
+          "review": "454:14150"
+        },
+        {
+          "source": "431:12031",
+          "component": "454:13966",
+          "jp": "狩り",
+          "en": "Hunt",
+          "ringCount": 1,
+          "review": "454:14158"
+        },
+        {
+          "source": "431:12042",
+          "component": "454:13972",
+          "jp": "飛翔",
+          "en": "Flying",
+          "ringCount": 1,
+          "review": "454:14166"
+        },
+        {
+          "source": "431:12053",
+          "component": "454:13978",
+          "jp": "対空",
+          "en": "Reach",
+          "ringCount": 1,
+          "review": "454:14174"
+        },
+        {
+          "source": "431:12064",
+          "component": "454:13984",
+          "jp": "潜伏",
+          "en": "Hidden",
+          "ringCount": 1,
+          "review": "454:14182"
+        },
+        {
+          "source": "431:12075",
+          "component": "454:13990",
+          "jp": "硬い殻",
+          "en": "Hardshell",
+          "ringCount": 1,
+          "review": "454:14190"
+        },
+        {
+          "source": "431:12100",
+          "component": "454:14006",
+          "jp": "貫通",
+          "en": "Penetration",
+          "ringCount": 1,
+          "review": "454:14202"
+        },
+        {
+          "source": "431:12119",
+          "component": "454:14017",
+          "jp": "先制",
+          "en": "First Strike",
+          "ringCount": 1,
+          "review": "454:14213"
+        },
+        {
+          "source": "431:12138",
+          "component": "454:14028",
+          "jp": "毒",
+          "en": "Poison",
+          "ringCount": 1,
+          "review": "454:14224"
+        },
+        {
+          "source": "431:12159",
+          "component": "454:14041",
+          "jp": "巣張り",
+          "en": "Websnare",
+          "ringCount": 1,
+          "review": "454:14235"
+        },
+        {
+          "source": "431:12180",
+          "component": "454:14054",
+          "jp": "産卵",
+          "en": "Spawn",
+          "ringCount": 1,
+          "review": "454:14246"
+        },
+        {
+          "source": "431:12199",
+          "component": "454:14065",
+          "jp": "寄生",
+          "en": "Parasitism",
+          "ringCount": 1,
+          "review": "454:14257"
+        },
+        {
+          "source": "433:12464",
+          "component": "454:14080",
+          "jp": "奇襲",
+          "en": "E_BSC_001 Ambush",
+          "ringCount": 1,
+          "review": "454:14268"
+        },
+        {
+          "source": "433:12477",
+          "component": "454:14087",
+          "jp": "変態",
+          "en": "E_BSC_003 Metamorphosis",
+          "ringCount": 1,
+          "review": "454:14277"
+        },
+        {
+          "source": "433:12490",
+          "component": "454:14094",
+          "jp": "跳躍",
+          "en": "E_BSC_006 Leap",
+          "ringCount": 1,
+          "review": "454:14286"
+        },
+        {
+          "source": "433:12503",
+          "component": "454:14101",
+          "jp": "危険察知",
+          "en": "E_BSC_009 Alert",
+          "ringCount": 1,
+          "review": "454:14295"
+        },
+        {
+          "source": "433:12516",
+          "component": "454:14108",
+          "jp": "腐土の贈り物",
+          "en": "E_BSC_012 Humus Gift",
+          "ringCount": 1,
+          "review": "454:14304"
+        },
+        {
+          "source": "433:12529",
+          "component": "454:14115",
+          "jp": "不変",
+          "en": "E_BSC_013 Immutable",
+          "ringCount": 1,
+          "review": "454:14313"
+        },
+        {
+          "source": "433:12542",
+          "component": "454:14122",
+          "jp": "共生",
+          "en": "E_BSC_014 Symbiosis",
+          "ringCount": 1,
+          "review": "454:14322"
+        }
+      ]
+    },
+    "singleRowLayouts": {
+      "directionStatus": "確定",
+      "sizeAndPlacementStatus": "仮置き・比較候補",
+      "centerY": 724,
+      "patterns": [
+        {
+          "count": 1,
+          "component": "454:14334",
+          "size": 108,
+          "centerX": [
+            295
+          ]
+        },
+        {
+          "count": 2,
+          "component": "454:14359",
+          "size": 108,
+          "centerX": [
+            223,
+            367
+          ]
+        },
+        {
+          "count": 3,
+          "component": "454:14398",
+          "size": 108,
+          "centerX": [
+            163,
+            295,
+            427
+          ]
+        },
+        {
+          "count": 4,
+          "component": "454:14460",
+          "size": 88,
+          "centerX": [
+            136,
+            242,
+            348,
+            454
+          ]
+        }
+      ],
+      "symmetry": "配置枠と中心の対称。翼など元図案の非対称は保持。"
+    },
+    "costV3": {
+      "status": "未決・比較候補",
+      "review": "455:14304",
+      "emptyMetal": "455:14202",
+      "emptyPlain": "455:14208",
+      "numbers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "variants": [
+        "metal",
+        "plain"
+      ],
+      "prototypeCount": 8,
+      "numeralMethod": "採用字形の実体VECTOR輪郭＋黒グラデーション＋影V5。数字は独立。",
+      "renderingAdjustment": "元白PNGの影・色フィルターが意図どおり描画されなかったため、最終表示は輪郭を利用。",
+      "surfaceFile": "materials/frames/stats/COST_OCHRE_SURFACE_V001.png",
+      "surfaceHash": "4d30f7e008fa2264fa10b7c2de6ee57459c171c4",
+      "tool": "built-in image_gen",
+      "reference": "materials/frames/stats/STAT_ATTACK_EMPTY_V005.png",
+      "generatedContent": "数字・生物なしの黄土色の面。旧素材保持。",
+      "prompt": "Use case: style-transfer. Generate one blank perfectly circular ochre medallion inset SURFACE only, using reference BIOLOGUE stat frame as material reference for dense aged fibrous grain, minute scratches and weight. This is cost token backing, not old flat paper: muted warm yellow ochre (#B99651), subtle tactile matte ancient mineral/leather-like surface matching the inset material family in reference. No red or green. Slight shallow recessed edge shading but no gold ring; rim supplied separately in Figma. Single frontal circular disk diameter88 percent canvas, genuine transparent outside. No digits, no text, no emblem, no border, no standalone cast shadow. Nearly flat frontal texture with restrained light upper-left; no shiny plastic, no smooth flat digital gradient.",
+      "size": [
+        109,
+        109
+      ],
+      "numeralSlot": [
+        17.1,
+        13.7,
+        74.8,
+        81.6
+      ],
+      "numberComponents": {
+        "2": "455:14216",
+        "3": "455:14238",
+        "4": "455:14260",
+        "5": "455:14282"
+      }
+    },
+    "placementDiagram": {
+      "review": "458:14657",
+      "cards": [
+        "旧配置",
+        "新配置",
+        "色のみ"
+      ],
+      "photo": [
+        37,
+        108,
+        516,
+        516
+      ],
+      "photoAndPanelHorizontalEdges": [
+        37,
+        553
+      ],
+      "attack": [
+        35,
+        572,
+        112,
+        160
+      ],
+      "health": [
+        443,
+        572,
+        112,
+        160
+      ],
+      "statOuterEdges": [
+        35,
+        555
+      ],
+      "protrusionEachSide": 2,
+      "statCenters": [
+        91,
+        499
+      ],
+      "cardCenterX": 295,
+      "distanceFromCenterEach": 204,
+      "symmetryLimit": "図案の形・金属光の微細な凹凸まで完全鏡像ではない。",
+      "statOuterVertices": [
+        [
+          56,
+          0
+        ],
+        [
+          112,
+          40
+        ],
+        [
+          112,
+          120
+        ],
+        [
+          56,
+          160
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          40
+        ]
+      ]
+    },
+    "preserved": [
+      "既存画像",
+      "フォント",
+      "元のサイズ",
+      "原本",
+      "旧比較",
+      "ゲーム",
+      "07ページ"
+    ],
+    "validation": {
+      "parentVisualQA": "PASS：8バイオームの16完成見本/紙8単体、21リング/4配置、独立コスト/Wolf比較、寸法図。発光上端・黒数字・図面下地・数字確認用下地を修正後再確認。採用判断とは分離。",
+      "notPerformed": [
+        "正本への採用",
+        "確定ライブラリへの登録",
+        "ゲーム反映",
+        "実機検証",
+        "印刷検証"
+      ],
+      "structuralErrors": [],
+      "date": "2026-11-10",
+      "structuralCount": {
+        "completeBiomeCards": 16,
+        "effects": 21,
+        "singleRowPatterns": 4,
+        "costVariants": 8
+      }
+    }
+  },
+  "revisionV3": {
+    "date": "2026-11-10",
+    "status": "比較制作済み・遼の採否待ち。横一列のみ確定。",
+    "figma": {
+      "page": "120:131",
+      "review": "466:14905",
+      "baselineWolf": "466:14961",
+      "revisedWolf": "466:14981",
+      "four108InterferenceTest": "466:15108",
+      "four88CandidateWolf": "467:15431",
+      "three108CandidateWolf": "468:15548"
+    },
+    "userFeedback": {
+      "glow": "発光ありを好む。光り方は改善余地あり。",
+      "photo": "516角とマスク後の見かけ幅は好評・維持。"
+    },
+    "costV4": {
+      "numeral": "466:14940",
+      "assembled": "466:14944",
+      "value": 3,
+      "slotBefore": {
+        "size": [
+          74.8,
+          81.6
+        ],
+        "position": [
+          17.1,
+          13.7
+        ]
+      },
+      "slotAfter": {
+        "size": [
+          70.4,
+          76.8
+        ],
+        "position": [
+          19.3,
+          16.1
+        ]
+      },
+      "shrinkPercent": 5.88235294117647,
+      "centerPreserved": true,
+      "shadowStyle": "S:da6028182495c6e9d279a40733ec61711451223a,",
+      "shadow": {
+        "source": "V2",
+        "opacity": 0.85,
+        "offset": [
+          0.7,
+          2.2
+        ],
+        "blur": 1.15
+      },
+      "statShadow": "V5を維持"
+    },
+    "placement": {
+      "photo": {
+        "x": 37,
+        "yBefore": 108,
+        "yAfter": 118,
+        "size": [
+          516,
+          516
+        ]
+      },
+      "fringeDeltaY": 10,
+      "effectPanel": {
+        "x": 37,
+        "yBefore": 574,
+        "yAfter": 564,
+        "size": [
+          516,
+          286.214
+        ]
+      },
+      "attack": {
+        "x": 35,
+        "yBefore": 572,
+        "yAfter": 562,
+        "size": [
+          112,
+          160
+        ]
+      },
+      "health": {
+        "x": 443,
+        "yBefore": 572,
+        "yAfter": 562,
+        "size": [
+          112,
+          160
+        ]
+      },
+      "oneEffect": {
+        "x": 241,
+        "yBefore": 670,
+        "yAfter": 660
+      }
+    },
+    "ringV4": {
+      "component": "466:14908",
+      "source": "454:13946",
+      "method": "V3 PNG alphaをマスクにした中立灰SATURATIONレイヤー18％。形・光沢を維持する低彩度候補。",
+      "effectComponents": [
+        "466:14913",
+        "466:14918",
+        "466:14923",
+        "466:14935"
+      ],
+      "all21Expanded": false
+    },
+    "singleRowLayouts": [
+      {
+        "count": 1,
+        "component": "466:15274",
+        "iconSize": 108,
+        "x": [
+          204
+        ],
+        "y": 96
+      },
+      {
+        "count": 2,
+        "component": "466:15300",
+        "iconSize": 108,
+        "x": [
+          132,
+          276
+        ],
+        "y": 96
+      },
+      {
+        "count": 3,
+        "component": "466:15342",
+        "iconSize": 108,
+        "x": [
+          84,
+          204,
+          324
+        ],
+        "y": 114
+      },
+      {
+        "count": 4,
+        "component": "466:15406",
+        "iconSize": 88,
+        "x": [
+          55,
+          161,
+          267,
+          373
+        ],
+        "y": 134
+      }
+    ],
+    "four108Test": {
+      "panelOnlyFits": true,
+      "iconSize": 108,
+      "gap": 12,
+      "outerMargins": 24,
+      "cardInterference": "攻撃・体力と干渉。検証例を残し4個88px案を提案。"
+    },
+    "preserved": [
+      "採用ライブラリ",
+      "旧版",
+      "写真幅と透明マスク",
+      "発光方式",
+      "ヘッダー",
+      "ID",
+      "攻撃体力の影V5",
+      "ゲーム"
+    ],
+    "validation": {
+      "parentVisualQA": "PASS：最終修正後の全体画像を親が確認",
+      "structuralQA": {
+        "errors": [],
+        "cards": 5,
+        "allCardSizes": [
+          590,
+          860
+        ],
+        "backgroundComponent": "237:676",
+        "fonts": "Tinos",
+        "componentReferences": "PASS",
+        "costShadowV2": "PASS",
+        "fourLayoutsCenterSymmetryMaxError": "<0.001px",
+        "knownInterference": "108px×4は意図した検証例。推奨案のカードとは別。"
+      },
+      "notPerformed": [
+        "8バイオーム展開",
+        "21効果展開",
+        "ゲーム反映",
+        "実機",
+        "印刷"
+      ]
+    },
+    "nextReview": "Wolfのコスト黒3の大きさ・浅い影から1件ずつ採否確認。"
+  },
+  "revisionV4": {
+    "date": "2026-11-10",
+    "status": "比較制作済み・新案の最終採否待ち",
+    "decisions": {
+      "costRing": "1周・V3金色の彩度を変えない",
+      "costNumeralShadow": "V1へ戻す",
+      "saturationTarget": "効果シンボルの金枠だけ",
+      "fourEffectSizing": "小さくする方針を採用",
+      "lowerEffectRow": "不採用",
+      "effectCenterLine": "全個数を同じ中央ライン"
+    },
+    "figma": {
+      "page": "120:131",
+      "review": "475:15658",
+      "position": [
+        26200,
+        40750
+      ],
+      "size": [
+        4300,
+        2400
+      ],
+      "oldLowerRowWolf": "475:15723",
+      "raise40Wolf": "475:15748",
+      "raise48Wolf": "475:15929",
+      "raise48OneEffectWolf": "475:16086"
+    },
+    "cost": {
+      "assembled": "475:15709",
+      "cloneSource": "466:14944",
+      "innerRing": "非表示",
+      "outerRing": "V3金色を維持",
+      "numeral": "475:15705",
+      "numeralSlot": {
+        "size": [
+          70.4,
+          76.8
+        ],
+        "position": [
+          19.3,
+          16.1
+        ]
+      },
+      "shadowStyle": "S:7677b4c1e5611ecc62af88c62425af6cfb82ae02,",
+      "shadowAtMainComponent": {
+        "source": "V1",
+        "opacity": 0.64,
+        "offset": [
+          0.35,
+          1.2
+        ],
+        "blur": 0.8
+      },
+      "statShadow": "V5を維持"
+    },
+    "effectRing": {
+      "component": "475:15661",
+      "cloneSource": "466:14908",
+      "method": "PNG alpha内の中立灰SATURATIONを18％から30％へ",
+      "effectComponents": [
+        "475:15666",
+        "475:15674",
+        "475:15682",
+        "475:15697"
+      ],
+      "all21Expanded": false
+    },
+    "placement": {
+      "cardSize": [
+        590,
+        860
+      ],
+      "photo": {
+        "position": [
+          37,
+          118
+        ],
+        "size": [
+          516,
+          516
+        ]
+      },
+      "fringeDeltaY": 10,
+      "effectPanel": {
+        "position": [
+          37,
+          564
+        ],
+        "width": 516
+      },
+      "stats": {
+        "attackX": 35,
+        "healthX": 443,
+        "size": [
+          112,
+          160
+        ],
+        "oldY": 562,
+        "raise40Y": 522,
+        "raise48Y": 514
+      },
+      "effectCenterCardY": 714,
+      "effectCenterPanelY": 150
+    },
+    "singleRowLayouts": [
+      {
+        "count": 1,
+        "component": "475:16219",
+        "iconSize": 108,
+        "x": [
+          204
+        ],
+        "y": 96
+      },
+      {
+        "count": 2,
+        "component": "475:16244",
+        "iconSize": 108,
+        "x": [
+          132,
+          276
+        ],
+        "y": 96
+      },
+      {
+        "count": 3,
+        "component": "475:16285",
+        "iconSize": 108,
+        "x": [
+          84,
+          204,
+          324
+        ],
+        "y": 96
+      },
+      {
+        "count": 4,
+        "component": "475:16348",
+        "iconSize": 88,
+        "x": [
+          55,
+          161,
+          267,
+          373
+        ],
+        "y": 106
+      }
+    ],
+    "geometry": {
+      "effectCircleRadius": 44,
+      "statHexagonVertices": [
+        [
+          56,
+          0
+        ],
+        [
+          112,
+          40
+        ],
+        [
+          112,
+          120
+        ],
+        [
+          56,
+          160
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          40
+        ]
+      ],
+      "minimumDistancePx": {
+        "raise40": 8.2,
+        "raise48": 14.71
+      },
+      "excluded": [
+        "PNG透明余白",
+        "影"
+      ],
+      "meaning": "外形の幾何計算値。視覚上の余白とは区別する。"
+    },
+    "recommendation": "まず40px上げの高さと隙間を確認。48pxは余裕比較。",
+    "validation": {
+      "parentVisualQA": "PASS：親が全体画像確認済み",
+      "structuralQA": {
+        "errors": [],
+        "newCards": 3,
+        "allCardSizes": [
+          590,
+          860
+        ],
+        "fonts": "Tinos",
+        "statY": [
+          522,
+          514
+        ],
+        "allEffectCentersCardY": 714,
+        "centerError": "<0.001px",
+        "allLayoutsCenterPanelY": 150,
+        "allLayoutsHorizontalSymmetry": "PASS",
+        "costInnerRing": "hidden",
+        "costOuterRingMain": "454:13946",
+        "costOchreBackgroundFills": "source一致",
+        "costShadowV1": "PASS",
+        "effectRingSaturationOpacity": 0.3
+      },
+      "notPerformed": [
+        "8バイオーム展開",
+        "ゲーム変更",
+        "実機",
+        "印刷"
+      ]
+    },
+    "preserved": [
+      "既存原本",
+      "確定ライブラリ",
+      "攻撃体力の影V5",
+      "ゲーム"
+    ],
+    "demoDisclaimer": "4効果Wolfは配置デモ。ゲームルールの変更ではない。"
+  },
+  "revisionV5": {
+    "date": "2026-11-10",
+    "status": "40px上げ配置は正式採用。コスト背景V6は遼の採否待ち。",
+    "decisions": {
+      "placement": "40px上げを正式採用",
+      "costNumeralAndShadow": "好評・維持",
+      "costBackground": "原本の明るさへ近づける修正依頼",
+      "nextReview": "コスト背景V6の明るさ。40/48の再確認は不要。"
+    },
+    "adoptedPlacement": {
+      "cardSize": [
+        590,
+        860
+      ],
+      "photo": {
+        "position": [
+          37,
+          118
+        ],
+        "size": [
+          516,
+          516
+        ]
+      },
+      "attack": {
+        "position": [
+          35,
+          522
+        ],
+        "size": [
+          112,
+          160
+        ]
+      },
+      "health": {
+        "position": [
+          443,
+          522
+        ],
+        "size": [
+          112,
+          160
+        ]
+      },
+      "effectPanel": {
+        "position": [
+          37,
+          564
+        ],
+        "size": [
+          516,
+          286.214
+        ]
+      },
+      "effectCenterCardY": 714,
+      "effectCenterPanelY": 150,
+      "layouts": [
+        {
+          "count": 1,
+          "iconSize": 108,
+          "x": [
+            204
+          ],
+          "y": 96
+        },
+        {
+          "count": 2,
+          "iconSize": 108,
+          "x": [
+            132,
+            276
+          ],
+          "y": 96
+        },
+        {
+          "count": 3,
+          "iconSize": 108,
+          "x": [
+            84,
+            204,
+            324
+          ],
+          "y": 96
+        },
+        {
+          "count": 4,
+          "iconSize": 88,
+          "x": [
+            55,
+            161,
+            267,
+            373
+          ],
+          "y": 106
+        }
+      ],
+      "adoptedExample": "475:15748",
+      "adoptionNoteOnReview": "475:15658"
+    },
+    "confirmedLibrary": {
+      "view": "395:6018",
+      "contractSection": "481:16537",
+      "diagram": "481:16540",
+      "diagramSize": [
+        590,
+        860
+      ],
+      "libraryHeight": 6661.834,
+      "contractY": 5501.834,
+      "realMaterials": [
+        "背景",
+        "攻撃・体力",
+        "効果欄"
+      ],
+      "effects": "灰色の配置ガイド",
+      "excludedCandidates": [
+        "新効果リング",
+        "コスト候補"
+      ]
+    },
+    "costBackgroundV6": {
+      "review": "481:16333",
+      "position": [
+        26200,
+        43450
+      ],
+      "size": [
+        3000,
+        1750
+      ],
+      "originalReference": "243:700",
+      "originalImageHash": "a02f823bfd421166cae9745de66abc61f34200c0",
+      "oldBackgroundWolf": "481:16362",
+      "newBackgroundWolf": "481:16387",
+      "component": "481:16326",
+      "cloneSource": "475:15709",
+      "lightLayer": {
+        "node": "481:16331",
+        "type": "ELLIPSE",
+        "size": [
+          75,
+          75
+        ],
+        "position": [
+          17,
+          17
+        ],
+        "blendMode": "SCREEN",
+        "rgb": [
+          1,
+          0.94,
+          0.78
+        ],
+        "opacity": 0.82
+      },
+      "unchanged": [
+        "数字",
+        "金輪",
+        "影V1",
+        "位置",
+        "寸法"
+      ],
+      "fix": "初回の外側白にじみを内側への範囲修正で解消し、修正後単体を画像確認。",
+      "method": "既存黄土PNGへFigmaネイティブ合成。新画像生成なし。",
+      "limitation": "原本の微細質感の完全再現ではない。",
+      "adopted": false
+    },
+    "validation": {
+      "parentVisualQA": "修正後コスト単体・比較全体・採用配置区画を親が確認済み",
+      "structuralQA": {
+        "errors": [],
+        "oldAndNewCards": 2,
+        "cardSize": [
+          590,
+          860
+        ],
+        "statY": 522,
+        "costOuterRingAndNumeralMains": "同一",
+        "ochrePngFills": "一致",
+        "innerRing": "hidden",
+        "lightEllipse": {
+          "size": [
+            75,
+            75
+          ],
+          "position": [
+            17,
+            17
+          ],
+          "blendMode": "SCREEN",
+          "opacity": 0.82
+        },
+        "contractInsideLibrary": "PASS"
+      },
+      "notPerformed": [
+        "ゲーム変更",
+        "他バイオーム展開",
+        "PNG配布",
+        "実機",
+        "印刷"
+      ]
+    },
+    "roadmap": {
+      "A2": "⏸ コスト背景採否待ち",
+      "A4": "✅ 2026-11-10 配置採用",
+      "A5": "一括反映未実施"
+    }
+  },
+  "revisionV6": {
+    "date": "2026-11-11",
+    "status": "背景V6不採用。新コスト背景V7は制作済み・遼採否待ち。",
+    "userFeedback": {
+      "rejected": "白いV6背景が金輪に馴染まない・安っぽい・原本の複雑な濃淡ディテールを失った。",
+      "request": "最初のコスト243:700を参照して再制作",
+      "preserved": [
+        "数字",
+        "影",
+        "金輪",
+        "40px上げ採用配置"
+      ]
+    },
+    "generation": {
+      "tool": "内蔵image_gen",
+      "reference": "画像1＝243:700のスクリーンショット",
+      "prompt": "Use case: precise-object-edit / style-transfer.\nAsset type: BIOLOGUE card-game COST MEDALLION interior surface texture only, to be placed beneath an existing gold rim and a separate black numeral.\nInput image 1 is the original user's cost medallion, a MATERIAL AND COLOR REFERENCE. Reconstruct the interior material, not the complete medallion.\nCreate a square, full-bleed blank surface matching the original's pale warm golden-ochre parchment/mineral material, with layered translucent amber clouds, irregular fibrous/veined marbling, subtle handmade aged surface and complex soft gradients. Preserve this original material's sense of depth and varied little details. The soft center should be warm pale gold, NOT white, NOT ivory paint. Include gentle honey/ochre patches and amber edge shading so it naturally belongs next to an aged GOLD metal rim. Use broad soft tonal variation plus fine, quiet organic texture; it must remain visible when displayed as a 75px circular disk. Avoid speckle noise or a sharp decorative pattern. Balance brightness close to the original image's interior, with more tonal depth than an overexposed cream disk.\nComposition: only the blank texture fills the entire square canvas edge-to-edge. There is NO circle, NO border, NO frame, NO metal rim, NO numeral 3, NO numbers, NO text, NO engraving motif, NO comparison sheet. No white overlay, white haze, flat solid cream, plastic, glossy modern coin, vignette to black, embossed symbols, or new ornament. The existing rim, numeral, and shadows will be assembled separately in Figma. Generate one material texture only.\n",
+      "generatedSource": "~/.codex/generated_images/01a139c4-8187-7921-b060-1a4fe13d71d2/exec-abc93552-1af3-4176-a2b4-0ee3a7814580.png",
+      "copiedTo": "materials/frames/stats/COST_OCHRE_SURFACE_V002.png",
+      "format": "RGB PNG",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 2592817,
+      "sha256": "43894c5f378d8d0b9d547945c6f7113c1098a977d8f1d6d22c5cfee8c05c7ecd",
+      "figmaImageHash": "8ba3daa1ba0b6d3000350f5b2b7c1722eddf7a1d",
+      "upload": "専用figma-upload成功",
+      "rawImageInGit": false,
+      "limitation": "原本色むらの完全複製ではない。"
+    },
+    "figma": {
+      "page": "120:131",
+      "review": "485:16634",
+      "position": [
+        26200,
+        45450
+      ],
+      "size": [
+        3500,
+        1840
+      ],
+      "comparisonContents": [
+        "原本",
+        "不採用V6",
+        "新V7",
+        "数字なしV7",
+        "地だけ",
+        "Wolf旧新2枚"
+      ],
+      "oldWolf": "485:16677",
+      "newWolf": "485:16701"
+    },
+    "surface": {
+      "component": "485:16613",
+      "size": [
+        75,
+        75
+      ],
+      "ellipse": "485:16614",
+      "paint": "IMAGE通常描画",
+      "whiteScreenOverlay": false
+    },
+    "costV7": {
+      "component": "485:16615",
+      "cloneSource": "475:15709",
+      "faceInstance": "485:16620",
+      "facePosition": [
+        17,
+        17
+      ],
+      "layerOrder": "元黄土面89pxの上・金輪の下",
+      "goldRingMain": "454:13946",
+      "numeralMain": "475:15705",
+      "shadow": "V1",
+      "innerRing": "hidden",
+      "unchanged": [
+        "金輪",
+        "数字",
+        "影V1",
+        "寸法",
+        "位置"
+      ],
+      "blankComponent": "485:16623",
+      "blankNumeral": "hidden",
+      "adopted": false,
+      "confirmedLibraryRegistered": false
+    },
+    "wolfComparison": {
+      "cardSize": [
+        590,
+        860
+      ],
+      "attackX": 35,
+      "healthX": 443,
+      "statY": 522,
+      "effectCenterY": 714,
+      "oldCostMain": "481:16326",
+      "newCostMain": "485:16615",
+      "adopted40pxPlacement": "維持"
+    },
+    "validation": {
+      "parentVisualQA": "PASS：生成textureと比較全体を親が確認",
+      "structuralQA": {
+        "errors": [],
+        "imageHash": "PASS",
+        "surfaceCircleSize": 75,
+        "sameGoldRingAndNumeralMains": "PASS",
+        "noWhiteOverlay": "PASS",
+        "blankNumeralHidden": "PASS",
+        "twoCardsSize": [
+          590,
+          860
+        ],
+        "statY": 522,
+        "effectCenterY": 714,
+        "componentReferences": "PASS"
+      },
+      "notPerformed": [
+        "ゲーム変更",
+        "他バイオーム展開",
+        "PNG配布",
+        "実機",
+        "印刷"
+      ]
+    },
+    "nextReview": "新V7が金輪に馴染むか、小サイズでも濃淡が残るか。",
+    "roadmap": {
+      "A2": "⏸ 新V7採否待ち",
+      "A4": "✅ 40px配置採用を維持"
+    }
+  },
+  "revisionV7": {
+    "date": "2026-11-11",
+    "status": "淡色V8と一重／二重比較を制作済み・未採用",
+    "userFeedback": {
+      "texture": "V7質感・濃淡は好評",
+      "color": "金色が強すぎるためV6の淡色を参照",
+      "request": "V7の濃淡を保って淡色化し、同じ背景でコスト一重／二重を比較",
+      "notAdopted": "V6の白いSCREEN重ね手法を採用した意味ではない"
+    },
+    "generation": {
+      "tool": "内蔵image_gen",
+      "operation": "V7 texture recolor",
+      "prompt": "Use case: precise-object-edit / color-retouch.\nEdit target: image 1, the full square warm gold marbled paper texture. Image 2 is a COLOR reference only: use the pale cream/beige INTERIOR of that medallion, not its gold border or black numeral.\nChange ONLY the palette of image 1. Preserve the exact arrangement of cloudy light and shadow, organic fibrous/veined details, layered paper folds, complex soft gradients, texture depth and local contrast. The user strongly approved this texture and gradient, but finds its gold/orange color too strong.\nRetone the surface to a low-saturation pale warm CREAM / light parchment BEIGE matching the interior of image 2. Highlights light cream approximately #EFE4BF, midtones subdued warm beige approximately #E1D1A7, quiet shadows muted taupe/beige approximately #C8B68C. The original saturation should be greatly reduced: no bright golden yellow, orange, amber or metallic gold. But do NOT wash out or flatten the surface: every original mottled cloud and fibrous detail must remain readable at 75px circular display. Preserve the material variation and broad gradients by changing hue/chroma while keeping tonal structure. The result is pale aged cream paper with subtle dimensional mottling, not a white flat disk.\nOutput one full-bleed opaque square texture only, at the original composition. Do not include a circle, medallion, rim, numeral 3, number, text, border, decoration, comparison sheet, white veil, glow, or new motifs. Do not redesign the texture. The existing metal rim, numeral and shadow will be composited separately in Figma.\n",
+      "path": "materials/frames/stats/COST_OCHRE_SURFACE_V003.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "format": "RGB PNG",
+      "bytes": 2371421,
+      "sha256": "6527b415b073bdc17ab9325ae6ada44b1947488a1b77a96ba3bffc2c99a4db28",
+      "figmaImageHash": "2d68139c089909374d9f02c9f85ce9b6944d545d",
+      "rawImageInGit": false
+    },
+    "figma": {
+      "page": "120:131",
+      "review": "489:16931",
+      "position": [
+        26200,
+        47550
+      ],
+      "size": [
+        3500,
+        2020
+      ],
+      "singleWolf": "489:17006",
+      "doubleWolf": "489:17157"
+    },
+    "surface": {
+      "component": "489:16882",
+      "ellipse": "489:16883",
+      "size": [
+        75,
+        75
+      ],
+      "paint": "IMAGE通常描画",
+      "whiteScreenOverlay": false
+    },
+    "cost": {
+      "singleComponent": "489:16884",
+      "doubleComponent": "489:16907",
+      "size": [
+        109,
+        109
+      ],
+      "surface": {
+        "size": [
+          75,
+          75
+        ],
+        "position": [
+          17,
+          17
+        ]
+      },
+      "outerRing": {
+        "size": [
+          89,
+          89
+        ],
+        "position": [
+          10,
+          10
+        ],
+        "main": "454:13946"
+      },
+      "innerRing": {
+        "size": [
+          73,
+          73
+        ],
+        "position": [
+          18,
+          18
+        ],
+        "main": "454:13946",
+        "singleVisible": false,
+        "doubleVisible": true
+      },
+      "numeral": {
+        "main": "475:15705",
+        "shadow": "V1",
+        "slotSize": [
+          70.4,
+          76.8
+        ],
+        "slotPosition": [
+          19.3,
+          16.1
+        ]
+      },
+      "singleBlank": "489:16896",
+      "doubleBlank": "489:16919",
+      "blankNumeralVisible": false
+    },
+    "wolf": {
+      "cardSize": [
+        590,
+        860
+      ],
+      "attackX": 35,
+      "healthX": 443,
+      "statY": 522,
+      "statSize": [
+        112,
+        160
+      ],
+      "effectCount": 4,
+      "effectSize": 88,
+      "effectCenterY": 714,
+      "otherParts": "維持",
+      "adopted40pxPlacement": "維持"
+    },
+    "validation": {
+      "parentVisualQA": "PASS：比較全体を親が確認",
+      "structuralQA": {
+        "componentReferences": "PASS",
+        "sizes": "記録値一致",
+        "innerRingVisibleDifference": "一重false／二重true",
+        "blankNumeralsHidden": "PASS",
+        "wolfCardSize": [
+          590,
+          860
+        ],
+        "statY": 522,
+        "fourEffectsCenterY": 714,
+        "whiteScreenOverlay": false
+      },
+      "notPerformed": [
+        "ゲーム変更",
+        "8バイオーム展開",
+        "実機",
+        "印刷",
+        "書体の再取得・再検査"
+      ]
+    },
+    "confirmedLibraryRegistered": false,
+    "nextReview": "淡背景の濃淡とコスト一重／二重の選択",
+    "roadmap": {
+      "A2": "⏸ 採否待ち",
+      "A4": "✅ 配置採用維持"
+    }
+  },
+  "revisionV8": {
+    "date": "2026-11-11",
+    "status": "遼指定の影なしV9を制作。背景・輪数は未採用。",
+    "figma": {
+      "page": "120:131",
+      "review": "494:17635",
+      "position": [
+        26200,
+        49800
+      ],
+      "size": [
+        3500,
+        2020
+      ]
+    },
+    "generation": {
+      "performed": false
+    },
+    "numeral": {
+      "component": "494:17606",
+      "cloneSource": "475:15705",
+      "size": [
+        88,
+        96
+      ],
+      "effects": [],
+      "shadowContour": {
+        "node": "494:17608",
+        "visible": false
+      },
+      "body": {
+        "node": "494:17609",
+        "visible": true,
+        "effects": []
+      },
+      "sourcePng": {
+        "node": "494:17607",
+        "visible": false
+      },
+      "unchanged": [
+        "字形の塗り",
+        "寸法",
+        "位置"
+      ],
+      "removed": [
+        "外影",
+        "内影"
+      ]
+    },
+    "cost": {
+      "single": "494:17610",
+      "double": "494:17623",
+      "source": "V8を複製・数字slot参照のみ交換",
+      "connectedInstances": 4,
+      "examples": [
+        "単体2",
+        "Wolf2"
+      ]
+    },
+    "preserved": [
+      "V8",
+      "背景V8",
+      "金輪色",
+      "輪数",
+      "配置"
+    ],
+    "decisions": {
+      "shadow": "遼が影なし指定",
+      "backgroundAndRingCount": "採用未決"
+    },
+    "validation": {
+      "parentVisualQA": "PASS：比較全体、2026-11-11 01:58 JST",
+      "notPerformed": [
+        "書体の再検査",
+        "ゲーム反映"
+      ]
+    },
+    "roadmap": {
+      "A2": "⏸ 採否待ち",
+      "A4": "✅ 維持"
+    }
+  },
+  "revisionV9": {
+    "date": "2026-11-11",
+    "status": "淡色背景V8・一重金枠1.2倍・影なし数字を遼が採用。数字3と空部品を確定ライブラリ登録済み。",
+    "decisions": {
+      "costRingCount": "一重採用・二重不採用",
+      "thickness": "遼が1.2倍を正式採用。主496:17688。1.3は履歴。",
+      "saving": "決定版ができるまで保存確認/BCE保存依頼を途中に挟まない（遼のBGA発言はBCEへ訂正済み）",
+      "adoptedCostWhole": "現行コスト全体＝淡色背景V8・一重金枠1.2倍・影なし数字"
+    },
+    "figma": {
+      "page": "120:131",
+      "review": "496:17903",
+      "position": [
+        26200,
+        52100
+      ],
+      "columns": [
+        "current1.0",
+        "approx1.2",
+        "approx1.3"
+      ],
+      "singleEnlargedAndWolf": true,
+      "wolfCurrent": "496:17920",
+      "wolf1p2": "496:18458",
+      "wolf1p3": "496:19004",
+      "finalReviewSize": [
+        2280,
+        1492.5
+      ]
+    },
+    "rings": {
+      "size": [
+        108,
+        108
+      ],
+      "component1p2": "496:17495",
+      "component1p3": "496:17699",
+      "sourceImageNode": "454:13947",
+      "sourceImageHash": "2fb07f25666f5f027c43148c67d790f9fae55f51",
+      "sourceCrop": {
+        "scale": 0.88,
+        "offset": 0.06
+      },
+      "method": "Figmaネイティブ画像塗りVECTOR。48方位×2半径帯×2三角。",
+      "layersPerMain": 192,
+      "fixedRadius": 54,
+      "innerRadiusMapping": "r<=54: destination=54-factor*(54-r)",
+      "outerRadiusMapping": "r>54: unchanged",
+      "radialBands": [
+        [
+          34,
+          54
+        ],
+        [
+          54,
+          58
+        ]
+      ],
+      "appearanceMultiplier": "元PNG不規則さにより約",
+      "generationPerformed": false
+    },
+    "cost": {
+      "component1p2": "496:17688",
+      "component1p3": "496:17892",
+      "size": [
+        109,
+        109
+      ],
+      "rimSlot": {
+        "size": [
+          89,
+          89
+        ],
+        "position": [
+          10,
+          10
+        ]
+      },
+      "numeralMain": "494:17606",
+      "numeralSlot": {
+        "size": [
+          70.4,
+          76.8
+        ],
+        "position": [
+          19.3,
+          16.1
+        ]
+      },
+      "numeralShadow": "なし"
+    },
+    "preserved": [
+      "旧版",
+      "外径",
+      "輪の色・質感",
+      "背景V8",
+      "影なしV9数字",
+      "採用配置"
+    ],
+    "validation": {
+      "parentVisualQA": "PASS：02:03 JST・比較全体",
+      "notPerformed": [
+        "書体の再検査",
+        "実機",
+        "ゲーム反映"
+      ],
+      "structuralQA": {
+        "costs": 3,
+        "costSize": [
+          109,
+          109
+        ],
+        "surfaceMain": "489:16882",
+        "numeralMain": "494:17606",
+        "numeralSlot": {
+          "position": [
+            19.3,
+            16.1
+          ],
+          "size": [
+            70.4,
+            76.8
+          ]
+        },
+        "innerRing": "hidden",
+        "newRimSlot": {
+          "size": [
+            89,
+            89
+          ],
+          "position": [
+            10,
+            10
+          ]
+        },
+        "visibleNumeralEffects": [],
+        "cards": 3,
+        "cardSize": [
+          590,
+          860
+        ],
+        "attackX": 35,
+        "healthX": 443,
+        "statY": 522,
+        "statSize": [
+          112,
+          160
+        ]
+      }
+    },
+    "saving": {
+      "bceRequested": false,
+      "gitOperation": false
+    },
+    "roadmap": {
+      "A2": "⏸ 数字3/空部品は完了、他コスト数値への展開は未実施・次工程確認待ち",
+      "A4": "✅ 維持"
+    },
+    "adoptedCost": "496:17688",
+    "libraryRegistration": {
+      "reviewSection": "499:19237",
+      "gallery": "395:6018",
+      "reviewPosition": [
+        40,
+        6653.834
+      ],
+      "reviewSize": [
+        4900,
+        337
+      ],
+      "galleryHeight": 7030.834,
+      "sourceParent": "395:6238",
+      "sourceHeight": 7480,
+      "sourceSectionHeight": 7700,
+      "mains": [
+        {
+          "role": "ring",
+          "id": "496:17495",
+          "position": [
+            40,
+            7180
+          ]
+        },
+        {
+          "role": "surface",
+          "id": "489:16882",
+          "position": [
+            250,
+            7180
+          ]
+        },
+        {
+          "role": "numeral3",
+          "id": "494:17606",
+          "position": [
+            450,
+            7180
+          ]
+        },
+        {
+          "role": "cost3",
+          "id": "496:17688",
+          "position": [
+            650,
+            7180
+          ]
+        },
+        {
+          "role": "blankCost",
+          "id": "499:19035",
+          "position": [
+            900,
+            7180
+          ],
+          "numeralVisible": false
+        }
+      ],
+      "idsPreserved": true,
+      "names": "CONFIRMED",
+      "reviewInstances": 5,
+      "reviewFix": "黒数字見本の下地だけ淡色に補修し画像確認",
+      "geometryAndReferences": "登録5種の寸法/参照/内包を親が確認"
+    }
+  },
+  "pageOrganization": {
+    "navigation": {
+      "id": "512:20610",
+      "x": 240,
+      "y": 0,
+      "w": 12000,
+      "h": 664
+    },
+    "columns": [
+      {
+        "key": "library",
+        "id": "512:19823",
+        "name": "00 確定部品ライブラリ",
+        "x": 240,
+        "y": 1000,
+        "w": 8500,
+        "h": 8770
+      },
+      {
+        "key": "reference",
+        "id": "512:19830",
+        "name": "01 原本参照・旧素材庫",
+        "x": 9340,
+        "y": 1000,
+        "w": 8500,
+        "h": 31259
+      },
+      {
+        "key": "structure",
+        "id": "512:19885",
+        "name": "02 カード構造・配置",
+        "x": 18440,
+        "y": 1000,
+        "w": 11800,
+        "h": 25461.7734375
+      },
+      {
+        "key": "background",
+        "id": "512:19913",
+        "name": "03 カード背景・黒い外周",
+        "x": 30840,
+        "y": 1000,
+        "w": 6600,
+        "h": 15597
+      },
+      {
+        "key": "stats",
+        "id": "512:19950",
+        "name": "04 攻撃・体力フレーム",
+        "x": 38040,
+        "y": 1000,
+        "w": 5400,
+        "h": 12646.7626953125
+      },
+      {
+        "key": "digits",
+        "id": "512:20002",
+        "name": "05 数字・牙・白ハート",
+        "x": 44040,
+        "y": 1000,
+        "w": 3400,
+        "h": 20190
+      },
+      {
+        "key": "panel",
+        "id": "512:20132",
+        "name": "06 効果欄フレーム",
+        "x": 48040,
+        "y": 1000,
+        "w": 4800,
+        "h": 6135.1435546875
+      },
+      {
+        "key": "effects",
+        "id": "512:20172",
+        "name": "07 効果シンボル・金リング",
+        "x": 53440,
+        "y": 1000,
+        "w": 3800,
+        "h": 18626.7109375
+      },
+      {
+        "key": "photo",
+        "id": "512:20401",
+        "name": "08 生物画と背景の境界",
+        "x": 57840,
+        "y": 1000,
+        "w": 5600,
+        "h": 12575
+      },
+      {
+        "key": "cost",
+        "id": "512:20489",
+        "name": "09 コスト",
+        "x": 64040,
+        "y": 1000,
+        "w": 4600,
+        "h": 20042.5078125
+      }
+    ],
+    "shelves": [
+      {
+        "category": "reference",
+        "kind": "source",
+        "headingId": "512:19867",
+        "x": 120,
+        "y": 30399,
+        "w": 8260,
+        "h": 740,
+        "items": [
+          "431:11982",
+          "432:12465",
+          "432:12466",
+          "451:12506",
+          "452:12506"
+        ]
+      },
+      {
+        "category": "background",
+        "kind": "master",
+        "headingId": "512:19938",
+        "x": 120,
+        "y": 12851,
+        "w": 6360,
+        "h": 2626,
+        "items": [
+          "232:678",
+          "243:684",
+          "243:688"
+        ]
+      },
+      {
+        "category": "stats",
+        "kind": "master",
+        "headingId": "512:19969",
+        "x": 120,
+        "y": 9383.7626953125,
+        "w": 5160,
+        "h": 2180,
+        "items": [
+          "263:740",
+          "263:830",
+          "273:1647",
+          "279:1685",
+          "331:2218",
+          "335:2209",
+          "338:2548"
+        ]
+      },
+      {
+        "category": "stats",
+        "kind": "source",
+        "headingId": "512:19993",
+        "x": 120,
+        "y": 11786.7626953125,
+        "w": 5160,
+        "h": 740,
+        "items": [
+          "287:1965",
+          "287:1966"
+        ]
+      },
+      {
+        "category": "digits",
+        "kind": "master",
+        "headingId": "512:20024",
+        "x": 120,
+        "y": 13339,
+        "w": 3160,
+        "h": 4776,
+        "items": [
+          "263:770",
+          "263:793",
+          "263:816",
+          "304:2012",
+          "304:2014",
+          "304:2019",
+          "304:2029",
+          "368:3241",
+          "368:3243",
+          "368:3245",
+          "368:3247",
+          "368:3249",
+          "368:3329",
+          "372:3402",
+          "372:3404",
+          "372:3406",
+          "372:3408",
+          "372:3410",
+          "372:3490",
+          "381:3874",
+          "381:3877",
+          "381:3880",
+          "381:3883",
+          "381:3886",
+          "381:3979"
+        ]
+      },
+      {
+        "category": "digits",
+        "kind": "source",
+        "headingId": "512:20102",
+        "x": 120,
+        "y": 18338,
+        "w": 3160,
+        "h": 1732,
+        "items": [
+          "299:2011",
+          "299:2012",
+          "299:2013",
+          "299:2014",
+          "302:2011",
+          "387:4869",
+          "387:4870",
+          "387:4871",
+          "387:4872"
+        ]
+      },
+      {
+        "category": "panel",
+        "kind": "master",
+        "headingId": "512:20142",
+        "x": 120,
+        "y": 4226,
+        "w": 4560,
+        "h": 810,
+        "items": [
+          "353:3074",
+          "359:3150",
+          "359:3167",
+          "369:3372"
+        ]
+      },
+      {
+        "category": "panel",
+        "kind": "source",
+        "headingId": "512:20157",
+        "x": 120,
+        "y": 5259,
+        "w": 4560,
+        "h": 756.1435546875,
+        "items": [
+          "352:3065",
+          "352:3066",
+          "358:3144",
+          "368:3587"
+        ]
+      },
+      {
+        "category": "effects",
+        "kind": "master",
+        "headingId": "512:20185",
+        "x": 120,
+        "y": 7277,
+        "w": 3560,
+        "h": 11229.7119140625,
+        "items": [
+          "431:11991",
+          "431:11998",
+          "431:12009",
+          "431:12020",
+          "431:12031",
+          "431:12042",
+          "431:12053",
+          "431:12064",
+          "431:12075",
+          "431:12100",
+          "431:12119",
+          "431:12138",
+          "431:12159",
+          "431:12180",
+          "431:12199",
+          "431:12225",
+          "431:12245",
+          "431:12275",
+          "431:12321",
+          "431:12377",
+          "433:12464",
+          "433:12477",
+          "433:12490",
+          "433:12503",
+          "433:12516",
+          "433:12529",
+          "433:12542",
+          "454:13946",
+          "454:13948",
+          "454:13954",
+          "454:13960",
+          "454:13966",
+          "454:13972",
+          "454:13978",
+          "454:13984",
+          "454:13990",
+          "454:14006",
+          "454:14017",
+          "454:14028",
+          "454:14041",
+          "454:14054",
+          "454:14065",
+          "454:14080",
+          "454:14087",
+          "454:14094",
+          "454:14101",
+          "454:14108",
+          "454:14115",
+          "454:14122",
+          "454:14334",
+          "454:14359",
+          "454:14398",
+          "454:14460",
+          "466:14908",
+          "466:14913",
+          "466:14918",
+          "466:14923",
+          "466:14935",
+          "466:15274",
+          "466:15300",
+          "466:15342",
+          "466:15406",
+          "475:15661",
+          "475:15666",
+          "475:15674",
+          "475:15682",
+          "475:15697",
+          "475:16219",
+          "475:16244",
+          "475:16285",
+          "475:16348"
+        ]
+      },
+      {
+        "category": "photo",
+        "kind": "master",
+        "headingId": "512:20411",
+        "x": 120,
+        "y": 7791,
+        "w": 5360,
+        "h": 4664,
+        "items": [
+          "343:2994",
+          "430:11883",
+          "430:11913",
+          "430:11943",
+          "430:11973",
+          "430:12003",
+          "430:12033",
+          "430:12063",
+          "430:12093",
+          "453:12513",
+          "453:12550",
+          "453:12812",
+          "453:12849",
+          "453:13107",
+          "453:13144",
+          "453:13402",
+          "453:13439",
+          "453:13697",
+          "453:13734",
+          "453:13992",
+          "453:14029",
+          "453:14287",
+          "453:14324",
+          "453:14582",
+          "453:14619"
+        ]
+      },
+      {
+        "category": "cost",
+        "kind": "master",
+        "headingId": "512:20514",
+        "x": 120,
+        "y": 16357.5,
+        "w": 4360,
+        "h": 3565.0068969726562,
+        "items": [
+          "431:12436",
+          "455:14202",
+          "455:14208",
+          "455:14216",
+          "455:14220",
+          "455:14230",
+          "455:14238",
+          "455:14242",
+          "455:14252",
+          "455:14260",
+          "455:14264",
+          "455:14274",
+          "455:14282",
+          "455:14286",
+          "455:14296",
+          "466:14940",
+          "466:14944",
+          "475:15705",
+          "475:15709",
+          "481:16326",
+          "485:16613",
+          "485:16615",
+          "485:16623",
+          "489:16884",
+          "489:16896",
+          "489:16907",
+          "489:16919",
+          "494:17610",
+          "494:17623",
+          "496:17699",
+          "496:17892"
+        ]
+      }
+    ],
+    "exceptions": [
+      {
+        "id": "144:273",
+        "reason": "SPEC_BLOCKは元のpage親を維持し、列内へ空間配置"
+      }
+    ],
+    "mapping": [
+      {
+        "id": "395:6017",
+        "category": "library",
+        "kind": "review",
+        "parent": "512:19823",
+        "x": 120,
+        "y": 670,
+        "w": 8260,
+        "h": 7700
+      },
+      {
+        "id": "120:136",
+        "category": "reference",
+        "kind": "review",
+        "parent": "512:19830",
+        "x": 120,
+        "y": 670,
+        "w": 4240,
+        "h": 6300
+      },
+      {
+        "id": "120:671",
+        "category": "reference",
+        "kind": "review",
+        "parent": "512:19830",
+        "x": 120,
+        "y": 7427,
+        "w": 2100,
+        "h": 2400
+      },
+      {
+        "id": "120:720",
+        "category": "reference",
+        "kind": "review",
+        "parent": "512:19830",
+        "x": 120,
+        "y": 10284,
+        "w": 6400,
+        "h": 5900
+      },
+      {
+        "id": "120:1149",
+        "category": "reference",
+        "kind": "review",
+        "parent": "512:19830",
+        "x": 120,
+        "y": 16641,
+        "w": 3352,
+        "h": 3667
+      },
+      {
+        "id": "120:1313",
+        "category": "reference",
+        "kind": "review",
+        "parent": "512:19830",
+        "x": 120,
+        "y": 20765,
+        "w": 1584,
+        "h": 1081
+      },
+      {
+        "id": "120:1398",
+        "category": "reference",
+        "kind": "review",
+        "parent": "512:19830",
+        "x": 120,
+        "y": 22303,
+        "w": 2544,
+        "h": 2514
+      },
+      {
+        "id": "120:1432",
+        "category": "reference",
+        "kind": "review",
+        "parent": "512:19830",
+        "x": 120,
+        "y": 25274,
+        "w": 1096,
+        "h": 790
+      },
+      {
+        "id": "120:1465",
+        "category": "reference",
+        "kind": "review",
+        "parent": "512:19830",
+        "x": 120,
+        "y": 26521,
+        "w": 2412,
+        "h": 739
+      },
+      {
+        "id": "120:1535",
+        "category": "reference",
+        "kind": "review",
+        "parent": "512:19830",
+        "x": 120,
+        "y": 27717,
+        "w": 8000,
+        "h": 51
+      },
+      {
+        "id": "144:273",
+        "category": "reference",
+        "kind": "review",
+        "parent": "120:131",
+        "x": 9460,
+        "y": 29225,
+        "w": 850,
+        "h": 1100
+      },
+      {
+        "id": "145:192",
+        "category": "reference",
+        "kind": "review",
+        "parent": "512:19830",
+        "x": 120,
+        "y": 29782,
+        "w": 1900,
+        "h": 114
+      },
+      {
+        "id": "431:11982",
+        "category": "reference",
+        "kind": "source",
+        "parent": "512:19870",
+        "x": 24,
+        "y": 216,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "432:12465",
+        "category": "reference",
+        "kind": "source",
+        "parent": "512:19873",
+        "x": 24,
+        "y": 216,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "432:12466",
+        "category": "reference",
+        "kind": "source",
+        "parent": "512:19876",
+        "x": 24,
+        "y": 216,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "451:12506",
+        "category": "reference",
+        "kind": "source",
+        "parent": "512:19879",
+        "x": 24,
+        "y": 216,
+        "w": 300,
+        "h": 300
+      },
+      {
+        "id": "452:12506",
+        "category": "reference",
+        "kind": "source",
+        "parent": "512:19882",
+        "x": 24,
+        "y": 216,
+        "w": 300,
+        "h": 300
+      },
+      {
+        "id": "161:192",
+        "category": "structure",
+        "kind": "review",
+        "parent": "512:19885",
+        "x": 120,
+        "y": 670,
+        "w": 4680,
+        "h": 2466
+      },
+      {
+        "id": "168:348",
+        "category": "structure",
+        "kind": "review",
+        "parent": "512:19885",
+        "x": 120,
+        "y": 3593,
+        "w": 11500,
+        "h": 2858.13720703125
+      },
+      {
+        "id": "194:660",
+        "category": "structure",
+        "kind": "review",
+        "parent": "512:19885",
+        "x": 120,
+        "y": 6908.13720703125,
+        "w": 6500,
+        "h": 5068.63720703125
+      },
+      {
+        "id": "431:12548",
+        "category": "structure",
+        "kind": "review",
+        "parent": "512:19885",
+        "x": 120,
+        "y": 12433.7744140625,
+        "w": 3440,
+        "h": 2130
+      },
+      {
+        "id": "434:12506",
+        "category": "structure",
+        "kind": "review",
+        "parent": "512:19885",
+        "x": 120,
+        "y": 15020.7744140625,
+        "w": 2400,
+        "h": 1190
+      },
+      {
+        "id": "458:14657",
+        "category": "structure",
+        "kind": "review",
+        "parent": "512:19885",
+        "x": 120,
+        "y": 16667.7734375,
+        "w": 3440,
+        "h": 2400
+      },
+      {
+        "id": "466:14905",
+        "category": "structure",
+        "kind": "review",
+        "parent": "512:19885",
+        "x": 120,
+        "y": 19524.7734375,
+        "w": 4300,
+        "h": 2680
+      },
+      {
+        "id": "475:15658",
+        "category": "structure",
+        "kind": "review",
+        "parent": "512:19885",
+        "x": 120,
+        "y": 22661.7734375,
+        "w": 4300,
+        "h": 2400
+      },
+      {
+        "id": "217:665",
+        "category": "background",
+        "kind": "review",
+        "parent": "512:19913",
+        "x": 120,
+        "y": 670,
+        "w": 6200,
+        "h": 2360
+      },
+      {
+        "id": "233:665",
+        "category": "background",
+        "kind": "review",
+        "parent": "512:19913",
+        "x": 120,
+        "y": 3487,
+        "w": 6200,
+        "h": 1444
+      },
+      {
+        "id": "240:682",
+        "category": "background",
+        "kind": "review",
+        "parent": "512:19913",
+        "x": 120,
+        "y": 5388,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "237:692",
+        "category": "background",
+        "kind": "review",
+        "parent": "512:19913",
+        "x": 120,
+        "y": 6705,
+        "w": 6200,
+        "h": 1444
+      },
+      {
+        "id": "237:699",
+        "category": "background",
+        "kind": "review",
+        "parent": "512:19913",
+        "x": 120,
+        "y": 8606,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "243:686",
+        "category": "background",
+        "kind": "review",
+        "parent": "512:19913",
+        "x": 120,
+        "y": 9923,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "243:703",
+        "category": "background",
+        "kind": "review",
+        "parent": "512:19913",
+        "x": 120,
+        "y": 11240,
+        "w": 2140,
+        "h": 1108
+      },
+      {
+        "id": "232:678",
+        "category": "background",
+        "kind": "master",
+        "parent": "512:19941",
+        "x": 24,
+        "y": 216,
+        "w": 5136,
+        "h": 940
+      },
+      {
+        "id": "243:684",
+        "category": "background",
+        "kind": "master",
+        "parent": "512:19944",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "243:688",
+        "category": "background",
+        "kind": "master",
+        "parent": "512:19947",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "274:1625",
+        "category": "stats",
+        "kind": "review",
+        "parent": "512:19950",
+        "x": 120,
+        "y": 670,
+        "w": 1520,
+        "h": 900
+      },
+      {
+        "id": "279:1732",
+        "category": "stats",
+        "kind": "review",
+        "parent": "512:19950",
+        "x": 120,
+        "y": 2027,
+        "w": 3940,
+        "h": 1865.7626953125
+      },
+      {
+        "id": "310:2142",
+        "category": "stats",
+        "kind": "review",
+        "parent": "512:19950",
+        "x": 120,
+        "y": 4349.7626953125,
+        "w": 1400,
+        "h": 1214
+      },
+      {
+        "id": "335:2210",
+        "category": "stats",
+        "kind": "review",
+        "parent": "512:19950",
+        "x": 120,
+        "y": 6020.7626953125,
+        "w": 5066,
+        "h": 2243
+      },
+      {
+        "id": "344:3091",
+        "category": "stats",
+        "kind": "review",
+        "parent": "512:19950",
+        "x": 120,
+        "y": 8720.7626953125,
+        "w": 1020,
+        "h": 160
+      },
+      {
+        "id": "263:740",
+        "category": "stats",
+        "kind": "master",
+        "parent": "512:19972",
+        "x": 24,
+        "y": 216,
+        "w": 320,
+        "h": 240
+      },
+      {
+        "id": "263:830",
+        "category": "stats",
+        "kind": "master",
+        "parent": "512:19975",
+        "x": 24,
+        "y": 216,
+        "w": 320,
+        "h": 240
+      },
+      {
+        "id": "273:1647",
+        "category": "stats",
+        "kind": "master",
+        "parent": "512:19978",
+        "x": 24,
+        "y": 216,
+        "w": 320,
+        "h": 240
+      },
+      {
+        "id": "279:1685",
+        "category": "stats",
+        "kind": "master",
+        "parent": "512:19981",
+        "x": 24,
+        "y": 216,
+        "w": 320,
+        "h": 240
+      },
+      {
+        "id": "331:2218",
+        "category": "stats",
+        "kind": "master",
+        "parent": "512:19984",
+        "x": 24,
+        "y": 216,
+        "w": 344,
+        "h": 240
+      },
+      {
+        "id": "335:2209",
+        "category": "stats",
+        "kind": "master",
+        "parent": "512:19987",
+        "x": 24,
+        "y": 262,
+        "w": 376,
+        "h": 176
+      },
+      {
+        "id": "338:2548",
+        "category": "stats",
+        "kind": "master",
+        "parent": "512:19990",
+        "x": 24,
+        "y": 216,
+        "w": 840,
+        "h": 1160
+      },
+      {
+        "id": "287:1965",
+        "category": "stats",
+        "kind": "source",
+        "parent": "512:19996",
+        "x": 24,
+        "y": 216,
+        "w": 210,
+        "h": 300
+      },
+      {
+        "id": "287:1966",
+        "category": "stats",
+        "kind": "source",
+        "parent": "512:19999",
+        "x": 24,
+        "y": 216,
+        "w": 210,
+        "h": 300
+      },
+      {
+        "id": "296:2011",
+        "category": "digits",
+        "kind": "review",
+        "parent": "512:20002",
+        "x": 120,
+        "y": 670,
+        "w": 1920,
+        "h": 1510
+      },
+      {
+        "id": "368:3330",
+        "category": "digits",
+        "kind": "review",
+        "parent": "512:20002",
+        "x": 120,
+        "y": 2637,
+        "w": 1920,
+        "h": 1510
+      },
+      {
+        "id": "372:3491",
+        "category": "digits",
+        "kind": "review",
+        "parent": "512:20002",
+        "x": 120,
+        "y": 4604,
+        "w": 1920,
+        "h": 1531
+      },
+      {
+        "id": "381:3980",
+        "category": "digits",
+        "kind": "review",
+        "parent": "512:20002",
+        "x": 120,
+        "y": 6592,
+        "w": 1920,
+        "h": 1531
+      },
+      {
+        "id": "383:4476",
+        "category": "digits",
+        "kind": "review",
+        "parent": "512:20002",
+        "x": 120,
+        "y": 8580,
+        "w": 1920,
+        "h": 1531
+      },
+      {
+        "id": "389:5283",
+        "category": "digits",
+        "kind": "review",
+        "parent": "512:20002",
+        "x": 120,
+        "y": 10568,
+        "w": 3002,
+        "h": 2268
+      },
+      {
+        "id": "263:770",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20027",
+        "x": 24,
+        "y": 216,
+        "w": 1208,
+        "h": 176
+      },
+      {
+        "id": "263:793",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20030",
+        "x": 24,
+        "y": 216,
+        "w": 1208,
+        "h": 176
+      },
+      {
+        "id": "263:816",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20033",
+        "x": 24,
+        "y": 216,
+        "w": 1208,
+        "h": 176
+      },
+      {
+        "id": "304:2012",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20036",
+        "x": 24,
+        "y": 216,
+        "w": 40,
+        "h": 32
+      },
+      {
+        "id": "304:2014",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20039",
+        "x": 24,
+        "y": 262,
+        "w": 40,
+        "h": 32
+      },
+      {
+        "id": "304:2019",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20042",
+        "x": 24,
+        "y": 262,
+        "w": 376,
+        "h": 176
+      },
+      {
+        "id": "304:2029",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20045",
+        "x": 24,
+        "y": 262,
+        "w": 448,
+        "h": 416
+      },
+      {
+        "id": "368:3241",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20048",
+        "x": 24,
+        "y": 262,
+        "w": 40,
+        "h": 32
+      },
+      {
+        "id": "368:3243",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20051",
+        "x": 24,
+        "y": 262,
+        "w": 40,
+        "h": 32
+      },
+      {
+        "id": "368:3245",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20054",
+        "x": 24,
+        "y": 216,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "368:3247",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20057",
+        "x": 24,
+        "y": 216,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "368:3249",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20060",
+        "x": 24,
+        "y": 216,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "368:3329",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20063",
+        "x": 24,
+        "y": 262,
+        "w": 448,
+        "h": 416
+      },
+      {
+        "id": "372:3402",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20066",
+        "x": 24,
+        "y": 262,
+        "w": 40,
+        "h": 32
+      },
+      {
+        "id": "372:3404",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20069",
+        "x": 24,
+        "y": 262,
+        "w": 40,
+        "h": 32
+      },
+      {
+        "id": "372:3406",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20072",
+        "x": 24,
+        "y": 216,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "372:3408",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20075",
+        "x": 24,
+        "y": 216,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "372:3410",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20078",
+        "x": 24,
+        "y": 216,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "372:3490",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20081",
+        "x": 24,
+        "y": 262,
+        "w": 448,
+        "h": 416
+      },
+      {
+        "id": "381:3874",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20084",
+        "x": 24,
+        "y": 216,
+        "w": 40,
+        "h": 32
+      },
+      {
+        "id": "381:3877",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20087",
+        "x": 24,
+        "y": 216,
+        "w": 40,
+        "h": 32
+      },
+      {
+        "id": "381:3880",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20090",
+        "x": 24,
+        "y": 216,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "381:3883",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20093",
+        "x": 24,
+        "y": 216,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "381:3886",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20096",
+        "x": 24,
+        "y": 216,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "381:3979",
+        "category": "digits",
+        "kind": "master",
+        "parent": "512:20099",
+        "x": 24,
+        "y": 262,
+        "w": 448,
+        "h": 416
+      },
+      {
+        "id": "299:2011",
+        "category": "digits",
+        "kind": "source",
+        "parent": "512:20105",
+        "x": 24,
+        "y": 216,
+        "w": 120,
+        "h": 120
+      },
+      {
+        "id": "299:2012",
+        "category": "digits",
+        "kind": "source",
+        "parent": "512:20108",
+        "x": 24,
+        "y": 262,
+        "w": 120,
+        "h": 120
+      },
+      {
+        "id": "299:2013",
+        "category": "digits",
+        "kind": "source",
+        "parent": "512:20111",
+        "x": 24,
+        "y": 262,
+        "w": 120,
+        "h": 160
+      },
+      {
+        "id": "299:2014",
+        "category": "digits",
+        "kind": "source",
+        "parent": "512:20114",
+        "x": 24,
+        "y": 262,
+        "w": 120,
+        "h": 160
+      },
+      {
+        "id": "302:2011",
+        "category": "digits",
+        "kind": "source",
+        "parent": "512:20117",
+        "x": 24,
+        "y": 262,
+        "w": 120,
+        "h": 180
+      },
+      {
+        "id": "387:4869",
+        "category": "digits",
+        "kind": "source",
+        "parent": "512:20120",
+        "x": 24,
+        "y": 216,
+        "w": 135,
+        "h": 180
+      },
+      {
+        "id": "387:4870",
+        "category": "digits",
+        "kind": "source",
+        "parent": "512:20123",
+        "x": 24,
+        "y": 216,
+        "w": 135,
+        "h": 180
+      },
+      {
+        "id": "387:4871",
+        "category": "digits",
+        "kind": "source",
+        "parent": "512:20126",
+        "x": 24,
+        "y": 216,
+        "w": 135,
+        "h": 180
+      },
+      {
+        "id": "387:4872",
+        "category": "digits",
+        "kind": "source",
+        "parent": "512:20129",
+        "x": 24,
+        "y": 216,
+        "w": 135,
+        "h": 180
+      },
+      {
+        "id": "353:3065",
+        "category": "panel",
+        "kind": "review",
+        "parent": "512:20132",
+        "x": 120,
+        "y": 670,
+        "w": 4426,
+        "h": 1618
+      },
+      {
+        "id": "401:7086",
+        "category": "panel",
+        "kind": "review",
+        "parent": "512:20132",
+        "x": 120,
+        "y": 2745,
+        "w": 1900,
+        "h": 978
+      },
+      {
+        "id": "353:3074",
+        "category": "panel",
+        "kind": "master",
+        "parent": "512:20145",
+        "x": 24,
+        "y": 216,
+        "w": 1080,
+        "h": 250
+      },
+      {
+        "id": "359:3150",
+        "category": "panel",
+        "kind": "master",
+        "parent": "512:20148",
+        "x": 24,
+        "y": 262,
+        "w": 5.5,
+        "h": 5.5
+      },
+      {
+        "id": "359:3167",
+        "category": "panel",
+        "kind": "master",
+        "parent": "512:20151",
+        "x": 24,
+        "y": 216,
+        "w": 1180,
+        "h": 370
+      },
+      {
+        "id": "369:3372",
+        "category": "panel",
+        "kind": "master",
+        "parent": "512:20154",
+        "x": 24,
+        "y": 262,
+        "w": 515.3164672851562,
+        "h": 285.8342590332031
+      },
+      {
+        "id": "352:3065",
+        "category": "panel",
+        "kind": "source",
+        "parent": "512:20160",
+        "x": 24,
+        "y": 216,
+        "w": 480,
+        "h": 173.97984313964844
+      },
+      {
+        "id": "352:3066",
+        "category": "panel",
+        "kind": "source",
+        "parent": "512:20163",
+        "x": 24,
+        "y": 216,
+        "w": 480,
+        "h": 174.37770080566406
+      },
+      {
+        "id": "358:3144",
+        "category": "panel",
+        "kind": "source",
+        "parent": "512:20166",
+        "x": 24,
+        "y": 216,
+        "w": 480,
+        "h": 270.1435546875
+      },
+      {
+        "id": "368:3587",
+        "category": "panel",
+        "kind": "source",
+        "parent": "512:20169",
+        "x": 24,
+        "y": 262,
+        "w": 480,
+        "h": 270.1435546875
+      },
+      {
+        "id": "431:11988",
+        "category": "effects",
+        "kind": "review",
+        "parent": "512:20172",
+        "x": 120,
+        "y": 670,
+        "w": 3440,
+        "h": 1450
+      },
+      {
+        "id": "431:12222",
+        "category": "effects",
+        "kind": "review",
+        "parent": "512:20172",
+        "x": 120,
+        "y": 2577,
+        "w": 3440,
+        "h": 1240
+      },
+      {
+        "id": "454:14129",
+        "category": "effects",
+        "kind": "review",
+        "parent": "512:20172",
+        "x": 120,
+        "y": 4274,
+        "w": 3440,
+        "h": 2500
+      },
+      {
+        "id": "431:11991",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20188",
+        "x": 24,
+        "y": 262,
+        "w": 108,
+        "h": 108
+      },
+      {
+        "id": "431:11998",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20191",
+        "x": 24,
+        "y": 216,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12009",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20194",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12020",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20197",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12031",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20200",
+        "x": 24,
+        "y": 216,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12042",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20203",
+        "x": 24,
+        "y": 216,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12053",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20206",
+        "x": 24,
+        "y": 216,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12064",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20209",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12075",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20212",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12100",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20215",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12119",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20218",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12138",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20221",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12159",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20224",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12180",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20227",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12199",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20230",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "431:12225",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20233",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "431:12245",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20236",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "431:12275",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20239",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "431:12321",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20242",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "431:12377",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20245",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "433:12464",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20248",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "433:12477",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20251",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "433:12490",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20254",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "433:12503",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20257",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "433:12516",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20260",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "433:12529",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20263",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "433:12542",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20266",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:13946",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20269",
+        "x": 24,
+        "y": 262,
+        "w": 108,
+        "h": 108
+      },
+      {
+        "id": "454:13948",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20272",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:13954",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20275",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:13960",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20278",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:13966",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20281",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:13972",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20284",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:13978",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20287",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:13984",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20290",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:13990",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20293",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14006",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20296",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14017",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20299",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14028",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20302",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14041",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20305",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14054",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20308",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14065",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20311",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14080",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20314",
+        "x": 24,
+        "y": 308,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14087",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20317",
+        "x": 24,
+        "y": 308,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14094",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20320",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14101",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20323",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14108",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20326",
+        "x": 24,
+        "y": 308,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14115",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20329",
+        "x": 24,
+        "y": 308,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14122",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20332",
+        "x": 24,
+        "y": 308,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "454:14334",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20335",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "454:14359",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20338",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "454:14398",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20341",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "454:14460",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20344",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "466:14908",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20347",
+        "x": 24,
+        "y": 262,
+        "w": 108,
+        "h": 108
+      },
+      {
+        "id": "466:14913",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20350",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "466:14918",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20353",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "466:14923",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20356",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "466:14935",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20359",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "466:15274",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20362",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "466:15300",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20365",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "466:15342",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20368",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "466:15406",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20371",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "475:15661",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20374",
+        "x": 24,
+        "y": 262,
+        "w": 108,
+        "h": 108
+      },
+      {
+        "id": "475:15666",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20377",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "475:15674",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20380",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "475:15682",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20383",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "475:15697",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20386",
+        "x": 24,
+        "y": 262,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "id": "475:16219",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20389",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "475:16244",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20392",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "475:16285",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20395",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "475:16348",
+        "category": "effects",
+        "kind": "master",
+        "parent": "512:20398",
+        "x": 24,
+        "y": 262,
+        "w": 516,
+        "h": 286.2139892578125
+      },
+      {
+        "id": "430:11878",
+        "category": "photo",
+        "kind": "review",
+        "parent": "512:20401",
+        "x": 120,
+        "y": 670,
+        "w": 5200,
+        "h": 2741
+      },
+      {
+        "id": "453:12506",
+        "category": "photo",
+        "kind": "review",
+        "parent": "512:20401",
+        "x": 120,
+        "y": 3868,
+        "w": 5200,
+        "h": 3420
+      },
+      {
+        "id": "343:2994",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20414",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "430:11883",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20417",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "430:11913",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20420",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "430:11943",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20423",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "430:11973",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20426",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "430:12003",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20429",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "430:12033",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20432",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "430:12063",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20435",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "430:12093",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20438",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 860
+      },
+      {
+        "id": "453:12513",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20441",
+        "x": 24,
+        "y": 216,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:12550",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20444",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:12812",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20447",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:12849",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20450",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:13107",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20453",
+        "x": 24,
+        "y": 216,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:13144",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20456",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:13402",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20459",
+        "x": 24,
+        "y": 216,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:13439",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20462",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:13697",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20465",
+        "x": 24,
+        "y": 216,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:13734",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20468",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:13992",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20471",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:14029",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20474",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:14287",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20477",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:14324",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20480",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:14582",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20483",
+        "x": 24,
+        "y": 216,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "453:14619",
+        "category": "photo",
+        "kind": "master",
+        "parent": "512:20486",
+        "x": 24,
+        "y": 262,
+        "w": 590,
+        "h": 650
+      },
+      {
+        "id": "431:12433",
+        "category": "cost",
+        "kind": "review",
+        "parent": "512:20489",
+        "x": 120,
+        "y": 670,
+        "w": 2140,
+        "h": 1420
+      },
+      {
+        "id": "455:14304",
+        "category": "cost",
+        "kind": "review",
+        "parent": "512:20489",
+        "x": 120,
+        "y": 2547,
+        "w": 2500,
+        "h": 1900
+      },
+      {
+        "id": "481:16333",
+        "category": "cost",
+        "kind": "review",
+        "parent": "512:20489",
+        "x": 120,
+        "y": 4904,
+        "w": 3000,
+        "h": 1750
+      },
+      {
+        "id": "485:16634",
+        "category": "cost",
+        "kind": "review",
+        "parent": "512:20489",
+        "x": 120,
+        "y": 7111,
+        "w": 3500,
+        "h": 1840
+      },
+      {
+        "id": "489:16931",
+        "category": "cost",
+        "kind": "review",
+        "parent": "512:20489",
+        "x": 120,
+        "y": 9408,
+        "w": 3500,
+        "h": 2020
+      },
+      {
+        "id": "494:17635",
+        "category": "cost",
+        "kind": "review",
+        "parent": "512:20489",
+        "x": 120,
+        "y": 11885,
+        "w": 3500,
+        "h": 2020
+      },
+      {
+        "id": "496:17903",
+        "category": "cost",
+        "kind": "review",
+        "parent": "512:20489",
+        "x": 120,
+        "y": 14362,
+        "w": 2280,
+        "h": 1492.5
+      },
+      {
+        "id": "431:12436",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20517",
+        "x": 24,
+        "y": 262,
+        "w": 109.00689697265625,
+        "h": 109.00689697265625
+      },
+      {
+        "id": "455:14202",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20520",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "455:14208",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20523",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "455:14216",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20526",
+        "x": 24,
+        "y": 262,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "455:14220",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20529",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "455:14230",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20532",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "455:14238",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20535",
+        "x": 24,
+        "y": 262,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "455:14242",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20538",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "455:14252",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20541",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "455:14260",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20544",
+        "x": 24,
+        "y": 262,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "455:14264",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20547",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "455:14274",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20550",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "455:14282",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20553",
+        "x": 24,
+        "y": 262,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "455:14286",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20556",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "455:14296",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20559",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "466:14940",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20562",
+        "x": 24,
+        "y": 262,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "466:14944",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20565",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "475:15705",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20568",
+        "x": 24,
+        "y": 262,
+        "w": 88,
+        "h": 96
+      },
+      {
+        "id": "475:15709",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20571",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "481:16326",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20574",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "485:16613",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20577",
+        "x": 24,
+        "y": 262,
+        "w": 75,
+        "h": 75
+      },
+      {
+        "id": "485:16615",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20580",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "485:16623",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20583",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "489:16884",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20586",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "489:16896",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20589",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "489:16907",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20592",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "489:16919",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20595",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "494:17610",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20598",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "494:17623",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20601",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "496:17699",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20604",
+        "x": 24,
+        "y": 262,
+        "w": 108,
+        "h": 108
+      },
+      {
+        "id": "496:17892",
+        "category": "cost",
+        "kind": "master",
+        "parent": "512:20607",
+        "x": 24,
+        "y": 262,
+        "w": 109,
+        "h": 109
+      },
+      {
+        "id": "120:132",
+        "category": "intro",
+        "parent": "120:131",
+        "x": 240,
+        "y": -420,
+        "w": 12600,
+        "h": 261
+      }
+    ],
+    "audit": {
+      "overflow": [],
+      "overlap": [],
+      "actual": [
+        {
+          "id": "512:19823",
+          "w": 8500,
+          "h": 8770,
+          "children": 3
+        },
+        {
+          "id": "512:19830",
+          "w": 8500,
+          "h": 31259,
+          "children": 28
+        },
+        {
+          "id": "512:19885",
+          "w": 11800,
+          "h": 25461.7734375,
+          "children": 17
+        },
+        {
+          "id": "512:19913",
+          "w": 6600,
+          "h": 15597,
+          "children": 19
+        },
+        {
+          "id": "512:19950",
+          "w": 5400,
+          "h": 12646.7626953125,
+          "children": 22
+        },
+        {
+          "id": "512:20002",
+          "w": 3400,
+          "h": 20190,
+          "children": 49
+        },
+        {
+          "id": "512:20132",
+          "w": 4800,
+          "h": 6135.1435546875,
+          "children": 15
+        },
+        {
+          "id": "512:20172",
+          "w": 3800,
+          "h": 18626.7109375,
+          "children": 79
+        },
+        {
+          "id": "512:20401",
+          "w": 5600,
+          "h": 12575,
+          "children": 31
+        },
+        {
+          "id": "512:20489",
+          "w": 4600,
+          "h": 20042.5078125,
+          "children": 47
+        }
+      ],
+      "pageRootCount": 13,
+      "navigation": {
+        "w": 12000,
+        "h": 664,
+        "children": 5
+      },
+      "content": {
+        "roots": 239,
+        "nodes": 29489,
+        "missing": [],
+        "mismatches": []
+      },
+      "visualReviewed": [
+        "512:20610",
+        "512:20132"
+      ],
+      "newTextCount": 531,
+      "newTextFont": "Noto Sans JP",
+      "fontMismatches": 0,
+      "navigationLinks": 10,
+      "placeholders": 0
+    },
+    "date": "2026-11-11",
+    "status": "整理完了",
+    "pageId": "120:131"
+  },
+  "terminology": {
+    "date": "2026-11-11",
+    "status": "確定用語の反映完了",
+    "definitions": {
+      "効果欄フレーム": "カード下部の横長の金縁つき枠",
+      "効果リング": "白い図案を囲む金色の円",
+      "効果アイコン": "牙・羽・毒など白い図案",
+      "効果シンボル": "効果リング＋効果アイコン"
+    },
+    "pagesInvestigated": 9,
+    "nodes": 536,
+    "fields": {
+      "total": 615,
+      "changed": 435,
+      "alreadyMatched": 178,
+      "originalTextRetained": 2
+    },
+    "definitionBoard": "530:20833",
+    "navigation": "512:20610",
+    "navigationLink": "533:23304",
+    "historicalAnnotation": "533:23303",
+    "historicalTextExceptions": [
+      "34:756",
+      "34:787"
+    ],
+    "exceptionReason": "Helvetica Neue原文を保持しNoto Sans JP注記で現在用語を補足",
+    "ambiguousRetained": 12,
+    "protected": [
+      "IDs",
+      "references",
+      "variant property keys",
+      "asset filenames",
+      "game copy",
+      "role/tribe icons",
+      "SPEC_BLOCK body",
+      "card appearance and dimensions"
+    ],
+    "audit": {
+      "afterMismatchesOutsideExpectedExceptions": 0,
+      "textOverflow": 0,
+      "nonTextDimensionChanges": 0,
+      "annotationAutoHeight": {
+        "id": "194:768",
+        "before": 252,
+        "after": 288,
+        "contained": true
+      },
+      "visualReviewedByParent": [
+        "530:20833",
+        "512:20610"
+      ],
+      "navigationHeight": 750,
+      "columnStartY": 1000
+    },
+    "divisionFollowup": {
+      "source": "BCE報告",
+      "version": "0.3.66",
+      "implementationAndDeviceCheck": "完了との報告受領",
+      "saved": "完了との報告受領",
+      "bgaDeviceCheck": "未実施"
+    },
+    "next": "効果アイコン登録・リング内サイズ比較の目的確認待ち、制作未着手"
+  },
+  "effectIconSizingComparison": {
+    "date": "2026-11-11",
+    "status": "90％規格正式採用・白図案4代表を確定登録",
+    "recommendedRatio": 0.9,
+    "review": "540:19857",
+    "reviewSize": [3440,2680],
+    "page": "120:131",
+    "columns": [
+      {"id":"540:19862","ratio":null},
+      {"id":"540:20243","ratio":0.75},
+      {"id":"540:20645","ratio":0.85},
+      {"id":"540:21047","ratio":0.9}
+    ],
+    "sources": [
+      {"key":"Hunt","source":"475:15669","center":{"x":71,"y":68.25},"radius":43.9174433631},
+      {"key":"Flying","source":"475:15677","center":{"x":72,"y":68.25},"radius":47.3648553326},
+      {"key":"Poison","source":"475:15690","center":{"x":83.5,"y":93},"radius":62.0230354177},
+      {"key":"Hidden","source":"475:15700","center":{"x":73,"y":70.25},"radius":44.1463896721}
+    ],
+    "measurement": {"alphaThreshold":16,"safetyRadiusAt180":70,"ratios":[0.75,0.85,0.9],"currentRadiusRatios":{"hunt":0.627,"flying":0.677,"poison":0.886,"hidden":0.631},"visibleDiameterAt108":[63,71.4,75.6],"visibleDiameterAt88":[51.333,58.178,61.6],"edgeMarginsAt88":[8.56,5.13,3.42]},
+    "candidates": [
+      {"id":"540:20247","key":"Hunt","ratio":0.75,"scale":1.1954247783948,"position":[5.12484073638916,8.412259101867676],"targetRadius":52.5},
+      {"id":"540:20256","key":"Flying","ratio":0.75,"scale":1.1084167708597563,"position":[10.193992614746094,14.350555419921875],"targetRadius":52.5},
+      {"id":"540:20265","key":"Poison","ratio":0.75,"scale":0.8464597007617215,"position":[19.320615768432617,11.279248237609863],"targetRadius":52.5},
+      {"id":"540:20276","key":"Hidden","ratio":0.75,"scale":1.1892252206793568,"position":[3.186558961868286,6.456928253173828],"targetRadius":52.5},
+      {"id":"540:20649","key":"Hunt","ratio":0.85,"scale":1.35481474884744,"position":[-6.191847324371338,-2.466106653213501],"targetRadius":59.5},
+      {"id":"540:20658","key":"Flying","ratio":0.85,"scale":1.2562056736410572,"position":[-0.44680851697921753,4.263962745666504],"targetRadius":59.5},
+      {"id":"540:20667","key":"Poison","ratio":0.85,"scale":0.9593209941966178,"position":[9.896697044372559,0.7831475138664246],"targetRadius":59.5},
+      {"id":"540:20678","key":"Hidden","ratio":0.85,"scale":1.3477885834366043,"position":[-8.388566970825195,-4.682147979736328],"targetRadius":59.5},
+      {"id":"540:21051","key":"Hunt","ratio":0.9,"scale":1.43450973407376,"position":[-11.850191116333008,-7.905289173126221],"targetRadius":63},
+      {"id":"540:21060","key":"Flying","ratio":0.9,"scale":1.3301001250317075,"position":[-5.767209053039551,-0.7793335318565369],"targetRadius":63},
+      {"id":"540:21069","key":"Poison","ratio":0.9,"scale":1.015751640914066,"position":[5.1847381591796875,-4.464902400970459],"targetRadius":63},
+      {"id":"540:21080","key":"Hidden","ratio":0.9,"scale":1.4270702648152283,"position":[-14.176129341125488,-10.251686096191406],"targetRadius":63}
+    ],
+    "cards": [
+      {"id":"540:19909","ratio":null,"size":[590,860],"effectMain":["475:15666","475:15674","475:15682","475:15697"]},
+      {"id":"540:20285","ratio":0.75,"size":[590,860],"effectMain":["540:20247","540:20256","540:20265","540:20276"]},
+      {"id":"540:20687","ratio":0.85,"size":[590,860],"effectMain":["540:20649","540:20658","540:20667","540:20678"]},
+      {"id":"540:21089","ratio":0.9,"size":[590,860],"effectMain":["540:21051","540:21060","540:21069","540:21080"]}
+    ],
+    "ringReference": "475:15661",
+    "audit": {"candidateCount":12,"cardCount":4,"sourceChanges":0,"existingShelfMoves":0,"textOverflow":0,"columnOverlaps":0,"center":[90,90],"radii":[52.5,59.5,63],"effectXY":{"x":[92,198,304,410],"y":670,"size":88},"explanatoryFont":"Noto Sans JP","cardFont":"Tinos","parentVisualAudit":"pass"},
+    "existingAssetsAndGameUnchanged": true,
+    "allEffectRegistrationAndExpansion": "サイズ規格は全アイコンへ採用。実体登録は4代表のみ、残り全種への展開は未実施",
+    "saveRequest": "正式採用登録完了後に親がBCEへまとめて依頼",
+    "previousRecommendation": {"ratio":0.85,"status":"比較時の旧推奨"},
+    "adoptedRatio": 0.9,
+    "adoptedDate": "2026-11-11",
+    "adoptionScope": "白い効果アイコンのサイズ規格のみ。リング色・形・金属版は対象外",
+    "libraryRegistration": {"date":"2026-11-11","review":{"id":"544:21179","bounds":{"x":440,"y":8812.833984375,"width":4900,"height":393}},"masterShelf":{"id":"544:21157","bounds":{"x":5880,"y":9350,"width":2500,"height":390}},"components":[{"id":"544:21163","key":"Hunt","jp":"狩り","source":"540:21057","icon":"544:21164","sourcePosition":[-11.850191116333008,-7.905289173126221],"clonePosition":[-11.850191116333008,-7.905289173126221],"size":[180,180],"reviewInstance":"544:21185"},{"id":"544:21167","key":"Flying","jp":"飛翔","source":"540:21066","icon":"544:21168","sourcePosition":[-5.767209053039551,-0.7793335318565369],"clonePosition":[-5.767209053039551,-0.7793335318565369],"size":[180,180],"reviewInstance":"544:21189"},{"id":"544:21171","key":"Poison","jp":"毒","source":"540:21075","icon":"544:21172","sourcePosition":[5.1847381591796875,-4.464902400970459],"clonePosition":[5.1847381591796875,-4.464902400970459],"size":[180,180],"reviewInstance":"544:21193"},{"id":"544:21177","key":"Hidden","jp":"潜伏","source":"540:21086","icon":"544:21178","sourcePosition":[-14.176129341125488,-10.251686096191406],"clonePosition":[-14.176129341125488,-10.251686096191406],"size":[180,180],"reviewInstance":"544:21199"}],"ringIncluded":false,"registeredRepresentatives":4,"allEffectExpansion":false,"geometry":{"slot":[180,180],"center":[90,90],"safetyRadius":70,"iconRadius":63,"alphaThreshold":16},"audit":{"existingShelfMoves":0,"textOverflow":0,"fontBad":0,"galleryContained":true,"parentVisualAudit":"pass"}}
+  },
+  "currentMaster": {
+    "date": "2026-11-12",
+    "status": "歴史的な値は下位キーに保持。カード共通配置はlatestAdoptions20261126、BASIC背景の紙面端修正はbasicBackground20261126を優先。ゲームへの一斉反映は未実施",
+    "basicBackground20261126": {"status":"BASICのみ修正済み・他7バイオームの紙面端は未照合・ゲーム未反映","figmaSource":"1294:133","figmaMasterBoard":"1413:827","sourcePaperImageHash":"a04b571117e904af2f544b84eca65e83023df511","paperImageCropTransform":[[0.92,0,0.04],[0,0.94,0.03]],"size":[590,860],"outerBlackVector":{"cornerRadius":24,"widthStraightPx":10},"innerPaper":{"position":[10,10],"size":[570,840],"cornerRadius":14},"reason":"旧PNGの黒い輪郭画素をベクター内角の内側に表示しない。紙面は同じ画像ハッシュを使用し、色調補正はしない"},
+    "latestAdoptions20261126": {"status":"遼確定・Figma06.5へ登録済み・ゲーム未反映","figmaReview":"1388:51924","confirmedPage":"1357:51261","assembledMaster":"1396:588","card":{"size":[590,860],"outline":10,"center":[295,430]},"illustration":{"position":[37,131],"size":[516,516]},"photoFringe":{"sourceVersion":"V18","position":[12,101],"displaySize":[566,563],"centerX":295},"effectPanel":{"position":[43,616],"displaySize":[504,195],"centerX":295,"component":"1398:827","sourcePng":"materials/frames/effects/EFFECT_PANEL_V007_TIGHT_BOUNDS.png","sourcePngSize":[503,195]},"stats":{"attack":{"position":[23,514],"size":[112,160],"centerX":79},"health":{"position":[455,514],"size":[112,160],"centerX":511}},"effectRing":{"position":[241,652],"size":[108,108],"centerX":295},"cost":{"frame":{"position":[21,21],"size":[109,109]},"numeral":{"position":[21,20],"size":[109,109]}},"name":{"position":[129,41],"textFrame":[340,62],"font":"Tinos Regular","fontSize":54,"letterSpacingPercent":0,"horizontalAlign":"LEFT","verticalAlign":"CENTER","wrap":false},"role":{"position":[132,97],"textFrame":[220,29],"font":"Tinos Regular","fontSize":25,"letterSpacingPercent":2,"horizontalAlign":"LEFT","verticalAlign":"CENTER","wrap":false},"serial":{"format":"バイオーム固有の頭文字+数字2桁","position":[529,819],"textFrame":[36,16],"font":"Tinos Regular","fontSize":20,"letterSpacingPercent":2,"horizontalAlign":"RIGHT","verticalAlign":"CENTER","rightEdgeX":565,"bottomEdgeY":835,"distanceFromPaperRightAndBottom":15,"wrap":false},"beastTribeExample":{"position":[483,38],"size":[70,77]}},
+    "latestAdoptions20261124": {"status":"遼採用・ゲーム未反映","materialsGlossary":"1235:45773","tribeLibrary":"1235:45885","tribes":{"BEAST":{"version":"V007","position":[483,38],"size":[70,77],"main":"1225:45762"},"INSECT":{"version":"V003","position":[488,37],"size":[60,78],"main":"1209:45762"},"HERPETOFAUNA":{"version":"V003","position":[480,37],"size":[76,78],"main":"1218:45761"},"FISH":{"version":"V003","position":[480,37],"size":[76,78],"main":"1218:45766"},"BIRD":{"version":"V003","position":[484,40],"size":[68,72],"main":"1209:45771"},"PLANT":{"version":"V003","position":[483,38],"size":[70,76],"main":"1209:45774"},"DECOMPOSER":{"version":"V003","position":[484,37],"size":[69,78],"main":"1209:45777"}},"headerB":{"review":"1156:41179","cost":{"position":[27,17],"size":[109,109]},"name":{"position":[145,36],"font":"Tinos Regular","fontSize":54},"role":{"baselinePredator":[149,100],"baselineConsumer":[146,100],"font":"Tinos Regular","fontSize":25,"adoptedPredator":[151,100],"adoptedConsumer":[148,100],"adoptionReview":"1245:46498","adoptionStatus":"採用","comparisonHistory":{"predatorPlus4":[153,100],"consumerPlus4":[150,100],"predatorPlus6":[155,100]}},"serial":{"position":[500,809],"font":"Tinos Regular","fontSize":23}}},
+    "headerText20261125": {"status":"左揃えと役割X=名前X+2は遼採用。縦位置と番号Xは比較中","figmaReview":"1273:133","align":"LEFT","nameX":145,"roleX":147,"font":{"name":"Tinos Regular 54px","role":"Tinos Regular 25px","serial":"Tinos Regular 23px"},"comparisons":{"A":{"nameY":36,"roleY":100},"B":{"nameY":41,"roleY":100},"C":{"nameY":41,"roleY":{"Wolf":107,"Worker Ant":108}}},"serialCandidate":[530,809]},
+    "serialAdoption20261126": {"status":"旧採用・latestAdoptions20261126.serialで置換","source":"1306:50274","figmaReview":"1357:50738","confirmedLibrary":"1385:136","font":"Tinos Regular","fontSize":23,"letterSpacing":{"unit":"PERCENT","value":2},"textFrame":{"position":[515,813],"size":[50,17],"horizontalAlign":"RIGHT","verticalAlign":"CENTER","rightEdgeX":565,"topY":813,"wrap":false},"variableLengthRule":"右端X565と上端Y813を固定し、幅に応じて左端X=565-width"},
+    "symmetryComparison20261126": {"status":"比較履歴。採用値はlatestAdoptions20261126","figmaReview":"1388:51924","cardCenter":[295,430],"redCross":{"verticalX":295,"horizontalY":430},"illustration":{"x":37,"width":516,"centerX":295},"photoFringe":{"x":10,"width":570,"centerX":295},"effectPanelBPlusPlus":{"x":43,"y":616,"size":[504,195],"centerX":295},"effectRing":{"x":241,"width":108,"centerX":295},"stats":{"attackCenterX":79,"healthCenterX":511,"distanceFromCenter":216},"adoptedPanelUnchanged":{"x":43,"y":616,"size":[503,195]}},
+    "figmaPage": "120:131",
+    "figmaSpec": "556:21163",
+    "figmaNavigation": "557:21163",
+    "confirmedLibrary": "395:6017",
+    "wolfGeometryReference": "496:18458",
+    "wolfPhotoAdoptionReference": "585:22012",
+    "coordinateOrigin": "カード左上。effectLayoutsのみ効果欄フレーム左上",
+    "card": {"size": [590, 860], "outline": 10, "outlineStatus": "2026-11-25：全8バイオームを黒外周ベクター形状・既存紙面画像で再制作。Figma 04.8下段が現行。完成カード・ゲーム未反映", "basic10pxCandidate": {"component":"682:30043","review":"682:30040","paperPosition":[10,10],"paperSize":[570,840],"outerCorner":24,"innerCorner":14,"paperColorStatus":"低黄味候補・未決"}, "existingBackgroundGeometry": {"outline": 9, "outerCorner": 24, "innerCorner": 15, "paperSize": [572, 842]}, "outsideCornersTransparent": true, "biomeComponentSet": "237:675", "biomeComponents": {"BASIC":"237:676","MICROCOSM":"237:678","PLAINS":"237:680","FOREST":"237:682","OCEAN":"237:684","DRYLANDS":"237:686","COLDLANDS":"237:688","ABYSS":"237:690"}, "biome10pxVectorComponents": {"BASIC":"1294:133","MICROCOSM":"1295:133","PLAINS":"1295:136","FOREST":"1295:139","OCEAN":"1295:142","DRYLANDS":"1295:145","COLDLANDS":"1295:148","ABYSS":"1295:151"}, "biome10pxGeometry": {"outerCorner":24,"paperPosition":[10,10],"paperSize":[570,840],"innerCorner":14,"paperSource":"04.8上段の10px PNGと同じ座標の紙面画素"}},
+    "header": {
+      "name": {"font":"Tinos Regular","fontSize":51.099998474121094,"position":[146,34],"wolfNode":"496:18467","longTextPolicy":"未決"},
+      "role": {"font":"Tinos Regular","fontSize":23.163970947265625,"position":[148,89],"letterSpacingPercent":2,"wolfNode":"496:18468","colorByRole":"この一覧では未確定"},
+      "tribe": {"position":[467,37],"wolfSize":[83.1177749633789,83.1177749633789],"wolfNode":"496:18470","writtenLabel":"〇〇族"},
+      "serial": {"font":"Tinos Regular","fontSize":23.163970947265625,"position":[491,800],"box":[98.78752899169922,26.570436477661133],"alignment":"CENTER","letterSpacingPercent":2,"wolfNode":"496:18469","longTextPolicy":"未決"}
+    },
+    "headerComparison": {"status":"上部情報の未採用比較案","originalReview":"666:28387","adjustedReview":"682:29101","section":"512:19885","explanation":"684:29815","cards":{"H":"682:29103","I":"682:29177","J":"682:29251"},"cost":{"position":[29,20],"size":[109,109],"unchanged":true},"name":{"position":[156,30],"font":"Tinos Bold","size":50,"stroke":false},"role":{"position":[156,84],"font":"Tinos Bold","size":24,"stroke":false},"tribe":{"position":[462.5,31],"size":[88,88]},"visualLeftRightEdge":39,"comparisonBackgroundOutline":9,"longNameFit":"未検証"},
+    "headerAlternatives": {"status":"遼採否待ち・Tinos Regularでの3案","review":"687:29815","explanation":"688:30529","section":"512:19885","base":"666:28417","basePanel":[536,307],"nameTop":44,"gapFromNinePxOutlineInnerTop":35,"variants":[{"key":"A","card":"687:29817","name":{"position":[156,44],"size":44,"stroke":0.68},"role":{"position":[156,93],"size":22,"stroke":0.68},"cost":{"position":[29,20],"size":109},"tribe":{"position":[462.5,30],"size":88}},{"key":"B","card":"687:30129","name":{"position":[163,44],"size":47,"stroke":0.95},"role":{"position":[163,96],"size":23.5,"stroke":0.95},"cost":{"position":[27,17],"size":116},"tribe":{"position":[458,28],"size":94}},{"key":"C","card":"687:30441","name":{"position":[170,44],"size":50,"stroke":1.3},"role":{"position":[170,99],"size":24.5,"stroke":1.1},"cost":{"position":[25,14],"size":123},"tribe":{"position":[453.5,25],"size":100}}],"bgaProvisionalPreference":"B","smallCardVisualWidth":120,"longNameAndOtherRolesChecked":false,"tenPxBackgroundApplied":false},
+    "photo": {"position":[37,118],"size":[516,516],"square":true,"wolfNode":"585:22014","adoptedBasicConnection":{"status":"確定・BASIC Wolfの見た目と重ね順","reviewNode":"585:22012","displayClipPosition":[37,118],"displayClipSize":[516,510],"displayBottomY":628,"horizontalFadeEach":20.64,"fullyVisibleWidth":474.72,"bottomRestorePosition":[37,118],"bottomRestoreSize":[516,510],"alphaRampY":[577.24,618.52],"above":"粒状紙縁・発光","below":"効果欄フレーム"},"comparisonV1":{"status":"比較制作済み・遼の採否待ち","wolfComparison":"598:22295","wolfCard":"599:23138","horizontalFadeLeft":22.64,"horizontalFadeRight":20.64,"fullyVisibleWidth":472.72,"bottomDarkening":{"cardY":[618,628],"maxOpacity":0.28},"photoConnectionComponents":{"BASIC":"599:23511","MICROCOSM":"599:23512","PLAINS":"599:23613","FOREST":"599:23722","OCEAN":"599:23831","DRYLANDS":"599:23932","COLDLANDS":"599:24041","ABYSS":"599:24142"},"biomeGallery":"599:24243","topAlphaOtherSeven":[[0,0],[51.6,0.35],[103.2,0.85],[134.16,1]],"basicTopFadeToOpaque":51.6,"previewPng":"scratch/bga-preview/B08_photo.png","gameComparison":"BCEへ仮表示依頼済み・結果待ち"},"pendingTune":["比較V2の遼による採否","発光量の最終判断","FORESTとABYSSの文字判読性","文字・コストの大きさと整列","長い名前への対応","種族シンボルの大きさ","ゲームでの比率と重ね表示"],"comparisonV2":{"status":"比較制作済み・遼採否待ち","diagnosticWolf":"606:24892","singlePhotoWolf":"606:25208","cause":"Photo Fringeが写真より前面で下部の実画を薄め、白帯が残った","childrenOrder":["Photo Fringe Glow","single photo"],"photoAboveFringe":true,"photoFadeEdges":["top","left","right"],"bottomOpaque":true,"displayClipPosition":[37,118],"displayClipSize":[516,510],"displayBottomY":628,"effectPanelPosition":[37,564],"photoConnectionComponents":{"BASIC":"599:23511","MICROCOSM":"599:23512","PLAINS":"599:23613","FOREST":"599:23722","OCEAN":"599:23831","DRYLANDS":"599:23932","COLDLANDS":"599:24041","ABYSS":"599:24142"},"biomeGallery":"599:24243","retained":"各部品の元画像・7種の上端134.16pxフェード","removedChildren":["bottom photo fill","dark reflection suppression"],"adoptedWolfUnchanged":"585:22012","gameAssetsUnchanged":true}},
+    "gameDisplayPreview": {"status":"BCEブラウザ仮差し込み完了・アプリ原本未変更","wolfPng":"scratch/bga-preview/B08_photo.png","screenshots":["scratch/bga-preview/cmp_cards.png","scratch/bga-preview/cmp_zoom.png","scratch/bga-preview/cmp_zukan.png"],"currentCardSize":[242,340],"candidateCardSize":[590,860],"sameWidthHeightIncreasePercent":3.7487537388,"handAt140Px":{"oldHeight":197,"newHeight":204,"observedIncreasePercent":3.5},"encyclopediaNameDropPx":7,"currentCssOverlayY":{"statsTop":593.4,"effectBoxTop":662.2},"newPrintY":{"statsBadgeTop":522,"oneEffectTop":660},"visible":"拡大では新写真と牙が明瞭。コスト丸はほぼ一致","knownMismatch":"変動数値丸が六角形下半分に乗り印刷数字が見える。継承効果の暗い箱は狭く、印刷リングがのぞく。図鑑でWolfだけ縦に飛び出す","integrationPolicy":"全カードを新比率へ統一する際にBCEがCSS・ヒント面・空枠を調整。Wolfだけの先行差し替えはしない"},
+    "gameIntegrationAfterAdoption": {"status":"未実施・全カード一斉切替時のBCE対応項目","statOverlay":{"current":{"widthPercent":21,"topPercent":69,"centerYOn860":655,"leftPercent":4},"newBadge":{"positionAttack":[35,522],"positionHealth":[443,522],"centerY":602,"size":[112,160]},"centerOffsetPx":53,"horizontalOffsetPx":11,"suggested":{"sidePercent":5.9,"centerYPercent":70,"widthPercent":19}},"costOverlay":{"currentPositionOn590x860":[24,26],"currentWidthPx":100,"newPrintPosition":[29,20],"newPrintWidthPx":109,"visualIssue":false},"inheritedEffectBox":{"currentBoundsOn590x860":[153,662,437,791],"newPanelBounds":[37,564,553,850],"oneEffectRingTop":660},"files":["app/style.css:44-49","app/style.css:175-176","app/src/screens/pick.js:38","app/src/screens/tutorial.js:5"],"fileLinesObservedOn":"2026-11-11","mixedRatioWarning":"242px基準のコスト・種族切り抜きがWolfだけ新規格だと誤位置になる"},
+    "gameCompositionPlan": {"status":"BGA判断をBCEへ連携・実装未着手","cardBase":"数字なしのV5攻撃体力枠＋牙／白ハート、V7空の効果欄。写真接続の採用案は遼確認待ち","statDigits":{"method":"常時画像差し替え・CSS丸なし","range":[0,20],"colors":["white","green","red"],"badgeLocalPosition":[12,22],"size":[88,96]},"effects":{"method":"暗いCSS箱なし。透明な効果リング＋白図案を全効果に横一列配置","layoutReference":"currentMaster.effectLayouts","ringColorAndForm":"遼の採否待ち"},"previewWolfPng":"印刷数字入りで写真比較用。ゲーム用土台ではない","rollout":"全カード同時に比率・数字・効果・ヒント切り抜きを切替"},
+    "gameDynamicValuePolicy": {"status":"BGA設計連携・素材未制作・アプリ未実装","cost":{"method":"数字画像を常時差し替え","emptyBase":"499:19035","localNumeralPosition":[19.3,16.1],"numeralSize":[70.4,76.8],"currentRange":[0,4],"normal":"shadowless black","decreased":{"proposedColor":"#507A3E","finalVisualApproval":false},"increased":{"proposedColor":"#C2332D","usedByCurrentRules":false,"finalVisualApproval":false}},"statAbove20":{"method":"同じ88×96枠へ文字で代用し、正しい値を表示","fontApproximation":"Tinos Bold","colors":["white","green","red"],"threeDigitsFitTestPending":true},"effectCount":{"currentMaximum":4,"layout":"currentMaster.effectLayouts","fivePlus":"現行ルールでは発生しない"},"effectSource":{"existingPngCount":15,"useAsSource":true,"allFinalNinetyPercentAssetsReady":false,"ringColorAndForm":"遼採否待ち"}},
+    "effectPanel": {"position":[37,564],"displaySize":[516,286.214],"component":"398:6133","sourceSize":[515.3164672851562,285.8342590332031],"version":"V7"},
+    "stats": {"badgeSize":[112,160],"attackPosition":[23,514],"healthPosition":[455,514],"placementStatus":"2026-11-23 遼採用：Figma20 D。左右の中心79/511＝カード中心295から各216px","frameSet":"288:1967","frameVersion":"V5","shadowVersion":"V5","internal":{"framePosition":[0,0],"numberPosition":[12,22],"numberSize":[88,96],"emblemPosition":[36,108],"emblemSize":[40,32]},"values":{"range":[0,20],"colors":["Normal white","Increased green","Decreased red"],"numberCount":63,"assembledBadgeCount":126,"attackSets":["405:10031","405:10805","405:11611"],"healthSets":["405:10402","405:11208","405:12014"]}},
+    "effectLayouts": {"centerCardY":714,"centerPanelY":150,"units":"px","patterns":[{"count":1,"size":108,"x":[204],"y":96},{"count":2,"size":108,"x":[132,276],"y":96},{"count":3,"size":108,"x":[84,204,324],"y":96},{"count":4,"size":88,"x":[55,161,267,373],"y":106}],"outOfRange":"未決"},
+    "effectIcon": {"slot":[180,180],"visibleCenter":[90,90],"measurementAlphaThreshold":16,"safeRadius":70,"adoptedRatio":0.9,"visibleRadius":63,"registeredRepresentatives":{"Hunt":"544:21163","Flying":"544:21167","Poison":"544:21171","Hidden":"544:21177"},"otherIconsExpanded":false,"ringColorAndForm":"未決"},
+    "cost": {"position":[29,20],"size":[109,109],"componentWith3":"496:17688","emptyComponent":"499:19035","ring":{"component":"496:17495","count":1,"widthFactor":1.2,"position":[10,10],"size":[89,89]},"surface":{"component":"489:16882","position":[17,17],"size":[75,75]},"blackNumeral3":{"component":"494:17606","shadow":false,"position":[19.3,16.1],"size":[70.4,76.8]},"otherNumeralsExpanded":false},
+    "layerOrderBottomToTop": ["背景（10px黒外周ベクター・紙面画像）","正方形生物画","粒状紙縁・発光","BASIC Wolf採用の下辺実画像補填","効果欄フレーム・効果シンボル","名前・役割・ID・種族図案","攻撃・体力","コスト"],
+    "coordinatePolicy": "カード子部品のX/Yと表示用文字サイズは整数。元画像の比率・内部素材の寸法は勝手に丸めない",
+    "unresolved": ["長い名前とIDの収め方","効果0個と5個以上の扱い","BASIC写真接続の比較V1の採否","他7バイオームの写真境界と発光の最終表現","FORESTとABYSSの文字判読性","効果リング色・形の採否","コスト3以外の数字","ゲーム読込規格・表示比較結果"]
+  }
+}

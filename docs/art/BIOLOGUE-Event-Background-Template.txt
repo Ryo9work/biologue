@@ -1,0 +1,55 @@
+BIOLOGUE イベント背景素材プロンプト規格（初版）
+
+用途
+Generate one standalone background illustration for a BIOLOGUE event scene.
+
+Not a card / not UI
+Do not generate a card.
+Do not generate UI.
+Do not generate a card frame or slot.
+Do not place text, labels, icons, numbers, or interface elements unless explicitly requested.
+
+Style
+Painted natural-history fantasy background.
+Illustrative realism, not photorealistic camera output.
+Painterly texture with visible brushwork.
+The image should feel like a hand-painted trading-card-game event illustration or a naturalist scene painting.
+The center area should be more readable and slightly more detailed.
+Toward the outer edges, use broader brushstrokes and less detailed rendering.
+Avoid uniformly sharp detail across the whole image.
+
+Visual character
+Moody, atmospheric, organic, and biologically grounded.
+The scene should feel immersive and tactile, as if the viewer has discovered something in the wild.
+The image should have a quiet but slightly ominous tension.
+
+Composition
+Design the scene around a clear focal subject in the central area.
+The environment should support the subject and suggest exploration or discovery.
+The background should not overpower the central motif.
+Create depth and a believable natural habitat.
+
+Lighting
+Natural dramatic lighting.
+Use soft forest light, filtered light, overcast woodland light, or subtle shafts of light as appropriate.
+No artificial glow or fantasy magic lighting.
+
+Texture and rendering
+Center: clearer and more specific.
+Edges: looser, broader, more painterly.
+Do not make the whole image equally crisp.
+Do not let it look like a photograph.
+
+Biological grounding
+All plants, fruits, fungi, and environmental elements should feel ecologically plausible.
+The scene may be stylized, but should still feel rooted in natural observation.
+
+Do not
+- make it photorealistic
+- make it look like concept art with glossy game lighting
+- over-render every leaf and texture equally
+- make the background busier than the focal subject
+- turn the scene into fantasy magic or surreal dream imagery
+
+追加確定ルール（2026-10-14）
+- カードスロット用の空白を背景へ作らない。主題は中央まで描いてよく、カードスロットはFigma / UI側で上から重ねる。

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>W2 画面の流れ</title>
+<!-- W2の画面の流れ（ワイヤーフレームの手前）。BCIが§11「良い形」から起こした叩き台。
+     画像化：Chrome headless で storyboard.html#1〜#8、#all を撮る（README.md）。 -->
+<style>
+:root{--paper:#efe6d2;--paper2:#e4d7ba;--ink:#3a3226;--sub:#7a6d58;--gold:#a8842c;--red:#b0412e;--green:#4f7a3a;--line:#b9a988;--hud:#2f2a22}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Hiragino Sans",sans-serif;color:var(--ink);background:#d9cdb2}
+.f{display:none;width:1280px}
+.f.on{display:block}
+.scr{position:relative;width:1280px;height:720px;background:var(--paper);overflow:hidden;border-bottom:3px solid var(--ink)}
+.cap{height:150px;background:#fbf7ee;padding:14px 22px;display:grid;grid-template-columns:330px 1fr 1fr 1fr;gap:18px;font-size:15px;line-height:1.5}
+.cap h2{font-family:"Hiragino Mincho ProN",serif;font-size:24px;line-height:1.25}
+.cap h2 small{display:block;font-size:14px;color:var(--sub);font-family:"Hiragino Sans",sans-serif}
+.cap b{display:block;font-size:13px;color:var(--sub);margin-bottom:2px}
+/* HUD */
+.hud{position:absolute;inset:0 0 auto 0;height:56px;background:var(--hud);color:#efe6d2;display:flex;align-items:center;gap:18px;padding:0 18px;font-size:14px}
+.era{display:flex;gap:3px}.era span{padding:3px 7px;border:1px solid #6b604c;border-radius:3px;color:#b8ab90}
+.era span.now{background:var(--gold);color:#221d15;border-color:var(--gold);font-weight:700}
+.era span.boss{border-color:var(--red);color:#f0a291}
+.stg{display:flex;gap:4px;align-items:center}.stg i{width:12px;height:12px;border-radius:50%;border:2px solid #efe6d2}.stg i.on{background:#efe6d2}
+.pop{display:flex;align-items:center;gap:6px}.bar{width:120px;height:12px;background:#5a5040;border-radius:6px;overflow:hidden}.bar u{display:block;height:100%;background:#8fbf6a}
+.slots{display:flex;gap:3px}.slots i{width:16px;height:16px;border:2px solid #efe6d2;border-radius:2px}.slots i.on{background:#efe6d2}.slots i.warn{border-color:#f0a291}
+.thermo{display:flex;align-items:center;gap:6px;margin-left:auto}.thermo .t{width:110px;height:12px;border-radius:6px;background:linear-gradient(90deg,#6f8fb0,#e0b04a,#c4432c)}.thermo .t s{display:block;height:100%;background:#2f2a22;margin-left:var(--h);}
+/* 部品 */
+.box{position:absolute;border:2px solid var(--ink);background:#fbf7ee;border-radius:6px}
+.art{position:absolute;border:2px dashed var(--line);background:repeating-linear-gradient(45deg,#e7dcc4 0 10px,#e1d4b8 10px 20px);color:var(--sub);font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:6px;padding:6px}
+.card{width:118px;height:160px;border:2px solid var(--ink);border-radius:8px;background:#fbf7ee;padding:8px;font-size:14px;font-weight:700;position:relative;display:flex;flex-direction:column;gap:6px}
+.card .ic{height:62px;border:1.5px dashed var(--line);border-radius:4px;background:#efe6d2}
+.card small{font-weight:400;font-size:12px;color:var(--sub);line-height:1.35}
+.card.peel::after{content:"";position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;background:linear-gradient(135deg,#fbf7ee 50%,var(--gold) 50%);border-bottom-right-radius:8px}
+.card.bad{border-color:var(--red);box-shadow:0 0 0 3px #e9b3a8}.card.good{border-color:var(--green);box-shadow:0 0 0 3px #bcd6a8}
+.card.sel{transform:translateY(-14px);box-shadow:0 0 0 4px var(--gold)}
+.seat{width:236px;height:270px;border:2px solid var(--ink);border-radius:10px;background:#fbf7ee;padding:10px;font-size:13px;position:relative}
+.seat h4{font-size:17px;font-family:"Hiragino Mincho ProN",serif}
+.seat .who{margin:8px 0;height:96px}
+.seat .row{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:4px 0}
+.seat.free{border-style:dashed}
+.seat.rival{border-color:var(--red)}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;background:var(--ink);color:#fbf7ee;font-weight:700}
+.tag.r{background:var(--red)}.tag.g{background:var(--green)}.tag.gold{background:var(--gold);color:#221d15}
+.btn{position:absolute;border:2px solid var(--ink);border-radius:22px;background:var(--ink);color:#fbf7ee;font-weight:700;padding:9px 18px;font-size:15px}
+.btn.o{background:#fbf7ee;color:var(--ink)}
+.note{position:absolute;font-size:13px;color:var(--red);font-weight:700}
+.big{font-family:"Hiragino Mincho ProN",serif}
+.mark{color:var(--red);font-weight:700}.ok{color:var(--green);font-weight:700}
+/* 一覧 */
+#all{width:1700px;padding:24px 30px;background:#fbf7ee}
+#all h1{font-family:"Hiragino Mincho ProN",serif;font-size:30px}
+#all p.lead{color:var(--sub);margin:4px 0 16px;font-size:15px}
+.flow{position:relative;height:640px}
+.th{position:absolute;width:320px;height:180px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--paper)}
+.th iframe{width:1280px;height:720px;border:0;transform:scale(.25);transform-origin:0 0;pointer-events:none}
+.th+.lb{position:absolute;font-size:15px;font-weight:700;width:320px;text-align:center}
+.loop{position:absolute;border:3px solid var(--gold);border-radius:24px}
+.loop span{position:absolute;top:-14px;left:20px;background:#fbf7ee;padding:0 8px;font-weight:700;color:var(--gold);font-size:16px}
+.arr{position:absolute;font-size:30px;color:var(--ink);font-weight:700}
+</style></head><body>
+
+<!-- 1 大陸の地図 -->
+<section class="f" id="f1"><div class="scr">
+  <div class="hud" data-era="1" data-stg="0" data-pop="40" data-slot="3" data-h="18%"></div>
+  <div style="position:absolute;left:16px;top:72px;width:860px;height:560px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:url(../../../AI_TEAM/agents/BAV/drafts/w2-mood-4.png) center/cover">
+    <div style="position:absolute;inset:0;background:rgba(239,230,210,.45)"></div>
+    <div class="box" style="left:150px;top:120px;padding:8px 12px;border-color:var(--gold);box-shadow:0 0 0 4px var(--gold)"><b>北の大陸（北米）</b><br><span class="tag gold">あなた</span> 空き席 ●●○</div>
+    <div class="box" style="left:470px;top:90px;padding:8px 12px"><b>ヨーロッパ</b><br>空き席 ●●●　ライバル少</div>
+    <div class="box" style="left:600px;top:250px;padding:8px 12px"><b>アジア</b><br>空き席 ●○○　ライバル多</div>
+    <div class="box" style="left:200px;top:360px;padding:8px 12px;border-style:dashed"><b>南米</b>（孤立中）<br>島のルール・固有の形質</div>
+    <div class="box" style="left:520px;top:420px;padding:8px 12px"><b>アフリカ</b><br>まだ行けない</div>
+    <svg style="position:absolute;inset:0" width="860" height="560"><path d="M330 150 Q400 120 470 115" stroke="#4f7a3a" stroke-width="5" fill="none" stroke-dasharray="2 0"/><path d="M300 175 Q470 260 600 270" stroke="#4f7a3a" stroke-width="5" fill="none"/><path d="M250 190 L240 360" stroke="#b0412e" stroke-width="5" fill="none" stroke-dasharray="12 10"/></svg>
+    <div class="note" style="left:330px;top:58px;color:var(--green);background:#fbf7ee;padding:2px 6px;border-radius:4px">陸橋：この時代だけ開く</div>
+    <div class="note" style="left:250px;top:270px">切れている</div>
+  </div>
+  <div class="box" style="left:892px;top:72px;width:372px;height:330px;padding:14px">
+    <div class="big" style="font-size:22px">暁新世</div>
+    <div style="margin:6px 0 10px;font-size:14px;color:var(--sub)">この時代の終わりに来るもの</div>
+    <div class="art" style="position:relative;height:110px">絵：熱でゆらぐ森（ボスの予兆）</div>
+    <div style="margin-top:10px;font-size:15px"><b>急な温暖化</b> がだんだん近づく<br><span class="mark">体の大きい種ほど苦しくなる気配</span></div>
+  </div>
+  <div class="box" style="left:892px;top:416px;width:372px;height:216px;padding:14px;font-size:15px;line-height:1.7">
+    <b>このまま北米に留まる</b><br>
+    <b>渡る</b>：行動1枚＋個体数 <span class="mark">−5</span><br>
+    <span style="color:var(--sub);font-size:13px">『泳ぐ』『走る』があれば損は少ない</span><br>
+    <b>南米へ渡る</b>：陸橋が切れていて行けない
+  </div>
+  <div class="btn" style="left:900px;top:650px">北米に留まる</div><div class="btn o" style="left:1070px;top:650px">ヨーロッパへ渡る</div>
+</div><div class="cap">
+  <h2>① 大陸の地図<small>時代の入口（外側の輪）</small></h2>
+  <div><b>見るもの</b>大陸ごとの空き席とライバル。陸橋が開いているか。次に来る大変化の気配</div>
+  <div><b>決めること</b>この時代をどの大陸で過ごすか。留まるか、渡るか</div>
+  <div><b>払うもの</b>渡るなら行動1枚と個体数。体の形しだいで軽くなる</div>
+</div></section>
+
+<!-- 2 ルールの書き換え -->
+<section class="f" id="f2"><div class="scr">
+  <div class="hud" data-era="1" data-stg="1" data-pop="40" data-slot="4" data-h="35%"></div>
+  <div class="art" style="left:40px;top:78px;width:520px;height:420px;font-size:16px">絵：急な温暖化（大判。熱でゆらぐ森、干上がる沼）</div>
+  <div class="box" style="left:590px;top:78px;width:650px;height:420px;padding:22px 26px;border-color:var(--red);border-width:3px">
+    <div class="tag r">この時代のルール</div>
+    <div class="big" style="font-size:34px;margin:8px 0 16px">急な温暖化（PETM）</div>
+    <div style="font-size:21px;line-height:2.1">
+      1　<b>大きい体</b>の形質は、置くと行動枠を<span class="mark">2つ</span>使う<br>
+      2　<b>昼に動く</b>形質を置くと、毎世代 個体数 <span class="mark">−3</span><br>
+      3　<b>水辺</b>の席は 餌 <span class="ok">＋1</span>
+    </div>
+    <div style="margin-top:16px;font-size:14px;color:var(--sub)">段2（頂点）でルールが1行増え、段3（揺り戻し）で1行消える</div>
+  </div>
+  <div style="position:absolute;left:40px;top:520px;font-size:15px;font-weight:700">あなたの今の形</div>
+  <div style="position:absolute;left:40px;top:546px;display:flex;gap:14px">
+    <div class="card bad">大きな体<div class="ic"></div><small class="mark">ルール1に刺さる</small></div>
+    <div class="card bad">昼の採食<div class="ic"></div><small class="mark">ルール2に刺さる</small></div>
+    <div class="card good">夜行性<div class="ic"></div><small class="ok">影響なし</small></div>
+    <div class="card good">泳ぐ<div class="ic"></div><small class="ok">ルール3で得</small></div>
+  </div>
+  <div class="box" style="left:640px;top:530px;width:600px;height:150px;padding:14px;font-size:16px;line-height:1.7">
+    前の時代に育てた形が、ここで<span class="mark">刺さる</span>か<span class="ok">生きる</span>かが一目で分かる。<br>
+    「大きくなりすぎた」と気づくのは、この画面
+  </div>
+</div><div class="cap">
+  <h2>② ルールの書き換え<small>ボスの登場（段1の頭）</small></h2>
+  <div><b>見るもの</b>この時代だけのルール3行と、それが自分の形にどう効くか（赤＝刺さる、緑＝得）</div>
+  <div><b>決めること</b>なし。読むだけ（2〜3秒）。ボスは殴る相手ではなく、遊びのルールそのものが変わる</div>
+  <div><b>払うもの</b>なし。刺さった分は、次の席取りで重くなる</div>
+</div></section>
+
+<!-- 3 席取り -->
+<section class="f" id="f3"><div class="scr">
+  <div class="hud" data-era="1" data-stg="1" data-pop="40" data-slot="4" data-h="35%"></div>
+  <div class="box" style="left:16px;top:66px;width:420px;padding:5px 10px;font-size:13px;border-color:var(--red)"><span class="tag r">ルール</span> 大きい体＝枠2つ／昼に動く＝毎世代−3／水辺＝餌＋1</div>
+  <div style="position:absolute;left:16px;top:104px;display:flex;gap:16px">
+    <div class="seat free"><h4>夜の虫食い</h4><div class="art who" style="position:relative">空き席</div>
+      <div class="row"><span>座る条件</span><b>夜行性＋小さい体</b></div><div class="row"><span>得るもの</span><b class="ok">個体数＋6</b></div><div class="row"><span>次の変異</span><b>『長い舌』</b></div></div>
+    <div class="seat free"><h4>水辺の雑食</h4><div class="art who" style="position:relative">空き席</div>
+      <div class="row"><span>座る条件</span><b>泳ぐ＋雑食</b></div><div class="row"><span>得るもの</span><b class="ok">個体数＋9</b></div><div class="row"><span>次の変異</span><b>『水かき』</b></div></div>
+    <div class="seat rival"><h4>木の上の果実</h4><div class="art who" style="position:relative">ライバル：原始的な霊長類</div>
+      <div class="row"><span>奪う条件</span><b>木登り＋もう1枚</b></div><div class="row"><span>奪うと</span><b class="mark">対決（1〜2手）</b></div><div class="row"><span>次の変異</span><b>『長い指』</b></div></div>
+    <div class="seat rival"><h4>地上の若葉</h4><div class="art who" style="position:relative">ライバル：原始的なウマ</div>
+      <div class="row"><span>奪う条件</span><b>大きな体＋…</b></div><div class="row"><span>この時代</span><b class="mark">大きい体は枠2つ</b></div><div class="row"><span>次の変異</span><b>『すりつぶす歯』</b></div></div>
+    <div style="width:240px;height:270px;display:flex;flex-direction:column;gap:10px">
+      <div class="box" style="position:relative;padding:10px;font-size:14px"><b>行動枠 ①</b><div class="card" style="width:auto;height:58px;margin-top:6px;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)">夜行性</div></div>
+      <div class="box" style="position:relative;padding:10px;font-size:14px"><b>行動枠 ②</b><div style="height:58px;margin-top:6px;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--sub)">ここに置く</div></div>
+      <div class="box" style="position:relative;padding:8px 10px;font-size:13px">枠を1つ使って<b>渡る</b>こともできる</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:16px;top:400px;font-size:14px;font-weight:700">手札（形質カード）</div>
+  <div style="position:absolute;left:16px;top:440px;display:flex;gap:12px">
+    <div class="card sel">小さい体<div class="ic"></div><small>夜の虫食いの席へ</small></div>
+    <div class="card">木登り<div class="ic"></div><small>果実の席を奪える</small></div>
+    <div class="card">雑食<div class="ic"></div><small>水辺の席に要る</small></div>
+    <div class="card">泳ぐ<div class="ic"></div><small>水辺・渡りに効く</small></div>
+    <div class="card peel">穴掘りの前足<div class="ic"></div><small>……でも、水の中なら？</small></div>
+  </div>
+  <div class="note" style="left:640px;top:610px;width:330px;color:var(--gold)">角がめくれかけ＝裏がある札（外適応）。<br>知識で「化ける場所」を当てる</div>
+  <div class="box" style="left:990px;top:400px;width:274px;height:236px;padding:14px;font-size:14px;line-height:1.7">
+    <b>座らなかった分</b><br>餌が足りず、世代の終わりに個体数が減る<br><br>
+    <b>空き席に座る</b>＝平和なまま<br><b>ライバルの席</b>＝奪うときだけ対決
+  </div>
+  <div class="btn" style="left:1110px;top:650px">決定</div>
+</div><div class="cap">
+  <h2>③ 席取り<small>内側の輪の中心（1世代に1回）</small></h2>
+  <div><b>見るもの</b>場の席（生き方の枠）4つ。空き席か、実在のライバルが座っているか。座る条件と得るもの</div>
+  <div><b>決めること</b>手札の形質2枚で、どの席に座るか・奪うか・渡るか。何を諦めるか</div>
+  <div><b>払うもの</b>行動枠（2つしかない）。諦めた分は個体数で受ける</div>
+</div></section>
+
+<!-- 4 対決 -->
+<section class="f" id="f4"><div class="scr">
+  <div class="hud" data-era="1" data-stg="1" data-pop="40" data-slot="4" data-h="35%"></div>
+  <div class="big" style="position:absolute;left:0;right:0;top:76px;text-align:center;font-size:28px">木の上の果実の席をめぐって</div>
+  <div class="art" style="left:70px;top:130px;width:360px;height:300px;font-size:15px">あなたの系統<br>（木登り＋雑食）</div>
+  <div class="big" style="position:absolute;left:560px;top:250px;font-size:48px">VS</div>
+  <div class="art" style="left:850px;top:130px;width:360px;height:300px;font-size:15px;border-color:var(--red)">ライバル：原始的な霊長類<br>（席に居座っている）</div>
+  <div style="position:absolute;left:70px;top:450px;font-size:16px;font-weight:700">どう勝つか（3つ。手持ちの形で使えるものが光る）</div>
+  <div style="position:absolute;left:70px;top:482px;display:flex;gap:20px">
+    <div class="box" style="position:relative;width:360px;height:150px;padding:14px;opacity:.55"><b style="font-size:18px">捕食</b>：相手を倒す<br><span class="mark">力が足りない</span>（大きな体か牙が要る）</div>
+    <div class="box" style="position:relative;width:360px;height:150px;padding:14px;border-color:var(--gold);box-shadow:0 0 0 4px var(--gold)"><b style="font-size:18px">競争排除</b>：速く食べて飢えさせる<br><span class="ok">『雑食』『早い繁殖』で使える</span><br><span style="font-size:13px;color:var(--sub)">2手で決着。勝つと変異に『早食い』が出る</span></div>
+    <div class="box" style="position:relative;width:360px;height:150px;padding:14px;opacity:.55"><b style="font-size:18px">居座り</b>：トゲや装甲で動かない<br><span class="mark">守りの形質がない</span></div>
+  </div>
+  <div class="note" style="left:70px;top:650px;font-size:15px">負けると個体数 −8。勝つと席が手に入り、「この森の果実の主が変わった」＝次の時代の顔ぶれが変わる</div>
+</div><div class="cap">
+  <h2>④ 対決<small>ライバルの席を奪うときだけ</small></h2>
+  <div><b>見るもの</b>相手と、3つの勝ち方のうち自分の形で使えるもの</div>
+  <div><b>決めること</b>どの勝ち方で奪うか。1〜2手で終わる短い対決</div>
+  <div><b>払うもの</b>負けたら個体数。勝ち方しだいで次に取れる形質が変わる</div>
+</div></section>
+
+<!-- 5 変異 -->
+<section class="f" id="f5"><div class="scr">
+  <div class="hud" data-era="1" data-stg="1" data-pop="47" data-slot="5" data-h="48%" data-warn="1"></div>
+  <div class="box" style="left:40px;top:76px;width:1200px;height:70px;padding:12px 18px;font-size:18px;display:flex;align-items:center;gap:24px">
+    <b>世代の終わり</b><span>子を残した：個体数 <b>38 → 47</b></span><span style="color:var(--sub);font-size:14px">（席で得た餌 ＋9、ルール2の昼の損 −0）</span>
+  </div>
+  <div class="big" style="position:absolute;left:40px;top:168px;font-size:24px">変異を1つ選ぶ（取らない、も選べる）</div>
+  <div style="position:absolute;left:40px;top:214px;display:flex;gap:30px">
+    <div style="text-align:center"><div class="tag">今の席から</div><div class="card" style="width:220px;height:280px;margin-top:8px">長い舌<div class="ic" style="height:140px"></div><small>夜の虫食いの席で得 ＋2</small></div></div>
+    <div style="text-align:center"><div class="tag">勝ち方から</div><div class="card" style="width:220px;height:280px;margin-top:8px;border-color:var(--gold);box-shadow:0 0 0 4px var(--gold)">早食い<div class="ic" style="height:140px"></div><small>競争排除が1手早くなる</small></div></div>
+    <div style="text-align:center"><div class="tag">偶然</div><div class="card peel" style="width:220px;height:280px;margin-top:8px">水かき<div class="ic" style="height:140px"></div><small>……陸では役に立たない？</small></div></div>
+  </div>
+  <div class="box" style="left:810px;top:214px;width:430px;height:300px;padding:18px;font-size:16px;line-height:1.75;border-color:var(--red)">
+    <b>形質枠</b>　■■■■■□　<span class="mark">残り1</span><br>
+    これを取ると5つ埋まる。<br>外すには<b>世代が要る</b>（退化）。<br><br>
+    <span class="mark">温度計が上がっている</span>：次の段は熱波の頂点。<br>
+    <span style="font-size:14px;color:var(--sub)">今の席には強い。でも、次の大変化に間に合うか</span>
+  </div>
+  <div class="btn" style="left:810px;top:540px">早食いを取る</div><div class="btn o" style="left:990px;top:540px">今回は取らない</div>
+</div><div class="cap">
+  <h2>⑤ 世代の終わりと変異<small>子を残す → 体が1つ変わる</small></h2>
+  <div><b>見るもの</b>増えた個体数。候補3枚（今の席から／勝ち方から／偶然）。形質枠の残り</div>
+  <div><b>決めること</b>どの形を足すか、枠を空けておくか。ここが「過剰適応」の入口</div>
+  <div><b>払うもの</b>形質枠（6つ）。一度埋めると、戻すのに世代がかかる</div>
+</div></section>
+
+<!-- 6 段2 頂点 -->
+<section class="f" id="f6"><div class="scr">
+  <div class="hud" data-era="1" data-stg="2" data-pop="44" data-slot="5" data-h="70%" data-warn="1"></div>
+  <div class="box" style="left:16px;top:66px;width:620px;padding:5px 10px;font-size:13px;border-color:var(--red)"><span class="tag r">ルール</span> 大きい体＝枠2つ／昼に動く＝毎世代−3／水辺＝餌＋1／<b class="mark">新：熱波 昼の行動はさらに−2</b></div>
+  <div class="box" style="left:660px;top:62px;width:604px;padding:6px 12px;font-size:17px;background:var(--red);color:#fff;border-color:var(--red)"><b>適応放散：ライバル3種がまとめて入ってきた</b></div>
+  <div style="position:absolute;left:16px;top:110px;display:flex;gap:14px;transform:scale(.92);transform-origin:0 0">
+    <div class="seat" style="border-color:var(--gold)"><h4>夜の虫食い</h4><div class="art who" style="position:relative">あなた</div><div class="row"><span>状態</span><b class="mark">新顔が狙っている</b></div></div>
+    <div class="seat rival"><h4>水辺の雑食</h4><div class="art who" style="position:relative">新ライバル：小さな有蹄類の群れ</div><div class="row"><span>状態</span><b class="mark">乱入して座った</b></div></div>
+    <div class="seat" style="border-color:var(--gold)"><h4>木の上の果実</h4><div class="art who" style="position:relative">あなた（奪った）</div><div class="row"><span>状態</span><b>餌が枯れはじめ −2</b></div></div>
+    <div class="seat rival"><h4>地上の若葉</h4><div class="art who" style="position:relative">原始的なウマ（小さくなった）</div><div class="row"><span>状態</span><b>暑さに合わせて縮んだ</b></div></div>
+    <div class="seat free"><h4>川べりの死肉</h4><div class="art who" style="position:relative">空き席（最後の1つ）</div><div class="row"><span>状態</span><b class="mark">段3で消える</b></div></div>
+  </div>
+  <div class="big" style="position:absolute;left:16px;top:380px;font-size:22px">どうする？（いつ特化するか）</div>
+  <div style="position:absolute;left:16px;top:420px;display:flex;gap:16px">
+    <div class="box" style="position:relative;width:400px;height:200px;padding:14px;font-size:15px;line-height:1.7"><b style="font-size:18px">枠を6つ埋めて守り切る</b><br><span class="ok">この時代は圧勝</span><br><span class="mark">次の時代の大変化で、戻す世代が足りない</span></div>
+    <div class="box" style="position:relative;width:400px;height:200px;padding:14px;font-size:15px;line-height:1.7;border-color:var(--gold);box-shadow:0 0 0 4px var(--gold)"><b style="font-size:18px">4〜5枠でぎりぎり競る</b><br>席を1つ失うかもしれない<br><span class="ok">余白が残り、次に間に合う</span></div>
+    <div class="box" style="position:relative;width:400px;height:200px;padding:14px;font-size:15px;line-height:1.7"><b style="font-size:18px">ヨーロッパへ逃げる</b><br>陸橋はこの段まで<br>行動1枚＋個体数 −5（『泳ぐ』で −2）<br><span style="color:var(--sub)">着いた先は空き席が多いが、来た道は閉じる</span></div>
+  </div>
+</div><div class="cap">
+  <h2>⑥ 段2：熱波の頂点<small>ライバルの乱入と、ルールの追加</small></h2>
+  <div><b>見るもの</b>ルールが1行増えた。ライバルがまとめて入り、空き席が残り1つ。温度計が赤い</div>
+  <div><b>決めること</b>今特化して席を守るか、余白を残すか、逃げるか（チキンレース）</div>
+  <div><b>払うもの</b>守るなら形質枠の余白、逃げるなら個体数と行動1枚</div>
+</div></section>
+
+<!-- 7 時代の終わり -->
+<section class="f" id="f7"><div class="scr">
+  <div class="hud" data-era="1" data-stg="3" data-pop="36" data-slot="5" data-h="40%"></div>
+  <div class="box" style="left:16px;top:70px;width:614px;height:636px;padding:18px;border-color:var(--green);border-width:3px">
+    <div class="tag g">生き残った場合</div>
+    <div class="big" style="font-size:24px;margin:8px 0">系統樹に枝が1本伸びる（1〜2秒）</div>
+    <svg width="570" height="250" style="display:block"><path d="M40 230 V160 H160 V90 H300" stroke="#3a3226" stroke-width="4" fill="none"/><path d="M160 160 H260" stroke="#b9a988" stroke-width="3" fill="none" stroke-dasharray="6 6"/><path d="M300 90 H420" stroke="#a8842c" stroke-width="7" fill="none"/><text x="270" y="190" font-size="14" fill="#7a6d58">？</text><text x="470" y="60" font-size="15" fill="#7a6d58">？（1段先だけ見える）</text><circle cx="40" cy="230" r="7" fill="#3a3226"/></svg>
+    <div style="position:absolute;left:340px;top:150px;width:240px;height:150px;border:2px solid var(--gold);border-radius:6px;background:url(../../../AI_TEAM/agents/BAV/drafts/w2-mood-5.png) center/cover"></div>
+    <div style="font-size:17px;line-height:1.8;margin-top:10px">「果実の席を奪ったので、<b>次の時代、北米の霊長類は少ない</b>」<br><span style="color:var(--sub);font-size:14px">書き換えは1行で、すぐ次の地図に反映される</span></div>
+    <div class="btn" style="left:18px;top:570px">次の時代の地図へ</div>
+  </div>
+  <div class="box" style="left:650px;top:70px;width:614px;height:636px;padding:18px;border-color:var(--red);border-width:3px;background:#efe6d2">
+    <div class="tag r">絶滅した場合</div>
+    <div class="big" style="font-size:30px;margin:8px 0">あなたの種は絶滅した</div>
+    <div class="art" style="position:relative;height:210px">絵：地層に沈んでいく化石標本</div>
+    <div style="font-size:17px;line-height:1.75;margin-top:14px">
+      <b>死因</b>：暁新世で枠を6つ埋め切り、熱波に退化が間に合わなかった<br>
+      <b>同じ理由で消えた実在の種</b>と並んで、死に方の図鑑に載る<br>
+      <span style="color:var(--sub);font-size:14px">「何が足りなかったか」の1行が、次のランの仮説になる</span>
+    </div>
+    <div class="btn" style="left:18px;top:570px">この分かれ目から再挑戦</div><div class="btn o" style="left:300px;top:570px">死に方の図鑑</div>
+  </div>
+</div><div class="cap">
+  <h2>⑦ 時代の終わり<small>3段を越えたあと（または途中で個体数0）</small></h2>
+  <div><b>見るもの</b>生存：枝が伸び、歴史の書き換えが1行。絶滅：化石と死因の1行</div>
+  <div><b>決めること</b>生存なら次の時代へ。絶滅なら、どの分かれ目から再挑戦するか</div>
+  <div><b>払うもの</b>なし。演出は短く（1〜2秒）。溜めるのはランの終わりだけ</div>
+</div></section>
+
+<!-- 8 ランの終わり -->
+<section class="f" id="f8"><div class="scr">
+  <div class="hud" data-era="7" data-stg="3" data-pop="52" data-slot="6" data-h="10%"></div>
+  <div class="art" style="left:16px;top:70px;width:560px;height:440px;font-size:16px">絵：今の地球で生きるあなたの種（大判・溜めて見せる）</div>
+  <div class="box" style="left:16px;top:524px;width:560px;height:180px;padding:16px;display:flex;gap:16px;align-items:center">
+    <div style="width:120px;height:120px;border-radius:50%;border:4px solid var(--gold);background:#efe6d2;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px">紋章</div>
+    <div><div class="big" style="font-size:26px">あなたの種：ウミヨル（仮想種）</div><div style="font-size:15px;color:var(--sub);margin-top:6px">実在の種と道が一致すれば、その名前で載る</div></div>
+  </div>
+  <div class="box" style="left:596px;top:70px;width:668px;height:330px;padding:16px">
+    <div class="big" style="font-size:22px">史実の道とあなたの道</div>
+    <svg width="630" height="250"><path d="M20 220 H140 V170 H260 V120 H400 V70 H600" stroke="#b9a988" stroke-width="5" fill="none"/><path d="M20 220 H140 V170 H260 V120 H330 V40 H600" stroke="#a8842c" stroke-width="7" fill="none"/><text x="420" y="64" font-size="14" fill="#7a6d58">史実：クジラ</text><text x="420" y="32" font-size="14" fill="#a8842c">あなた</text><rect x="20" y="230" width="310" height="6" fill="#4f7a3a"/><text x="60" y="250" font-size="14" fill="#4f7a3a">ここまでクジラと同じ道を辿った</text></svg>
+  </div>
+  <div class="box" style="left:596px;top:414px;width:668px;height:130px;padding:16px;font-size:19px;line-height:1.6;border-color:var(--gold);border-width:3px">
+    「あなたが鮮新世でメガロドンに勝ったので、<br><b>今の海の王者はホホジロザメではなく、あなたの種だ</b>」
+  </div>
+  <div class="box" style="left:596px;top:558px;width:668px;height:146px;padding:14px;font-size:15px;line-height:1.8">
+    <b>持ち帰るもの</b>　新しい出発点：始新世の水辺（この形のまま）／図鑑 ＋3／あなたが消した実在の種 2
+    <div class="btn" style="left:14px;top:92px;position:absolute">分かれ目を選んで次のランへ</div>
+  </div>
+</div><div class="cap">
+  <h2>⑧ ランの終わり<small>答え合わせ（ここだけ溜めて見せる）</small></h2>
+  <div><b>見るもの</b>今の姿と紋章と名前。史実の道との重ね合わせ。書き換えた今の地球の1行</div>
+  <div><b>決めること</b>次のランの出発点（一度たどり着いた分かれ目から）</div>
+  <div><b>払うもの</b>なし。ここで「もっと埋めたい」を作る</div>
+</div></section>
+
+<!-- 一覧 -->
+<section class="f" id="all">
+  <h1>W2 化石にならなかった世界：1ランの画面の流れ</h1>
+  <p class="lead">叩き台（BCI 2026-12-02）。企画書 §11「良い形」をそのまま画面にした。ワイヤーフレームの手前で、絵は仮置き。数字はすべて仮。</p>
+  <div class="flow">
+    <div class="loop" style="left:0;top:20px;width:1640px;height:600px"><span>外側の輪：時代 × 8（序章 → 今）</span></div>
+    <div class="loop" style="left:400px;top:60px;width:1220px;height:270px;border-style:dashed"><span>内側の輪：1時代 ＝ 3段（前兆 → 頂点 → 揺り戻し）</span></div>
+    <div class="th" style="left:30px;top:100px"><iframe src="storyboard.html#1"></iframe></div><div class="lb" style="left:30px;top:286px">① 大陸の地図</div>
+    <div class="th" style="left:30px;top:360px"><iframe src="storyboard.html#2"></iframe></div><div class="lb" style="left:30px;top:546px">② ルールの書き換え</div>
+    <div class="th" style="left:430px;top:100px"><iframe src="storyboard.html#3"></iframe></div><div class="lb" style="left:430px;top:286px">③ 席取り</div>
+    <div class="th" style="left:830px;top:100px"><iframe src="storyboard.html#4"></iframe></div><div class="lb" style="left:830px;top:286px">④ 対決（奪うときだけ）</div>
+    <div class="th" style="left:1230px;top:100px"><iframe src="storyboard.html#5"></iframe></div><div class="lb" style="left:1230px;top:286px">⑤ 世代の終わりと変異</div>
+    <div class="th" style="left:430px;top:380px"><iframe src="storyboard.html#6"></iframe></div><div class="lb" style="left:430px;top:566px">⑥ 段2（③〜⑤の2周目）：乱入とルール追加</div>
+    <div class="th" style="left:830px;top:380px"><iframe src="storyboard.html#7"></iframe></div><div class="lb" style="left:830px;top:566px">⑦ 時代の終わり</div>
+    <div class="th" style="left:1230px;top:380px"><iframe src="storyboard.html#8"></iframe></div><div class="lb" style="left:1230px;top:566px">⑧ ランの終わり（8時代のあと）</div>
+    <div class="arr" style="left:170px;top:300px">↓</div>
+    <div class="arr" style="left:360px;top:420px">→</div>
+    <div class="arr" style="left:770px;top:160px">→</div><div class="arr" style="left:1170px;top:160px">→</div>
+    <div class="arr" style="left:450px;top:340px;font-size:16px;color:var(--gold)">↺ ⑤のあと③に戻る（3段くり返す）</div>
+    <div class="arr" style="left:770px;top:440px">→</div><div class="arr" style="left:1170px;top:440px">→</div><div class="arr" style="left:30px;top:585px;font-size:16px;color:var(--gold)">↺ ⑦のあと次の時代の①へ（8時代くり返したら⑧）</div>
+  </div>
+</section>
+
+<script>
+const ERA=["序章","暁新世","始新世","漸新世","中新世","鮮新世","更新世","今"];
+document.querySelectorAll('.hud').forEach(h=>{
+  const d=h.dataset,e=+d.era,s=+d.stg,sl=+d.slot;
+  h.innerHTML=`<div class="era">${ERA.map((n,i)=>`<span class="${i==e?'now':''} ${i==e+1?'boss':''}">${n}</span>`).join('')}</div>`
+   +`<div class="stg">段 ${[1,2,3].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>`
+   +`<div class="pop">個体数 <span class="bar"><u style="width:${d.pop/60*100}%"></u></span> ${d.pop}</div>`
+   +`<div class="slots">形質枠 ${[...Array(6)].map((_,i)=>`<i class="${i<sl?'on':''} ${d.warn?'warn':''}"></i>`).join('')}</div>`
+   +`<div class="thermo">次の大変化 <span class="t"><s style="--h:${d.h}"></s></span></div>`;
+});
+const show=()=>{const k=location.hash.slice(1)||'all';document.querySelectorAll('.f').forEach(f=>f.classList.toggle('on',f.id==(k=='all'?'all':'f'+k)))};
+addEventListener('hashchange',show);show();
+</script>
+</body></html>

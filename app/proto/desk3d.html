@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>BIOLOGUE 3D試作</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; }
+  canvas { display: block; }
+  #hud { position: fixed; left: 8px; top: 8px; color: #9a9; font: 12px/1.4 monospace; pointer-events: none; text-shadow: 0 0 3px #000; }
+  #back { position: fixed; right: 12px; top: 12px; padding: 10px 16px; font-size: 14px; background: #222c; color: #ddd; border: 1px solid #555; border-radius: 6px; display: none; }
+</style>
+</head>
+<body>
+<div id="hud"></div>
+<button id="back" type="button">机に戻る</button>
+<!-- 試作（ゲーム本体とは別）。file:// で動かすため、モジュール版ではなく1ファイル版の three.js（r158）を使う -->
+<script src="../lib/three.min.js"></script>
+<script>
+const W = THREE;
+const renderer = new W.WebGLRenderer({ antialias: true });
+// スマホの重さ対策：画素の細かさは2倍まで
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = W.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new W.Scene();
+scene.background = new W.Color(0x050507);
+scene.fog = new W.Fog(0x050507, 1.2, 4.5);
+const camera = new W.PerspectiveCamera(60, 1, 0.01, 20);
+
+// ---- 明かり：部屋は暗く（BGA見本02のA）、ランプは手元のカードの辺りだけを狭く照らす
+scene.add(new W.AmbientLight(0x4a3e38, 1.8));
+const LAMP_I = 3; // 毎フレームのちらつきの基準
+const lamp = new W.SpotLight(0xffc58a, LAMP_I, 3, 0.4, 1, 0.6);
+lamp.position.set(-0.45, 0.55, -0.15);
+lamp.target.position.set(0, 0, 0.17);
+lamp.castShadow = true;
+lamp.shadow.mapSize.set(1024, 1024);
+scene.add(lamp, lamp.target);
+const rim = new W.DirectionalLight(0x6f8fb0, 0.4);
+rim.position.set(1, 2, -3);
+scene.add(rim);
+
+// ---- 机（天板の上面が y=0）
+const woodTex = (() => {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#3b2616'; g.fillRect(0, 0, 512, 256);
+  for (let i = 0; i < 90; i++) {
+    g.strokeStyle = `rgba(${20 + Math.random() * 30},${10 + Math.random() * 15},5,${0.25 + Math.random() * 0.3})`;
+    g.lineWidth = 1 + Math.random() * 2;
+    const y = Math.random() * 256;
+    g.beginPath(); g.moveTo(0, y);
+    for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x / 60 + i) * 4);
+    g.stroke();
+  }
+  const t = new W.CanvasTexture(c); t.colorSpace = W.SRGBColorSpace; return t;
+})();
+const desk = new W.Mesh(new W.BoxGeometry(1.8, 0.05, 0.95), new W.MeshStandardMaterial({ map: woodTex, roughness: 0.8 }));
+desk.position.set(0, -0.025, -0.05);
+desk.receiveShadow = true;
+scene.add(desk);
+const floor = new W.Mesh(new W.PlaneGeometry(10, 10), new W.MeshStandardMaterial({ color: 0x0c0c0e }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.75;
+scene.add(floor);
+
+// ---- ランプ本体（形だけ）
+const lampBody = new W.Group();
+const metal = new W.MeshStandardMaterial({ color: 0x222222, metalness: 0.6, roughness: 0.4 });
+const base = new W.Mesh(new W.CylinderGeometry(0.07, 0.08, 0.02, 24), metal);
+const pole = new W.Mesh(new W.CylinderGeometry(0.008, 0.008, 0.5, 8), metal); pole.position.y = 0.25;
+const shade = new W.Mesh(new W.ConeGeometry(0.08, 0.1, 24, 1, true), new W.MeshStandardMaterial({ color: 0x2a2a20, side: W.DoubleSide }));
+shade.position.set(0, 0.55, 0); shade.rotation.z = -0.5;
+const bulb = new W.Mesh(new W.SphereGeometry(0.02, 12, 8), new W.MeshBasicMaterial({ color: 0xffe2b0 }));
+bulb.position.set(0.02, 0.53, 0);
+lampBody.add(base, pole, shade, bulb);
+lampBody.position.set(-0.5, 0, -0.18);
+scene.add(lampBody);
+
+// ---- テラリウム（仮の形。後でMeshyなどの3Dモデルに差し替える場所）
+const terr = new W.Group();
+const soil = new W.Mesh(new W.BoxGeometry(0.3, 0.06, 0.2), new W.MeshStandardMaterial({ color: 0x2b1d12, roughness: 1 }));
+soil.position.y = 0.03; soil.receiveShadow = true; terr.add(soil);
+const leafMat = new W.MeshStandardMaterial({ color: 0x3f7a3a, roughness: 0.7 });
+const mossMat = new W.MeshStandardMaterial({ color: 0x5c8a2e, roughness: 1 });
+for (let i = 0; i < 7; i++) {
+  const h = 0.06 + Math.random() * 0.1;
+  const p = new W.Mesh(new W.ConeGeometry(0.012 + Math.random() * 0.01, h, 6), leafMat);
+  p.position.set((Math.random() - 0.5) * 0.24, 0.06 + h / 2, (Math.random() - 0.5) * 0.14);
+  p.castShadow = true; terr.add(p);
+}
+for (let i = 0; i < 6; i++) {
+  const m = new W.Mesh(new W.SphereGeometry(0.02 + Math.random() * 0.015, 10, 8), mossMat);
+  m.scale.y = 0.5; m.position.set((Math.random() - 0.5) * 0.25, 0.065, (Math.random() - 0.5) * 0.15); terr.add(m);
+}
+const stone = new W.Mesh(new W.DodecahedronGeometry(0.03), new W.MeshStandardMaterial({ color: 0x777066, roughness: 0.9 }));
+stone.position.set(0.07, 0.075, 0.03); stone.castShadow = true; terr.add(stone);
+const glass = new W.Mesh(new W.BoxGeometry(0.31, 0.24, 0.21),
+  new W.MeshStandardMaterial({ color: 0xbfe0ff, transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.1, depthWrite: false }));
+glass.position.y = 0.12; terr.add(glass);
+const edges = new W.LineSegments(new W.EdgesGeometry(glass.geometry), new W.LineBasicMaterial({ color: 0x9fb8c8, transparent: true, opacity: 0.5 }));
+edges.position.copy(glass.position); terr.add(edges);
+terr.position.set(0.45, 0, -0.3);
+terr.rotation.y = -0.35;
+scene.add(terr);
+
+// ---- カード：本番の絵を机に置く（手前に5枚）
+const loader = new W.TextureLoader();
+const cards = [];
+['B01', 'B02', 'B03', 'B05', 'B07'].forEach((id, i) => {
+  const tex = loader.load(`../assets/cards/${id}.png`); tex.colorSpace = W.SRGBColorSpace;
+  const c = new W.Mesh(new W.PlaneGeometry(0.09, 0.126), new W.MeshStandardMaterial({ map: tex, roughness: 0.6 }));
+  c.rotation.x = -Math.PI / 2;
+  c.rotation.z = (i - 2) * -0.08;
+  c.position.set((i - 2) * 0.1, 0.002, 0.17 + Math.abs(i - 2) * 0.01);
+  c.castShadow = true; c.receiveShadow = true;
+  c.userData.baseY = 0.002;
+  scene.add(c); cards.push(c);
+});
+
+// ---- 生物学者：板に描いた影（2D）。顔は影で読めず、眼鏡だけがかすかに光る
+const figTex = (() => {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 1024;
+  const g = c.getContext('2d');
+  const body = new Path2D();
+  // 頭・肩・白衣のすそ（シルエット）
+  body.ellipse(256, 150, 62, 78, 0, 0, Math.PI * 2);
+  body.moveTo(226, 215); body.lineTo(286, 215); body.lineTo(300, 260);
+  body.bezierCurveTo(420, 270, 430, 300, 440, 420);
+  body.lineTo(455, 700); body.lineTo(410, 705); body.lineTo(395, 470);
+  body.lineTo(385, 1010); body.lineTo(127, 1010); body.lineTo(117, 470);
+  body.lineTo(102, 705); body.lineTo(57, 700); body.lineTo(72, 420);
+  body.bezierCurveTo(82, 300, 92, 270, 212, 260); body.closePath();
+  g.fillStyle = '#08080a'; g.fill(body);
+  // 右肩の縁にだけ冷たい光（奥から当たっている体）
+  g.save(); g.clip(body);
+  const rg = g.createLinearGradient(380, 0, 470, 0);
+  rg.addColorStop(0, 'rgba(110,140,170,0)'); rg.addColorStop(1, 'rgba(110,140,170,0.45)');
+  g.fillStyle = rg; g.fillRect(380, 200, 100, 820);
+  g.restore();
+  // 眼鏡の反射
+  g.fillStyle = 'rgba(200,220,240,0.55)';
+  g.beginPath(); g.ellipse(232, 150, 9, 3, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(282, 150, 9, 3, 0, 0, Math.PI * 2); g.fill();
+  const t = new W.CanvasTexture(c); t.colorSpace = W.SRGBColorSpace; return t;
+})();
+const figure = new W.Mesh(new W.PlaneGeometry(1.0, 2.0),
+  new W.MeshBasicMaterial({ map: figTex, transparent: true, alphaTest: 0.02, fog: false }));
+figure.position.set(-0.05, 0.27, -1.15); // 床(y=-0.75)に立つ。頭は座った目線より高い
+scene.add(figure);
+// 人物の後ろの壁：開いた扉から漏れる青白い光。影の輪郭を見せるため
+const wallTex = (() => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  const rg = g.createRadialGradient(128, 110, 5, 128, 120, 130);
+  rg.addColorStop(0, '#3a4a5c'); rg.addColorStop(0.5, '#151b24'); rg.addColorStop(1, '#050507');
+  g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
+  const t = new W.CanvasTexture(c); t.colorSpace = W.SRGBColorSpace; return t;
+})();
+const wall = new W.Mesh(new W.PlaneGeometry(4, 3), new W.MeshBasicMaterial({ map: wallTex, fog: false }));
+wall.position.set(0, 0.6, -2.4);
+scene.add(wall);
+
+// ---- 視点：机に座った位置から、何もない所のドラッグで見渡す
+const SEAT = { pos: new W.Vector3(0, 0.42, 0.62), yaw: 0, pitch: -0.45 };
+const view = { pos: SEAT.pos.clone(), yaw: SEAT.yaw, pitch: SEAT.pitch };
+const goal = { pos: SEAT.pos.clone(), yaw: SEAT.yaw, pitch: SEAT.pitch };
+let gazing = false;
+const LIM = { yaw: 0.75, pitchMin: -1.2, pitchMax: 0.35 };
+
+function lookAtAngles(from, to) {
+  const d = to.clone().sub(from);
+  return { yaw: Math.atan2(-d.x, -d.z), pitch: Math.atan2(d.y, Math.hypot(d.x, d.z)) };
+}
+const backBtn = document.getElementById('back');
+function gazeTerrarium() {
+  gazing = true;
+  const center = terr.position.clone().add(new W.Vector3(0, 0.1, 0));
+  goal.pos.set(center.x - 0.1, 0.24, center.z + 0.32);
+  Object.assign(goal, lookAtAngles(goal.pos, center));
+  backBtn.style.display = 'block';
+}
+function backToSeat() {
+  gazing = false;
+  goal.pos.copy(SEAT.pos); goal.yaw = SEAT.yaw; goal.pitch = SEAT.pitch;
+  backBtn.style.display = 'none';
+}
+backBtn.onclick = backToSeat;
+
+// ---- 操作：押した所に物があれば触る、無ければ視点を回す
+const ray = new W.Raycaster();
+const ndc = new W.Vector2();
+function hit(e, objs) {
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  return ray.intersectObjects(objs, true)[0];
+}
+let drag = null;
+let liftedCard = null;
+renderer.domElement.addEventListener('pointerdown', e => {
+  drag = { x: e.clientX, y: e.clientY, moved: false, yaw: goal.yaw, pitch: goal.pitch };
+  renderer.domElement.setPointerCapture(e.pointerId);
+});
+renderer.domElement.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.hypot(dx, dy) > 6) drag.moved = true;
+  if (!drag.moved) return;
+  const k = 2.2 / Math.min(innerWidth, innerHeight);
+  const base = gazing ? lookAtAngles(goal.pos, terr.position.clone().add(new W.Vector3(0, 0.1, 0))) : SEAT;
+  const lim = gazing ? 0.35 : LIM.yaw;
+  goal.yaw = W.MathUtils.clamp(drag.yaw + dx * k, base.yaw - lim, base.yaw + lim);
+  goal.pitch = W.MathUtils.clamp(drag.pitch + dy * k, LIM.pitchMin, LIM.pitchMax);
+});
+renderer.domElement.addEventListener('pointerup', e => {
+  const wasDrag = drag && drag.moved;
+  drag = null;
+  if (wasDrag) return;
+  // タップ：カードは持ち上げ、テラリウムは眺める
+  const c = hit(e, cards);
+  if (c) { liftedCard = liftedCard === c.object ? null : c.object; return; }
+  if (!gazing && hit(e, [terr])) { gazeTerrarium(); return; }
+  liftedCard = null;
+});
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  // 縦持ちでも机が収まるよう、縦長の時は画角を広げる
+  camera.fov = camera.aspect < 1 ? 80 : 60;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+// ---- 毎フレーム
+// 画面の中央よりやや下を照らす。座った姿勢では手元のカードが光の中に入るように
+const CENTER = new W.Vector2(0, -0.45);
+const DESK_PLANE = new W.Plane(new W.Vector3(0, 1, 0), 0);
+const gazePt = new W.Vector3();
+const hud = document.getElementById('hud');
+const clock = new W.Clock();
+let frames = 0, acc = 0;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
+  const f = 1 - Math.pow(0.002, dt); // なめらかに追いかける
+  view.pos.lerp(goal.pos, f);
+  view.yaw += (goal.yaw - view.yaw) * f;
+  view.pitch += (goal.pitch - view.pitch) * f;
+  camera.position.copy(view.pos);
+  camera.rotation.set(view.pitch, view.yaw, 0, 'YXZ');
+  // 座っている体のわずかな揺れ（息）
+  camera.position.y += Math.sin(t * 1.3) * 0.002;
+
+  // ランプは見ている所（画面のやや下が当たる机の上）を追って照らす
+  ray.setFromCamera(CENTER, camera);
+  if (ray.ray.intersectPlane(DESK_PLANE, gazePt)) {
+    gazePt.x = W.MathUtils.clamp(gazePt.x, -0.85, 0.85);
+    gazePt.z = W.MathUtils.clamp(gazePt.z, -0.5, 0.4);
+    lamp.target.position.lerp(gazePt, f * 0.6);
+  }
+  lamp.intensity = LAMP_I + Math.sin(t * 17) * 0.08 + Math.sin(t * 5.3) * 0.1; // ランプのわずかなちらつき
+  for (const c of cards) {
+    const y = c === liftedCard ? 0.05 : c.userData.baseY;
+    c.position.y += (y - c.position.y) * f;
+  }
+  // 人物はこちらを向き続ける（縦軸だけ回す板）
+  figure.rotation.y = Math.atan2(camera.position.x - figure.position.x, camera.position.z - figure.position.z);
+
+  renderer.render(scene, camera);
+  frames++; acc += dt;
+  if (acc >= 0.5) {
+    hud.textContent = `${Math.round(frames / acc)} fps / 描画 ${renderer.info.render.calls}回`;
+    frames = 0; acc = 0;
+  }
+});
+</script>
+</body>
+</html>

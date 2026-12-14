@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>W2 ルールの骨組み</title>
+<!-- W2（ネズミ・シカ・オオカミ）のルールの骨組みを絵で見せる叩き台。BCI 2026-12-02。数値はすべて仮置き。
+     絵は AI_TEAM/agents/BAV/drafts/w2r-{key}-1.png があれば使い、無ければ絵文字の仮の枠を出す。
+     群れの列の絵は、背景を抜いたあと、枠の下端ではなく足先を共通の地面の線にそろえる（ネズミは尾が足先より下に出る。BGA 12/02）。
+     画像化：Chrome headless で rules.html#0〜#8 を 1280x760 で撮る。 -->
+<style>
+:root{--paper:#efe6d2;--card:#fbf7ee;--ink:#3a3226;--sub:#7a6d58;--line:#b9a988;--gold:#a8842c;--red:#b0412e;--green:#4f7a3a;
+--food:#e0aa1e;--breed:#d9708f;--pop:#b0412e;--eat:#2f7f7a;--end:#5b6f8a;--bre:#c4577a;--fig:#d0742a;--fc:#4f7a3a;--rv:#3a3226;--sea:#5f8fb8;--mut:#7a5aa6}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Hiragino Sans",sans-serif;color:var(--ink);background:#d9cdb2}
+.f{display:none;position:relative;width:1280px;height:760px;background:var(--paper);overflow:hidden}
+.f.on{display:block}
+.hd{height:70px;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:18px;padding:0 26px}
+.hd h1{font-family:"Hiragino Mincho ProN",serif;font-size:32px;font-weight:700}
+.hd .no{font-size:15px;border:1.5px solid var(--paper);border-radius:4px;padding:2px 8px}
+.hd p{margin-left:auto;font-size:17px;color:#e8dcc0;max-width:620px;text-align:right;line-height:1.4}
+.a{position:absolute}
+.box{border:2px solid var(--ink);background:var(--card);border-radius:8px;padding:12px 14px}
+.lbl{font-size:13px;color:var(--sub);font-weight:700;margin-bottom:4px}
+.big{font-family:"Hiragino Mincho ProN",serif;font-weight:700}
+.mark{color:var(--red);font-weight:700}.ok{color:var(--green);font-weight:700}
+.row{display:flex;gap:10px;align-items:center}
+.col{display:flex;flex-direction:column;gap:8px}
+/* トークン */
+.tk{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:13px;font-weight:800;color:#3a2a00;vertical-align:middle;border:2px solid rgba(0,0,0,.25)}
+.tk.food{background:var(--food)}
+.tk.breed{background:var(--breed);color:#fff;border-radius:6px 50% 50% 50%;transform:rotate(45deg)}.tk.breed b{transform:rotate(-45deg)}
+.tk.s{width:18px;height:18px;font-size:10px}
+.pip{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--fc);margin-right:2px;vertical-align:middle}.pip.off{background:none;border:1.5px solid var(--fc)}
+/* サイコロ：塗った面が成功 */
+.die{display:inline-grid;grid-template-columns:repeat(3,11px);gap:2px;padding:3px;border:1.5px solid var(--ink);border-radius:5px;background:#fff;vertical-align:middle}
+.die i{width:11px;height:11px;border-radius:2px;border:1px solid var(--line)}.die i.on{background:var(--ink);border-color:var(--ink)}
+/* 絵の枠 */
+.art{display:flex;align-items:center;justify-content:center;background:#e9dfc8;border-radius:5px;overflow:hidden;position:relative}
+.art img{width:100%;height:100%;object-fit:cover}
+.art .fb{font-size:40px;line-height:1}.art .fb small{display:block;font-size:10px;color:var(--sub);text-align:center}
+/* 餌カード */
+.fc{width:150px;border:3px solid var(--fc);border-radius:9px;background:var(--card);padding:7px;display:flex;flex-direction:column;gap:5px;position:relative}
+.fc h4{font-size:15px;color:var(--fc)}
+.fc .art{height:80px}
+.fc .st{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.fc .need{font-size:11px;color:var(--sub);line-height:1.3}
+/* ライバル */
+.rc{width:136px;border:3px solid var(--rv);border-radius:9px;background:#4a4236;color:var(--paper);padding:7px;display:flex;flex-direction:column;gap:5px}
+.rc h4{font-size:15px}.rc .art{height:70px;background:#5b5244}
+.rc .pw{font-size:13px}.rc .pw b{font-size:20px;color:#ffcf7a}
+/* 形質カード */
+.tc{width:150px;border:2px solid var(--ink);border-radius:9px;background:var(--card);overflow:hidden;font-size:12px;line-height:1.35}
+.tc .bd{color:#fff;font-weight:800;font-size:14px;padding:5px 8px}
+.tc .bd.eat{background:var(--eat)}.tc .bd.end{background:var(--end)}.tc .bd.bre{background:var(--bre)}.tc .bd.fig{background:var(--fig)}
+.tc .gd,.tc .bad{padding:4px 8px}.tc .bad{border-top:1px dashed var(--line);color:var(--red)}
+.tc .bad::before{content:"代わりに ";font-weight:800}
+.slot{width:150px;height:96px;border:2px dashed var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:12px}
+/* 群れの列 */
+.herd{display:flex;align-items:flex-end;gap:2px;padding:6px 8px;background:var(--card);border:2px solid var(--pop);border-radius:8px}
+.herd .an{width:28px;height:28px;font-size:22px;display:flex;align-items:center;justify-content:center}
+.herd .an.gone{opacity:.18}
+.herd .cut{width:3px;height:30px;background:var(--mut);border-radius:2px;margin:0 3px}
+/* 季節など */
+.sea{border:3px solid var(--sea);background:#eaf2f8;border-radius:9px;padding:8px 10px}
+.mut{width:96px;height:130px;border-radius:9px;background:repeating-linear-gradient(135deg,#7a5aa6 0 8px,#6c4f95 8px 16px);border:2px solid #4d3870;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
+.arrow{font-size:30px;color:var(--sub);font-weight:800}
+.call{background:#fff4c9;border:1.5px solid var(--gold);border-radius:6px;padding:5px 9px;font-size:13px;line-height:1.4}
+table.t{border-collapse:collapse;font-size:15px}
+table.t th,table.t td{border:1.5px solid var(--line);padding:6px 10px;text-align:center}
+table.t th{background:#e4d7ba}
+table.t td.l{text-align:left}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:800;color:#fff}
+</style></head><body>
+
+<!-- 0 コマの種類 -->
+<section class="f" id="f0">
+  <div class="hd"><span class="no">0</span><h1>このゲームのコマ</h1><p>払うもの・得るもの・相手。色で見分ける。<br>「皿」はやめて、<b>群れの列</b>と<b>食料庫</b>に分けました</p></div>
+  <div class="a" style="left:26px;top:92px;width:600px" >
+    <div class="lbl">トークン（数えるもの）</div>
+    <div class="box col" style="gap:14px">
+      <div class="row"><span class="tk food">3</span><div><b style="font-size:18px">食料</b>　夏と秋に採る → 冬に払う → 余りは繁殖へ</div></div>
+      <div class="row"><span class="tk breed"><b>2</b></span><div><b style="font-size:18px">繁殖ポイント</b>　秋に積む → 春に子になる<br><small style="color:var(--sub)">冬に食料が足りなければ取り崩せる（子が減る）</small></div></div>
+      <div class="row" style="align-items:flex-start"><div class="herd" data-sp="deer" data-n="6" data-max="10" data-cut="4,8" style="transform:scale(.8);transform-origin:left top;margin-bottom:-12px"></div></div>
+      <div><b style="font-size:18px;color:var(--pop)">個体数＝HP（群れの列）</b>　冬に減る・春に増える<br><small style="color:var(--sub)">紫の区切り線を越えるたびに、春にめくれる変異が1枚増える</small></div>
+      <div class="row"><span class="die"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><div><b style="font-size:18px">サイコロ</b>　塗った面が出れば成功（この例は6面中5面）</div></div>
+    </div>
+  </div>
+  <div class="a" style="left:656px;top:92px;width:600px">
+    <div class="lbl">カード（場に出るもの）</div>
+    <div class="box col" style="gap:12px">
+      <div class="row"><span class="pill" style="background:var(--fc)">餌</span>得る量・成功する目・残りの量</div>
+      <div class="row"><span class="pill" style="background:var(--rv)">ライバル／天敵</span>狙う餌（矢印）と強さ。<b>先に見える</b></div>
+      <div class="row"><span class="pill" style="background:var(--sea)">季節・時代・予兆</span>ルールを書き換える。予兆は1時代前に出る</div>
+      <div class="row"><span class="pill" style="background:var(--mut)">変異（裏向き）</span>春にめくる。めくるまで中身は分からない</div>
+      <div class="lbl" style="margin-top:6px">形質カード：6枠に挿す。4つの色</div>
+      <div class="row" style="gap:8px">
+        <span class="pill" style="background:var(--eat)">食べる</span><span class="pill" style="background:var(--end)">耐える</span><span class="pill" style="background:var(--bre)">殖える</span><span class="pill" style="background:var(--fig)">争う</span>
+      </div>
+      <div class="row" style="gap:8px;align-items:flex-start">
+        <div class="tc"><div class="bd eat">すりつぶす歯</div><div class="gd">草が食べられる</div><div class="bad">肉は食べられない。抜けない</div></div>
+        <div class="tc"><div class="bd end">毛皮</div><div class="gd">寒い土地の冬が普通に</div><div class="bad">暑い時代に夏の採食−1手</div></div>
+        <div class="tc"><div class="bd fig">群れ</div><div class="gd">大型の獣に挑める</div><div class="bad">冬の食料＋1</div></div>
+      </div>
+      <div style="font-size:13px;color:var(--sub)">どの形質にも<b class="mark">「代わりに」</b>の行がある。強みと引き換えを、選ぶ前に必ず見せる</div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 一年の流れ -->
+<section class="f" id="f1">
+  <div class="hd"><span class="no">1</span><h1>1年の流れ（1周＝1年）</h1><p>夏と秋に食べて、秋に「冬の蓄え」と「子づくり」に分け、<br>冬を越えて、春に生まれる</p></div>
+  <svg class="a" style="left:30px;top:90px" width="660" height="650">
+    <circle cx="330" cy="330" r="235" fill="none" stroke="#b9a988" stroke-width="16"/>
+    <path d="M330 95 A235 235 0 0 1 565 330" fill="none" stroke="#e0aa1e" stroke-width="16"/>
+    <path d="M565 330 A235 235 0 0 1 330 565" fill="none" stroke="#c98a2a" stroke-width="16"/>
+    <path d="M330 565 A235 235 0 0 1 95 330" fill="none" stroke="#5f8fb8" stroke-width="16"/>
+    <path d="M95 330 A235 235 0 0 1 330 95" fill="none" stroke="#d9708f" stroke-width="16"/>
+    <polygon points="560,300 580,330 545,325" fill="#3a3226"/>
+  </svg>
+  <div class="a box" style="left:420px;top:100px;width:250px;border-color:var(--food);border-width:3px"><div class="big" style="font-size:24px">夏　採食 3手</div>餌を選ぶ → サイコロ → <span class="tk food s">4</span><br><small>ライバルとぶつかる季節</small></div>
+  <div class="a box" style="left:470px;top:470px;width:250px;border-color:#c98a2a;border-width:3px"><div class="big" style="font-size:24px">秋　採食 2手</div>集めた食料を<b>振り分ける</b><br><span class="tk food s"></span> 冬の蓄え（上限あり）<br><span class="tk breed s"><b></b></span> 繁殖ポイント</div>
+  <div class="a box" style="left:40px;top:500px;width:250px;border-color:var(--sea);border-width:3px"><div class="big" style="font-size:24px">冬　越冬</div>必要な食料＝<b>個体数×体の大きさ</b><br>足りない分だけ<span class="mark">群れが減る</span></div>
+  <div class="a box" style="left:20px;top:110px;width:250px;border-color:var(--breed);border-width:3px"><div class="big" style="font-size:24px">春　出産と変異</div>繁殖ポイント → 子<br>群れの数だけ<b style="color:var(--mut)">変異</b>をめくり、6枠に挿す／抜く</div>
+  <div class="a" style="left:250px;top:300px;width:160px;text-align:center"><div class="big" style="font-size:28px">1年</div><div style="font-size:13px;color:var(--sub)">1季 約40秒<br>3年ごとに時代が変わる</div></div>
+  <div class="a" style="left:730px;top:92px;width:525px">
+    <div class="lbl">いちばん悩むところ</div>
+    <div class="box" style="font-size:16px;line-height:1.7;border-color:var(--gold);border-width:3px">
+      秋に、食料を<b>冬に残す</b>か、<b>子に回す</b>か。<br>
+      子を増やすほど、<b>次の冬は口が増える</b>。<br>
+      でも群れが多いほど、春にめくれる変異が増える。<br>
+      <span style="color:var(--sub);font-size:14px">（多産で回すか、少なく産んで確実に越すか。生物学のr戦略とK戦略をゲームの形にしたもの）</span>
+    </div>
+    <div class="lbl" style="margin-top:18px">時代によって季節の数が変わる</div>
+    <div class="row" style="gap:12px">
+      <div class="sea" style="width:250px"><b>ふつうの時代：四季</b><div class="row" style="gap:4px;margin-top:6px"><span class="pill" style="background:var(--breed)">春</span><span class="pill" style="background:var(--food)">夏</span><span class="pill" style="background:#c98a2a">秋</span><span class="pill" style="background:var(--sea)">冬</span></div></div>
+      <div class="sea" style="width:260px;border-color:#2f5f88;background:#dfeaf3"><b>氷河期：二季</b><div class="row" style="gap:4px;margin-top:6px"><span class="pill" style="background:var(--food)">短い夏 3手</span><span class="pill" style="background:#2f5f88">長い冬 ×2</span></div><small>秋が無い。夏の終わりに振り分け。冬の必要は2倍</small></div>
+    </div>
+    <div class="call" style="margin-top:16px">冬は<b>群れ全体のテスト</b>。夏・秋の選択の答え合わせが、毎年ここで来る</div>
+  </div>
+</section>
+
+<!-- 2 採食の画面 -->
+<section class="f" id="f2">
+  <div class="hd"><span class="no">2</span><h1>夏・秋：採食の画面</h1><p>相手の狙いは先に見える。<br>確実な餌か、当たれば大きい餌か</p></div>
+  <div class="a sea" style="left:20px;top:84px;width:300px;padding:6px 10px"><b>草原・夏</b>　残り <b>2</b>手 ／ 3手<br><small>予兆：冬が年々長くなっている…</small></div>
+  <div class="a" style="left:20px;top:166px">
+    <div class="lbl">餌場（この土地の餌カード）</div>
+    <div class="row" style="align-items:flex-start;gap:12px" id="field"></div>
+  </div>
+  <div class="a" style="left:880px;top:84px;width:380px">
+    <div class="lbl">ライバル（今季の狙い）</div>
+    <div class="row" style="align-items:flex-start;gap:10px" id="rivals"></div>
+  </div>
+  <div class="a" style="left:20px;top:470px;width:1240px">
+    <div class="row" style="align-items:flex-start;gap:16px">
+      <div><div class="lbl">あなた：シカ型の群れ</div><div class="herd" data-sp="deer" data-n="6" data-max="10" data-cut="4,8"></div>
+        <div class="row" style="margin-top:10px"><div class="box" style="padding:6px 10px">食料　<span class="tk food">9</span></div><div class="box" style="padding:6px 10px">冬に要る　<b>6頭×2＝12</b></div></div></div>
+      <div><div class="lbl">形質（6枠）</div><div class="row" style="gap:6px;align-items:flex-start">
+        <div class="tc" style="width:118px"><div class="bd eat">すりつぶす歯</div><div class="gd">草</div></div>
+        <div class="tc" style="width:118px"><div class="bd eat">反芻胃 Lv1</div><div class="gd">草＋1</div></div>
+        <div class="tc" style="width:118px"><div class="bd fig">長い脚</div><div class="gd">天敵から逃げる</div></div>
+        <div class="tc" style="width:118px"><div class="bd end">脂肪</div><div class="gd">蓄え上限＋2</div></div>
+        <div class="slot" style="width:118px">空き</div><div class="slot" style="width:118px">空き</div></div></div>
+    </div>
+  </div>
+  <div class="a call" style="left:20px;top:420px;width:840px">① 草は<b>ほぼ当たるが量が少なく</b>、ウマと取り合い　② 大型の獣は<b>シカには無理</b>（歯が合わない）　③ 高い木の葉は<b>長い首</b>があれば独り占め</div>
+  <div class="a call" style="left:880px;top:400px;width:380px">ハイエナは次の夏、<b>あなたの子ども</b>を狙う。長い脚があれば逃げられる</div>
+</section>
+
+<!-- 3 食料バトル -->
+<section class="f" id="f3">
+  <div class="hd"><span class="no">3</span><h1>食料バトル（競合）</h1><p>同じ餌を狙ったら、3つから選ぶ。<br>3回続けると、どちらかがその餌から消える</p></div>
+  <div class="a" style="left:30px;top:96px" id="vs"></div>
+  <div class="a" style="left:470px;top:96px;width:790px">
+    <div class="row" style="gap:14px;align-items:stretch">
+      <div class="box" style="width:250px;border-color:var(--fig);border-width:3px"><div class="big" style="font-size:24px;color:var(--fig)">争う</div>強さを比べる<br><b>体の強さ＋争う形質の数</b><br><span class="ok">勝ち</span>：全部とる<br>引き分け：半分ずつ<br><span class="mark">負け</span>：0。相手が肉食なら<b>群れ−1</b></div>
+      <div class="box" style="width:250px;border-color:var(--end);border-width:3px"><div class="big" style="font-size:24px;color:var(--end)">ずらす</div>夜に動く・早く起きる、などの形質があれば<b>ぶつからずに食べる</b><br><small>（すみ分け：実際の生き物がとってきたやり方）</small></div>
+      <div class="box" style="width:250px;border-color:var(--sub);border-width:3px"><div class="big" style="font-size:24px;color:var(--sub)">譲る</div>別の餌に行く<br>取り分は減るが、<b>群れは減らない</b></div>
+    </div>
+    <div class="lbl" style="margin-top:22px">ライバルカードに印がたまる（3回で決着）</div>
+    <div class="row" style="gap:14px;align-items:stretch">
+      <div class="box" style="width:385px;font-size:15px;line-height:1.6"><span class="ok" style="font-size:18px">●●● 3回勝つ</span><br>ライバルがこの土地を去る。<br>その餌は<b>あなたの独占</b>になる<br><small style="color:var(--sub)">（競争排除：同じ餌の2種は長く共存できない）</small></div>
+      <div class="box" style="width:385px;font-size:15px;line-height:1.6"><span class="mark" style="font-size:18px">××× 3回負ける</span><br>その餌はあなたには<b>閉じる</b>。<br>別の餌・別の土地・別の形へ<b>押し出される</b><br><small style="color:var(--sub)">負けが「次の進化のきっかけ」になる</small></div>
+    </div>
+    <div class="call" style="margin-top:16px;font-size:15px">カードゲームらしさ：<b>相手の狙いが先に見える</b>ので、「今季は譲って、来季に群れ形質を挿してから取り返す」と<b>2〜3手先を組める</b></div>
+  </div>
+</section>
+
+<!-- 4 秋→冬→春（シカの例） -->
+<section class="f" id="f4">
+  <div class="hd"><span class="no">4</span><h1>秋の振り分け → 冬 → 春（シカ型の1年）</h1><p>数字はすべて仮。<br>この1年で何が起きるかを、トークンで追う</p></div>
+  <div class="a" style="left:24px;top:92px;width:1232px">
+    <div class="row" style="gap:10px;align-items:stretch">
+      <div class="box" style="width:290px;border-color:#c98a2a;border-width:3px">
+        <div class="big" style="font-size:22px">夏・秋　草を5手</div>
+        <div style="margin:8px 0">5手のうち4回成功 × <span class="tk food">4</span></div>
+        <div style="font-size:30px;font-weight:800">＝ <span class="tk food" style="width:44px;height:44px;font-size:20px">16</span></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="box" style="width:290px;border-color:var(--gold);border-width:3px">
+        <div class="big" style="font-size:22px">秋の振り分け</div>
+        <div style="margin-top:8px"><span class="tk food">8</span> 冬の蓄え（シカの上限 8）</div>
+        <div style="margin-top:6px"><span class="tk breed"><b>8</b></span> 繁殖ポイント</div>
+        <div class="call" style="margin-top:10px">蓄えを上限まで入れるのが基本。<br>でも<b>子に多く回す賭け</b>もできる</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="box" style="width:290px;border-color:var(--sea);border-width:3px">
+        <div class="big" style="font-size:22px">冬　6頭 × 2 ＝ 12</div>
+        <div style="margin-top:8px">蓄え <span class="tk food">8</span> ＋ 樹皮1手 <span class="tk food">3</span> ＝ 11</div>
+        <div style="margin-top:6px">1足りない → <span class="tk breed"><b>1</b></span> を取り崩す</div>
+        <div class="call" style="margin-top:10px">取り崩せなければ、足りない2につき<b>1頭が倒れる</b></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="box" style="width:250px;border-color:var(--breed);border-width:3px">
+        <div class="big" style="font-size:22px">春　出産</div>
+        <div style="margin-top:8px"><span class="tk breed"><b>7</b></span> ÷ 3 ＝ <b>2頭</b>生まれる</div>
+        <div style="margin-top:6px">6頭 → <b>8頭</b></div>
+        <small style="color:var(--sub)">余りの1は消える</small>
+      </div>
+    </div>
+  </div>
+  <div class="a" style="left:24px;top:400px;width:1232px">
+    <div class="lbl">春の後半：群れが区切り線を越えた数だけ、変異をめくる（8頭 → 線を2本越え → 1＋2＝3枚）</div>
+    <div class="row" style="gap:18px;align-items:flex-start">
+      <div class="herd" data-sp="deer" data-n="8" data-max="10" data-cut="4,8"></div>
+      <div class="mut">?</div>
+      <div class="tc" style="height:130px"><div class="bd eat">長い首 Lv1</div><div class="gd">高い木の葉が食べられる（得る量2）</div><div class="bad">草の成功が5面→4面</div></div>
+      <div class="tc" style="height:130px"><div class="bd bre">大きな角</div><div class="gd">繁殖ポイント3→2で1頭</div><div class="bad">冬の必要＋1/頭。森に入れない</div></div>
+      <div class="box" style="width:330px;font-size:14px;line-height:1.6">3枚から<b>1枚を挿す</b>か、<b>1枚抜く</b>（退化）。<br>空き枠が無ければ、何かを抜かないと新しい形質は入らない。<br><span class="mark">抜くとその年は変異を取れない</span>＝「捨てるのに時間がかかる」</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 3種の比較 -->
+<section class="f" id="f5">
+  <div class="hd"><span class="no">5</span><h1>3種の得と損</h1><p>強い種が勝つのではない。<br>それぞれ別の「死に方」と「生き残り方」を持つ</p></div>
+  <div class="a" style="left:24px;top:90px;width:1232px" id="cmp"></div>
+</section>
+
+<!-- 6 オオカミへの道 -->
+<section class="f" id="f6">
+  <div class="hd"><span class="no">6</span><h1>オオカミへの道（捕食者ルート）</h1><p>どこで何を選ぶと有利になり、<br>その後どこで苦しくなるか</p></div>
+  <div class="a" style="left:24px;top:90px;width:1232px" id="road"></div>
+</section>
+
+<!-- 7 合理的に見えて -->
+<section class="f" id="f7">
+  <div class="hd"><span class="no">7</span><h1>そのときは正しく見えた</h1><p>面白さの芯：いちばん合理的に見えた選択が、<br>時代が変わると裏目に出る。逆もある</p></div>
+  <div class="a" style="left:24px;top:90px;width:1232px" id="trap"></div>
+</section>
+
+<!-- 8 土地を移る -->
+<section class="f" id="f8">
+  <div class="hd"><span class="no">8</span><h1>土地を移る</h1><p>寒い土地はライバルが少ない。<br>その代わり冬が重く、食べたことのない餌しかない</p></div>
+  <div class="a" style="left:24px;top:90px;width:1232px" id="map"></div>
+</section>
+
+<script>
+const EMO={mouse:'🐭',deer:'🦌',wolf:'🐺',squirrel:'🐿️',horse:'🐴',hyena:'🐕',eagle:'🦅',seed:'🌰',grass:'🌾',leaf:'🌳',eucalyptus:'🌿',smallprey:'🦗',bigprey:'🦬',lichen:'🍄',fish:'🐟'};
+const art=(k,h)=>`<div class="art" style="${h?'height:'+h+'px;width:'+h+'px':''}"><img src="../../../AI_TEAM/agents/BAV/drafts/w2r-${k}-1.png" onerror="this.outerHTML='<div class=fb>${EMO[k]||'?'}</div>'"></div>`;
+// 絵が届いていれば絵、無ければ絵文字（群れの列と比較表の見出し用）
+// 足先を共通の地面線（絵の上から約90%）にそろえるため、絵ごとのずれを足す（BGA 12/02）
+const FOOT={mouse:26};
+const pic=(k,px=28)=>`<span style="display:inline-block;width:${px}px;height:${px}px;overflow:hidden;vertical-align:bottom"><img src="../../../AI_TEAM/agents/BAV/drafts/w2r-${k}-1.png" style="width:${px}px;height:${px}px;margin-top:${(FOOT[k]||0)*px/100}px;mix-blend-mode:multiply" onerror="this.parentNode.outerHTML='${EMO[k]}'"></span>`;
+const die=n=>`<span class="die">${[...Array(6)].map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+const pips=(n,m)=>[...Array(m)].map((_,i)=>`<span class="pip ${i<n?'':'off'}"></span>`).join('');
+const fc=(k,name,y,d,n,m,need,x='')=>`<div class="fc" ${x}><h4>${name}</h4>${art(k)}<div class="st"><span class="tk food">${y}</span>${die(d)}</div><div class="st"><span>残り</span><span>${pips(n,m)}</span></div><div class="need">${need}</div></div>`;
+const rc=(k,name,pw,tgt)=>`<div class="rc"><h4>${name}</h4>${art(k)}<div class="pw">強さ <b>${pw}</b></div><div style="font-size:12px">狙い → <b>${tgt}</b></div></div>`;
+document.querySelectorAll('.herd').forEach(h=>{const d=h.dataset,cut=(d.cut||'').split(',').map(Number);let s='';
+  for(let i=1;i<=+d.max;i++){s+=`<span class="an ${i>+d.n?'gone':''}">${pic(d.sp)}</span>`;if(cut.includes(i))s+='<span class="cut"></span>';}
+  h.innerHTML=s+`<b style="margin-left:6px;font-size:15px">${d.n}/${d.max}</b>`;});
+
+field.innerHTML=
+ fc('grass','草',4,5,4,6,'すりつぶす歯<br><b style="color:#3a3226">ウマも狙っている</b>')+
+ fc('seed','木の実・種',3,5,2,4,'かじる歯')+
+ fc('leaf','高い木の葉',5,5,3,3,'長い首 Lv2<br>（Lv1なら得る量2）')+
+ fc('bigprey','大型の獣',12,2,2,2,'切り裂く歯＋群れ<br><span class=mark>シカは食べられない</span>','style="opacity:.55"')+
+ fc('eucalyptus','毒のある葉',1,6,5,5,'誰も来ない<br>食べ続けると<b>慣れ</b> ○○○');
+rivals.innerHTML=rc('horse','ウマ',3,'草')+rc('hyena','ハイエナ',4,'シカの子');
+
+vs.innerHTML=`<div class="col" style="align-items:center;gap:10px">
+ ${fc('grass','草',4,5,4,6,'')}
+ <div class="row" style="gap:20px;align-items:center">
+  <div class="box" style="text-align:center;width:150px"><div class="lbl">あなた（シカ型）</div><div style="font-size:40px">${EMO.deer}</div>体 2 ＋ 争う形質 1<br><b style="font-size:26px">＝ 3</b></div>
+  <div class="big" style="font-size:30px">VS</div>
+  ${rc('horse','ウマ',3,'草')}</div>
+ <div class="call" style="width:400px">3対3で引き分け → 草4を2ずつ。<br>ウマのカードに<b>引き分けの印</b>（勝ち負けには数えない）</div></div>`;
+
+cmp.innerHTML=`<table class="t" style="width:100%"><tr><th style="width:200px"></th>
+ <th><div style="font-size:44px">${pic('mouse',64)}</div>ネズミ型（小さい）</th><th><div style="font-size:44px">${pic('deer',64)}</div>シカ型（中くらい・草食）</th><th><div style="font-size:44px">${pic('wolf',64)}</div>オオカミ型（捕食者）</th></tr>
+<tr><th>冬に要る食料（1匹）</th><td>1</td><td>2</td><td>3</td></tr>
+<tr><th>群れの上限</th><td>20</td><td>10</td><td>6</td></tr>
+<tr><th>1匹生むのに</th><td><span class="tk breed s"><b>1</b></span>（多産）</td><td><span class="tk breed s"><b>3</b></span></td><td><span class="tk breed s"><b>4</b></span></td></tr>
+<tr><th>冬の蓄えの上限</th><td>16（巣穴に貯める）</td><td>8（脂肪）</td><td>6（食いだめ・肉は腐る）</td></tr>
+<tr><th>冬の採食</th><td>なし（貯めた分だけ）</td><td>樹皮 1手 ${die(6)} <span class="tk food s">3</span></td><td>狩り 2手（雪で獲物が弱る ${die(3)}）</td></tr>
+<tr><th>春にめくる変異</th><td>最大 <b>4枚</b>（進化が速い）</td><td>最大 3枚</td><td>最大 <b>2枚</b>（進化が遅い）</td></tr>
+<tr><th>争う強さ（体）</th><td>1</td><td>2</td><td>4</td></tr>
+<tr><th>主な餌</th><td>木の実・種 <span class="tk food s">3</span> ${die(5)}</td><td>草 <span class="tk food s">4</span> ${die(5)}</td><td>大型の獣 <span class="tk food s">12</span> ${die(2)}</td></tr>
+<tr><th class="ok">得</th><td class="l">数で押せる。変異が多く、形を早く変えられる。隠れれば天敵をやり過ごせる</td><td class="l">草はほぼ外れない。冬も樹皮でつなげる。いちばん安定</td><td class="l">1回当たれば12。争いに強い。冬も狩れる</td></tr>
+<tr><th class="mark">損</th><td class="l">争いに勝てない。ワシに毎夏狙われる。蓄えが尽きたら冬に一気に減る</td><td class="l">草はライバルが多く取り合い。天敵に子を狙われる。角を育てると重くなる</td><td class="l">3回に2回は外れる。外した冬に半分死ぬ。獲物を狩りすぎると翌年の自分が飢える</td></tr>
+<tr><th>死に方</th><td class="l">冬の蓄え切れ</td><td class="l">取り合いに負けて押し出される／過剰適応</td><td class="l">獲物がいなくなる</td></tr></table>`;
+
+const step=(yr,title,body,good,bad,c)=>`<div class="box" style="width:385px;border-color:${c};border-width:3px;font-size:15px;line-height:1.55"><div class="lbl">${yr}</div><div class="big" style="font-size:20px">${title}</div><div style="margin:6px 0">${body}</div><div class="ok">▲ ${good}</div><div class="mark" style="margin-top:4px">▼ ${bad}</div></div>`;
+road.innerHTML=`<div class="row" style="gap:8px;align-items:stretch">
+${step('1〜2年目','祖先（トガリネズミ型）','虫と種を少しずつ。最初の春に<b>歯</b>を選ぶ',`<b>切り裂く歯</b>：虫・トカゲの成功 3→4面`,'種と草が二度と食べられない（歯は抜けない）','#7a6d58')}
+<div class="arrow" style="align-self:center">→</div>
+${step('3〜4年目','イタチ型 → キツネ型','小さな獲物の取り合いに勝つため<b>速い脚</b>、次に<b>群れ</b>','群れで<b>大型の獣</b>に挑める（2面・12）','冬に要る食料が1匹3に。蓄えは6まで','#d0742a')}
+<div class="arrow" style="align-self:center">→</div>
+${step('5年目〜','オオカミ型を名乗る','群れの上限6。争う強さ4で、ハイエナにも勝てる','1回の狩りで冬の大半が埋まる','外した冬に<b>3〜4頭</b>倒れる。変異は2枚まで','#b0412e')}
+</div>
+<div class="lbl" style="margin-top:18px">分かれ道：寒い時代が来て、大型の獣（マンモス）が増えた</div>
+<div class="row" style="gap:14px;align-items:stretch">
+ <div class="box" style="width:600px;border-color:var(--red);border-width:3px;font-size:15px;line-height:1.6">
+  <div class="row"><div class="tc" style="width:150px"><div class="bd fig">大きな牙</div><div class="gd">大型の獣 2→4面</div><div class="bad">小さな獲物が狩れない。2枠使う</div></div>
+  <div>寒い時代のうちは<b>最強</b>。<br>暖かさが戻ると大型の獣が消え、<span class="mark">食べる物がなくなって滅ぶ</span><br><small style="color:var(--sub)">サーベルタイガーが辿った道</small></div></div></div>
+ <div class="box" style="width:600px;border-color:var(--green);border-width:3px;font-size:15px;line-height:1.6">
+  <div class="row"><div class="tc" style="width:150px"><div class="bd fig">群れ Lv2</div><div class="gd">大型の獣 2→3面</div><div class="bad">冬に要る食料＋1</div></div>
+  <div>当たりは牙より少ない。<br>でも<b>何でも狩れる</b>ので、獣が消えても<span class="ok">シカとネズミで食いつなげる</span><br><small style="color:var(--sub)">オオカミが生き残った道</small></div></div></div>
+</div>
+<div class="call" style="margin-top:12px;font-size:15px">捕食者の苦しさは<b>獲物の数に縛られること</b>。大型の獣を狩るたび残りの量が減り、春に<b>1つしか戻らない</b>。狩りすぎた翌年、自分が飢える</div>`;
+
+const tp=(card,seem,end,src,c)=>`<div class="box" style="width:400px;border-color:${c};border-width:3px;font-size:15px;line-height:1.55">${card}<div class="lbl" style="margin-top:8px">そのとき見えた理由</div>${seem}<div class="lbl" style="margin-top:8px">時代が変わったら</div>${end}<div style="margin-top:6px;font-size:12px;color:var(--sub)">${src}</div></div>`;
+trap.innerHTML=`<div class="row" style="gap:16px;align-items:stretch">
+${tp('<div class="tc" style="width:100%"><div class="bd fig">大きな牙（サーベルタイガー型）</div><div class="gd">大型の獣の成功 2→4面</div><div class="bad">小さな獲物が狩れない</div></div>','当たる確率が2倍。氷河期は獣だらけ','<span class="mark">獣が消えて餌ゼロ。絶滅</span>','モデル：スミロドン（化石標本の1行に史実を添える）','var(--red)')}
+${tp('<div class="tc" style="width:100%"><div class="bd bre">大きな角（オオツノジカ型）</div><div class="gd">繁殖ポイント3→2で1頭</div><div class="bad">冬の必要＋1/頭。森に入れない</div></div>','子が増える。草原では敵なし','<span class="mark">森が広がる時代に居場所がなくなる</span>','モデル：オオツノジカ','var(--red)')}
+${tp('<div class="tc" style="width:100%"><div class="bd eat">解毒の肝臓（コアラ型）</div><div class="gd">毒のある葉 1→5</div><div class="bad">ほかの葉の得る量−1</div></div>','<b>不合理に見える</b>：最初は1しか得られない','<span class="ok">誰も来ない餌を独り占め。どの時代も安定</span>','逆の例：遠回りが報われる','var(--green)')}
+</div>
+<div class="lbl" style="margin-top:18px">理不尽にしないための4つの仕掛け</div>
+<div class="row" style="gap:12px;align-items:stretch;font-size:14px;line-height:1.5">
+ <div class="sea" style="width:296px"><b>① 予兆カード</b><br>1時代前に「冬が年々長くなる」と気配が出る。読めた人は備えられる</div>
+ <div class="box" style="width:296px"><b>② 「代わりに」の行</b><br>どの形質も、引き換えを選ぶ前に印刷で見せる</div>
+ <div class="box" style="width:296px"><b>③ 化石標本</b><br>滅んだら、死因の1行と史実が図鑑に残る。負けても学びが手に入る</div>
+ <div class="box" style="width:296px"><b>④ 慣れの印</b><br>食べにくい餌も3回食べれば、春に特化の変異が必ず1枚出る</div>
+</div>`;
+
+const reg=(name,c,winter,food,riv,note)=>`<div class="box" style="width:296px;border-color:${c};border-width:4px;font-size:14px;line-height:1.6"><div class="big" style="font-size:22px">${name}</div><div>冬の重さ <b>${winter}</b></div><div class="row" style="gap:4px;margin:6px 0">${food}</div><div>ライバル：${riv}</div><div class="call" style="margin-top:6px">${note}</div></div>`;
+map.innerHTML=`<div class="row" style="gap:12px;align-items:stretch">
+${reg('暖かい森','#4f7a3a','×1',art('seed',56)+art('smallprey',56)+art('leaf',56),'リス・鳥（多い）','餌は多いが、どれも取り合い')}
+${reg('草原','#c98a2a','×1',art('grass',56)+art('bigprey',56),'ウマ・ハイエナ','草食と捕食者の主戦場')}
+${reg('寒い高地','#2f5f88','×2（毛皮で×1）',art('lichen',56)+art('eucalyptus',56),'ほとんどいない','食べたことのない餌は最初<b>1</b>。慣れれば独占')}
+${reg('水辺','#5f8fb8','×1',art('fish',56),'少し','「泳ぐ」が要る。いつか海へ（クジラの道）')}
+</div>
+<div class="row" style="gap:16px;margin-top:20px;align-items:stretch">
+ <div class="box" style="width:600px;font-size:16px;line-height:1.7"><b>移るとき</b>：その季節の採食が<b>1手</b>になる（旅の分）。<br>着いた土地の餌場とライバルに入れ替わる。<br>体の大きい種ほど、移るのが重い（オオカミは<b>群れ−1</b>）</div>
+ <div class="box" style="width:600px;font-size:16px;line-height:1.7;border-color:var(--gold);border-width:3px"><b>寒い土地へ行く理由</b><br>取り合いがない。でも冬は2倍、餌は食べ慣れない。<br>毛皮と慣れが揃った瞬間、<span class="ok">そこはあなただけの土地</span>になる</div>
+</div>`;
+
+const show=()=>{const k=location.hash.slice(1)||'0';document.querySelectorAll('.f').forEach(f=>f.classList.toggle('on',k=='all'||f.id=='f'+k))};
+addEventListener('hashchange',show);show();
+</script>
+</body></html>

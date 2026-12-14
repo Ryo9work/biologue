@@ -1,0 +1,30 @@
+id: bat
+name: BAT
+scope: project
+status: active
+short_role: "BIOLOGUE テストプレイ（Antigravity）"
+
+aliases:
+  - BAT
+  - bat
+  - テストプレイ
+
+organization:
+  reports_to: ryo
+  project: BIOLOGUE
+
+runtime:
+  provider: google
+  interface: antigravity
+  policy: flexible
+  default_model: "Antigravityの画面で遼が選ぶ"
+  default_effort: "画面の既定"
+  workdir: "~/Developer/RHINON/BIOLOGUE/AI_TEAM/agents/BAT"
+  model_reason: "ゲームを何度も遊んで感想を返すため、Claude・Codexの容量を使わずに回せるAntigravityにする。仕様やコードを見ないよう、作業場所を自分のフォルダだけにする（2026-11-09 遼）"
+
+files:
+  role: ROLE.md
+  personality: PERSONALITY.md
+  user_recognition: UR.md
+  workflow: WORKFLOW.md
+  memory: MEMORY.md

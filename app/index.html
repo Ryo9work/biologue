@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>BIOLOGUE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+<button id="gear" type="button" title="設定">⚙</button>
+<button id="full" type="button" title="全画面">⛶</button>
+<button id="giveup" type="button" hidden>諦める</button>
+<div id="rotate">スマホを横向きにしてください</div>
+<!-- 読み込み順が重要：データ → ルール → 点検 → 画面 → 起動 -->
+<script src="src/version.js"></script>
+<script src="data/balance.js"></script>
+<script src="data/cards.js"></script>
+<script src="data/enemies.js"></script>
+<script src="data/map.js"></script>
+<script src="data/events.js"></script>
+<script src="data/items.js"></script>
+<script src="src/rules/battle.js"></script>
+<script src="src/rules/run.js"></script>
+<script src="src/rules/tutorial.js"></script>
+<script src="src/validate.js"></script>
+<script src="src/save.js"></script>
+<script src="src/sfx.js"></script>
+<script src="src/screens/card.js"></script>
+<script src="src/screens/title.js"></script>
+<script src="src/screens/home.js"></script>
+<script src="src/screens/pick.js"></script>
+<script src="src/screens/map.js"></script>
+<script src="src/screens/event.js"></script>
+<script src="src/screens/desk.js"></script>
+<script src="src/screens/runresult.js"></script>
+<script src="src/screens/battle.js"></script>
+<script src="src/screens/result.js"></script>
+<script src="src/screens/tutorial.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

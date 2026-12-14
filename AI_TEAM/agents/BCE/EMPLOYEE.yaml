@@ -1,0 +1,31 @@
+id: bce
+name: BCE
+scope: project
+status: active
+short_role: "BIOLOGUE エンジニア"
+
+aliases:
+  - BCE
+  - bce
+  - エンジニア
+  - 実装エンジニア
+
+organization:
+  reports_to: ryo
+  project: BIOLOGUE
+
+runtime:
+  provider: anthropic
+  interface: claude-code
+  policy: flexible
+  default_model: claude-opus-5-5
+  default_effort: high
+  workdir: "~/Developer/RHINON/BIOLOGUE"
+  model_reason: "αの作り方（技術・構造・完成度）を判断し、コード全体の設計を保ったまま作業役へ切り出して検証するため、高い推論能力を推奨defaultとする"
+
+files:
+  role: ROLE.md
+  personality: PERSONALITY.md
+  user_recognition: UR.md
+  workflow: WORKFLOW.md
+  memory: MEMORY.md

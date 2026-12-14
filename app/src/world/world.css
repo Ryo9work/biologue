@@ -1,0 +1,329 @@
+/* 3D版だけの見た目（3d.html が読む）。body[data-world] は world.js が場面ごとに入れる（home／battle／desk／flat）。
+   奥に3Dの部屋（#world）、その上に今の画面（#app）。docs/spec/product-3d.md §6.3 */
+body.w3d{background:#000}
+#world{position:fixed;left:0;top:0;display:block}
+/* 画面が変わる時のふわっと出る演出は、透明度だけにする（位置を動かす演出は、机に寝かせた変形を上書きしてしまう） */
+body.w3d #app.fade>*{animation-name:fadeo}
+@keyframes fadeo{from{opacity:0}}
+
+/* 平面の場面（ピック・商店・マスの出来事・戦闘結果・ランの結果）：白い膜は使わず、机の上に置いた1枚の紙にする（§9.9、形は仮置き）。
+   はみ出す時は紙の中で縦に送る。左下の全画面・設定、右下の「諦める」にかからないよう、紙の左右・下を空ける */
+body[data-world=flat] #app>.center:not(.title3d){height:auto;max-height:calc(100% - 100px);margin:24px 180px 76px;overflow-y:auto;background:linear-gradient(170deg,#f3ead2,#e9dcbc);
+  color:#2a2118;border-radius:3px;box-shadow:0 10px 24px #000c,inset 0 0 0 1px #c9b78f}
+body[data-world=flat] #app.phone>.center:not(.title3d){max-height:calc(100% - 20px);margin:10px 110px;padding:10px 14px}
+body[data-world=flat] #app.phone .center>.hand.deckrow{--cw:88px} /* ピックの10枚が紙の幅で1段に並ぶ */
+/* 窓（確認・設定・説明書など）：紙片にして、ボタンは紙の札（はい＝金の札、いいえ＝紙の札）。3D版の全場面で */
+body[data-world] .modal:not(.mapchoice){background:#0007}
+body[data-world] .modal:not(.mapchoice) .box{background:linear-gradient(170deg,#f3ead2,#e9dcbc);color:#2a2118;border-radius:3px;box-shadow:0 10px 24px #000c,inset 0 0 0 1px #c9b78f}
+body[data-world] .modal:not(.mapchoice) .box button:not(.card,.pack,.itemslot,.x,.box,.sq),body[data-world=flat] #app>.center:not(.title3d) button:not(.card,.pack,.itemslot,.x,.box,.sq){border:none;border-radius:4px;background:#f7f0dc;color:#2a2118;box-shadow:inset 0 0 0 1.5px #a08a62,0 3px 6px #0006}
+body[data-world] .modal:not(.mapchoice) .box button.primary:not(.card,.pack,.itemslot),body[data-world=flat] #app>.center:not(.title3d) button.primary:not(.card,.pack,.itemslot){background:linear-gradient(#e6c98c,#c79f5c);font-weight:700;box-shadow:inset 0 1px 0 #f5dfae,0 4px 8px #0008}
+
+/* ホーム：何もない所は奥の3Dに触れる（なぞって見渡す）。名札とボタンと窓だけ押せる */
+body[data-world=home] #app{background:transparent;pointer-events:none;overflow:visible} /* PCの横長の窓では机の端の物が舞台（16:9）の外に出るので、名札を切らない */
+body[data-world=home] #app>*:not(.center),body[data-world=home] .home3d button{pointer-events:auto}
+/* 見た目は BGA M2 ホーム見本（Figma 1705:8367）：物の下に濃い丸札を一列、「ランに出る」だけ明るい札。左上にロゴ、右上に設定 */
+.home3d h1{display:none}
+.home3d .btnrow{display:contents}
+.home3d .logo3d{position:absolute;left:20px;top:14px;height:60px;pointer-events:none}
+.home3d button.tag,body[data-world=home] #gear{width:auto;height:auto;padding:8px 26px;border:1.5px solid #a08a62;border-radius:999px;
+  background:#27241ce6;color:#f0e2c0;font-size:20px;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 3px 10px #0008}
+.home3d button.tag{position:absolute;transform:translate(-50%,-50%)}
+.home3d button small{display:block;font-size:13px;font-weight:400;color:#c9b68e}
+.home3d button.tag.run{padding:10px 40px;background:#ead7a8;border-color:#fff3d6;color:#2a2418}
+.home3d button.tag.run small{color:#6b5a3a}
+.home3d button.side{display:none} /* 右上の「？」から開く（screens3d.js） */
+#help3d,#helpmenu{display:none}
+body[data-world=home] #help3d{display:block;position:fixed;right:120px;top:16px;z-index:200;width:41px;height:41px;padding:0;border:1.5px solid #a08a62;border-radius:50%;
+  background:#27241ce6;color:#f0e2c0;font-size:20px;font-weight:700;box-shadow:0 3px 10px #0008;cursor:pointer}
+body[data-world=home] #helpmenu:not([hidden]){display:flex;flex-direction:column;gap:8px;position:fixed;right:16px;top:72px;z-index:200;padding:10px;
+  border:1.5px solid #a08a62;border-radius:14px;background:#27241cf0;box-shadow:0 3px 14px #000a}
+#helpmenu button{padding:10px 22px;border:1px solid #a08a62;border-radius:999px;background:#3a352a;color:#f0e2c0;font-size:18px;font-weight:700;cursor:pointer}
+body[data-world=home] #gear{left:auto;right:16px;top:16px;bottom:auto;min-width:0;min-height:0;font-size:0;opacity:1}
+body[data-world=home] #gear::after{content:"設定";font-size:18px}
+#wback{position:fixed;right:12px;bottom:12px;padding:10px 16px;font-size:16px;z-index:60}
+#wback[hidden]{display:none}
+
+/* 戦闘：盤（.mat）を机の上に寝かせる。--F と --mat3d は world.js が計算する */
+body[data-world=battle] #app{background:transparent}
+body[data-world=battle] .bt{perspective:var(--F)}
+body[data-world=battle] .mat{transform:var(--mat3d)}
+body[data-world=battle] .mat::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 70% 80% at 45% 45%,transparent 55%,#08050273)} /* ランプの外は暗く（3Dの光は盤に届かないので似せる） */
+body[data-world=battle] .bt>.info,body[data-world=battle] .bt>.prompt{background:#efe8d8e6;border-radius:8px}
+/* ベルは3Dの仮の形を奥に描き、盤の上のボタンは押す場所と文字だけ残す */
+body[data-world=battle] .mat .bell{background:transparent;border:2px dashed #c9a22766;color:#f0dcae;text-shadow:0 1px 3px #000;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;box-shadow:none}
+/* アイテム（§8.3）：枠と絵を消し、下に置いた3Dの道具（battle3d.js）を見せる。押す場所と名前は残す。選んだ物は3Dで持ち上がって光る */
+body[data-world=battle] .items{border:none}
+body[data-world=battle] .items>.glabel{visibility:hidden}
+body[data-world=battle] .itemslot{background:transparent!important;border:none!important;overflow:visible}
+body[data-world=battle] button.itemslot.sel{outline:none;background:radial-gradient(circle,#ffd98a66,#ffd98a22 45%,transparent 70%)!important} /* 選んだ道具の下の机が光る */
+body[data-world=battle] .itemslot img{display:none}
+body[data-world=battle] .itemslot .iname{position:absolute;left:-10px;right:-10px;bottom:-6px;font-size:16px;color:#f0e2c0;background:none;text-shadow:0 1px 2px #000,0 0 6px #000}
+/* 生命（§8.3）：縦の棒をやめ、3Dの秤（battle3d.js）を置く。秤は横長なので、左の列の幅いっぱいに広げる。数は秤の両端の下に「敵 N」「自分 N」 */
+body[data-world=battle] .gbox{left:4px;width:292px}
+body[data-world=battle].phone .gbox{width:250px;top:150px;height:178px} /* 下のベルの3Dの頭と数字が重ならない高さ */
+body[data-world=battle] .gbox>.glabel{display:none}
+body[data-world=battle] .gbox .gauge{position:absolute;inset:0;width:auto;height:auto;border:none;border-radius:6px;background:none;overflow:visible;flex-direction:row;align-items:flex-end}
+body[data-world=battle] .gauge .e,body[data-world=battle] .gauge .p{height:auto!important;background:none;text-shadow:0 1px 2px #000,0 0 6px #000}
+body[data-world=battle] .gauge .e{color:#f4ad98}body[data-world=battle] .gauge .p{color:#b6e6a4}
+body[data-world=battle] .gauge span{padding:0 6px;font-size:30px}
+body[data-world=battle].phone .gauge span{font-size:26px}
+body[data-world=battle] .gauge .e span::before{content:"敵 ";font-size:.7em}
+body[data-world=battle] .gauge .p span::before{content:"自分 ";font-size:.7em}
+
+/* 実験机：戦闘の盤と同じ所・同じ大きさで、画面全体を机に寝かせる */
+body[data-world=desk] #app{background:transparent;perspective:var(--F)}
+body[data-world=desk] #app>.desk:not(.center){transform:var(--mat3d);height:100%;min-height:0;background:transparent}
+/* 実験机（§9.1、Figma 08「17b 古い研究者の机」674:133 の置き方）：点線の枠・帯・枠の色をやめ、物を机に直に置く。
+   戦闘用の道具とコインの山は3D（desk3d.js）、押す場所と名前だけHTMLに残す。文字は紙の札に濃いインクで（§9.9） */
+body[data-world=desk] .desk{grid-template-rows:1fr auto;padding:18px 24px 30px}
+body[data-world=desk] .desk .glabel,body[data-world=desk] .desk .paper,body[data-world=desk] .desk .sub,body[data-world=desk] .desk .iname,
+body[data-world=desk] .terr .tname,body[data-world=desk] .deskfoot .coin{
+  width:auto;max-width:100%;padding:3px 12px;border:none;border-radius:2px;background:#ece2c8;color:#2a2118;box-shadow:0 2px 6px #0009;word-break:keep-all;line-height:1.35;text-shadow:none}
+body[data-world=desk] .desk .glabel{font-size:20px;rotate:-1deg}
+body[data-world=desk] .desk .deskcol:nth-child(2)>.glabel{rotate:.8deg}
+body[data-world=desk] .desk .paper{min-height:0;padding:10px 14px;font-size:22px;line-height:1.45;text-align:left;rotate:-2deg;background:#f3ead2;box-shadow:1px 4px 10px #000a}
+/* 戦闘用の道具：枠も絵も出さず、下の3Dを見せる。空いている所は何も描かない */
+body[data-world=desk] .desk .itemslot{background:transparent!important;border:none!important;box-shadow:none;overflow:visible}
+body[data-world=desk] .desk .tools .itemrow:not(.vialcase) .itemslot>img{visibility:hidden}
+body[data-world=desk] .desk .itemslot:not(:has(.iname)){pointer-events:none}
+body[data-world=desk] .desk .tools .itemrow{gap:18px}
+body[data-world=desk] .desk .tools .itemrow:not(.vialcase){margin:16px 0 10px}
+body[data-world=desk] .desk .tools .itemrow:not(.vialcase) .itemslot:nth-child(2) .iname{bottom:auto;top:-16px} /* 名札が隣と重ならないよう、真ん中だけ上に */
+body[data-world=desk] .desk .iname{position:absolute;left:50%;right:auto;max-width:none;bottom:-14px;translate:-50% 0;white-space:nowrap;font-size:20px;z-index:1}
+body[data-world=desk] .desk .itemslot.sel{outline:none;background:radial-gradient(circle,#ffd98a66,#ffd98a22 45%,transparent 70%)!important}
+/* 実験用：木の仕切りケース（3つの枠）。小瓶は仕切りの中に立てた絵 */
+body[data-world=desk] .desk .vialcase{gap:10px;padding:10px 12px 22px;border-radius:5px;background:linear-gradient(135deg,#8a5e38,#5a3a20);
+  box-shadow:inset 0 0 0 2px #2e1c0f,inset 0 3px 0 #b08058,0 6px 12px #000a}
+body[data-world=desk] .desk .vialcase .itemslot{background:#3b2616!important;box-shadow:inset 0 3px 6px #000c;border-radius:3px}
+body[data-world=desk] .desk .vialcase .iname{bottom:-24px}
+/* デッキ：机の中央に少しずつ傾けて散らばる（17b）。押すと拡大は今のまま */
+body[data-world=desk] .deskdeck{gap:0 40px;align-items:flex-start;padding-top:22px}
+body[data-world=desk] .deskdeck .name .n{overflow:visible}
+/* 乱雑に置いた見た目（17b、BCI 2026-12-10）：位置は余白でずらして重なりも許し、傾けるのは絵だけ。名札は回さず一番上に出すので、重なっても名前は読める */
+body[data-world=desk] .deskdeck .card{margin:var(--y,0px) 0 0 var(--x,0px)}
+body[data-world=desk] .deskdeck .card .art{rotate:calc(var(--r,0) * 1deg)}
+body[data-world=desk] .deskdeck .card:nth-child(4n+1){--r:-7;--y:-14px}body[data-world=desk] .deskdeck .card:nth-child(4n+2){--r:5;--y:10px;--x:-18px}
+body[data-world=desk] .deskdeck .card:nth-child(4n+3){--r:-3;--y:-6px;--x:12px}body[data-world=desk] .deskdeck .card:nth-child(4n){--r:8;--y:14px;--x:-10px}
+body[data-world=desk] .deskdeck .card:nth-child(5n+2){--r:-8}body[data-world=desk] .deskdeck .card:nth-child(7n+3){--y:-20px;--r:6}body[data-world=desk] .deskdeck .card:nth-child(6n+5){--x:-24px}
+body[data-world=desk] .deskdeck .card .art{box-shadow:1px 3px 5px #000b}
+body[data-world=desk] .deskdeck .card .name{position:relative;margin:-6px auto 0;width:max-content;max-width:none;padding:0 6px;font-size:20px;line-height:1.3;z-index:5;
+  background:#ece2c8;color:#2a2118;border-radius:2px;box-shadow:0 1px 4px #0009;rotate:-1deg}
+/* テラリウムとラベル台紙：箱の枠をやめ、絵を机に置く。名前は手前の札。まだ無い物は何も出さない */
+body[data-world=desk] .terr{background:transparent;border:none;filter:drop-shadow(2px 5px 6px #000b)}
+body[data-world=desk] .terr .tname{top:auto;bottom:-10px;left:50%;translate:-50% 0;font-size:20px;white-space:nowrap}
+body[data-world=desk] .desk .sub,body[data-world=desk] .desk .glabel:has(+.terrs>.sub:only-child),body[data-world=desk] .desk .glabel:has(+.sheet>.sub:only-child),
+body[data-world=desk] .desk .sheet:has(>.sub:only-child){display:none}
+body[data-world=desk] .desk .sheet{border:none;border-radius:2px;background:#efe6cf;box-shadow:1px 4px 10px #000a;rotate:1.5deg}
+/* 下の段：右にコインの山（3D）と「×n」の札、閉じるは木の札 */
+body[data-world=desk] .deskfoot{justify-content:flex-end;gap:24px;padding-right:150px} /* 右下の「諦める」（画面の外側）と重ねない */
+body[data-world=desk] .deskfoot .coin{font-size:26px;font-weight:700;cursor:pointer;rotate:3deg}
+body[data-world=desk] .deskfoot .coin img{display:none}
+body[data-world=desk] .deskfoot button{padding:8px 26px;font-size:24px;font-weight:700;border:none;border-radius:4px;background:linear-gradient(#e6c98c,#c79f5c);color:#2a2118;
+  box-shadow:inset 0 1px 0 #f5dfae,0 4px 8px #000a}
+
+/* パック開封（§9.5、pack3d.js）：白い膜をかけず、机の上のパックとカード（3D）を見せる。HTMLのカードは場所取りだけ残して隠す。
+   文字は紙の札に濃いインクで、言葉の途中で折らない（§9.9。大きさは 800×360 で本文14px以上になるよう、舞台の px で22px以上） */
+body[data-world=pack] #app{background:transparent;pointer-events:none}
+body[data-world=pack] #app button,body[data-world=pack] #app .center.desk{pointer-events:auto}
+body[data-world=pack] .center.desk{display:flex;min-height:0;background:none;touch-action:none} /* 右へなぞるのをブラウザに取られない */
+body[data-world=pack] .card{visibility:hidden;height:auto;aspect-ratio:590/860;overflow:hidden} /* 絵の読み込み前から大きさを決め、3Dの置き場をずらさない */
+body[data-world=pack] .phone .center.desk{--cw:230px}
+body[data-world=pack] .center>h2,body[data-world=pack] .center>.sub,body[data-world=pack] .center>.label,
+body[data-world=pack] .rartag:not(:empty),body[data-world=pack] .rarehit:not(:empty),body[data-world=pack] #app button{
+  max-width:80%;padding:6px 18px;border:none;border-radius:3px;background:#ece2c8;color:#2a2118;box-shadow:0 2px 8px #0009;word-break:keep-all;line-height:1.35}
+body[data-world=pack] .center>h2{font-size:32px}
+body[data-world=pack] .center>.sub,body[data-world=pack] .center>.label{font-size:22px}
+body[data-world=pack] .rartag,body[data-world=pack] .rarehit{min-height:0;font-size:26px}
+body[data-world=pack] .rartag.R,body[data-world=pack] .rarehit{color:#7a5208}
+body[data-world=pack] #app button{max-width:none;font-size:22px;font-weight:700}
+body[data-world=pack] #app button.primary{background:#d9b46a}
+body[data-world=pack] .rartag:empty,body[data-world=pack] .rarehit:empty{display:none}
+/* 棚：名札は山の手前（位置は pack3d.js）。個数の印は出さず、その数だけパックを置く */
+body[data-world=pack] .packrow{flex:1;margin:0}
+body[data-world=pack] #app button.pack{position:absolute;width:auto;height:auto;transform:translate(-50%,0);white-space:nowrap}
+body[data-world=pack] .pack::before,body[data-world=pack] .pack::after{content:none}
+body[data-world=pack] .pack .pk-logo,body[data-world=pack] .pack .pk-sub,body[data-world=pack] .pack .cnt{display:none}
+body[data-world=pack] .pack .pk-name{font-size:22px;color:inherit;text-shadow:none}
+
+/* タイトル（§8.4）：一枚絵のキーアートに札。奥の3Dの部屋は描かない */
+body:has(.title3d){background:#000 url(../../assets/brand/title-bg.jpg) center/cover no-repeat}
+body:has(.title3d) #world{visibility:hidden}
+body[data-world=flat] #app:has(.title3d){background:transparent}
+.title3d{gap:6px}
+.title3d .plate{position:relative;width:620px}
+.phone .title3d .plate{width:560px}
+.title3d .plate img{display:block;width:100%;pointer-events:none;animation:plate 2.6s ease-in-out infinite alternate}
+@keyframes plate{from{filter:drop-shadow(0 0 6px #ffcf7040)}to{filter:drop-shadow(0 0 26px #ffcf70b0)}} /* ゆっくり光って、押せる物だと分かる */
+.title3d .plate button{position:absolute;inset:0;z-index:1;padding:0;border:none;background:transparent;cursor:pointer;
+  clip-path:polygon(6% 20%,94% 20%,100% 50%,94% 89%,6% 89%,0 50%)} /* 透明な角は押せない */
+.title3d .plate button:active~img{transform:translateY(4px) scale(.985);filter:brightness(.75) drop-shadow(0 0 6px #ffcf7040);animation:none}
+.title3d.go .plate img{animation:platego 1s ease-out forwards}
+@keyframes platego{30%{filter:brightness(1.35) drop-shadow(0 0 40px #ffdf90)}to{filter:brightness(1) drop-shadow(0 0 10px #ffcf7060);opacity:.0}}
+.title3d .hint{margin:0;color:#f0e2c0;font-size:24px;letter-spacing:.2em;text-shadow:0 1px 3px #000,0 0 10px #000;animation:hint 2.6s ease-in-out infinite alternate}
+@keyframes hint{from{opacity:.45}}
+.title3d.go .hint{visibility:hidden}
+#app:has(.title3d) .ver{color:#c9b68e;text-shadow:0 1px 2px #000}
+
+/* カードの絵（BGA 作り直し 590:860、screens3d.js）。盤のマスと予告の枠をこの縦横比に。
+   印刷と違う数字を重ねる丸は、印刷の六角形（攻撃(23,514)・体力(455,514) 112×160）とコスト(21,21)109角の中心に合わせる */
+body.w3d .slot{height:calc(var(--cw) * 860 / 590)}
+body.w3d .fc{height:calc(var(--fw) * 860 / 590)}
+body.w3d .card.noimg .art,body.w3d .card.hint .face{aspect-ratio:590/860}
+body.w3d .ov{top:61.9%}
+body.w3d .ov.atk{left:2.9%}body.w3d .ov.hp{right:2.9%}
+body.w3d .ov.cost{top:2.4%;left:3.6%;width:18.5%}
+body.w3d .fxbox{left:20%;right:20%;top:74.5%;height:15%} /* 効果欄（43,616 504×195）の中の、シンボルの一列（中心Y706）だけを覆う */
+
+/* 持ち込み（§9.6）：画面ごと机に寝かせる（戦闘の盤と同じ所）。奥（上）にクルミ材の木箱の3つの仕切り、手前に所持カードの山。
+   並びは bring（pick.js）の子の順：1 見出し・2「選んだカード」・3 木箱・4 ボタン・5 上限の一言・6 所持カード。
+   文字は紙の札に濃いインクで（§9.9。800×360 で本文14px以上＝舞台の px で22px以上） */
+body[data-world=bring] #app{background:transparent;perspective:var(--F)}
+body[data-world=bring] #app>.center{transform:var(--mat3d);display:grid;gap:8px 18px;padding:16px 28px 10px;align-items:center;justify-items:start;
+  grid-template:"tray h2 btn" auto "tray l2 btn" 1fr "deck deck deck" auto / auto 1fr auto}
+body[data-world=bring] .center>h2,body[data-world=bring] .center>.label,body[data-world=bring] .toast{
+  padding:4px 14px;border-radius:2px;background:#ece2c8;color:#2a2118;box-shadow:0 2px 6px #0009;word-break:keep-all;line-height:1.35;text-align:left}
+body[data-world=bring] .center>h2{grid-area:h2;font-size:30px;rotate:-1deg}
+body[data-world=bring] .center>.label:nth-child(2){grid-area:tray;align-self:end;justify-self:center;translate:0 60%;z-index:1;font-size:22px;rotate:.6deg} /* 木箱の手前の縁に挟んだ札 */
+body[data-world=bring] .center>.label:nth-child(5){grid-area:l2;align-self:start;font-size:22px;max-width:600px;rotate:-.4deg}
+body[data-world=bring] .toast{font-size:26px;animation:toast 1.5s forwards}
+/* 木箱：クルミ材の縁と濃色フェルトの3つの仕切り（BGA 06.1 1766:8843 の見た目、置き場所は遼の指示で奥） */
+body[data-world=bring] .center>.tray{grid-area:tray;--cw:92px;--slot:calc(var(--cw) + 18px);display:flex;gap:0;padding:12px;min-height:0;
+  width:calc(var(--slot) * 3);height:calc(var(--cw) * 860 / 590 + 20px);box-sizing:content-box;justify-content:flex-start;flex-wrap:nowrap;
+  border-radius:6px;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--slot) - 6px),#5a3b22 calc(var(--slot) - 6px) var(--slot)) 12px 12px/calc(100% - 18px) calc(100% - 24px) no-repeat,
+    linear-gradient(#1f2a24,#18201b) 12px 12px/calc(100% - 24px) calc(100% - 24px) no-repeat,linear-gradient(135deg,#7a5232,#4a2f1b);
+  box-shadow:inset 0 0 0 2px #2e1c0f,inset 0 3px 0 #9a6c44,0 6px 12px #000a}
+body[data-world=bring] .tray .card{margin:6px 9px 0}
+/* 所持カードの山：裏では格子、見た目は少しずつ傾ける。多いときは左右になぞって見渡す（§8.4） */
+body[data-world=bring] .center>.deckrow:not(.tray){grid-area:deck;justify-self:stretch;--cw:92px;max-width:none;height:330px;
+  display:grid;grid-auto-flow:column;grid-template-rows:1fr 1fr;grid-auto-columns:calc(var(--cw) + 44px);justify-content:safe center;align-items:center;justify-items:center;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;padding:14px 16px 0;box-sizing:border-box}
+body[data-world=bring] .deckrow .card{rotate:calc(var(--r,0) * 1deg)}
+body[data-world=bring] .deckrow .card:nth-child(4n+1){--r:-4}body[data-world=bring] .deckrow .card:nth-child(4n+2){--r:3}
+body[data-world=bring] .deckrow .card:nth-child(4n+3){--r:-1.5}body[data-world=bring] .deckrow .card:nth-child(5n+4){--r:5}
+body[data-world=bring] .deckrow .card:nth-child(3n){translate:6px -4px}body[data-world=bring] .deckrow .card:nth-child(7n+2){translate:-5px 5px}
+body[data-world=bring] .tray .card{rotate:none;translate:none}
+body[data-world=bring] .tray .card .name{display:none} /* 名前は机の山の札で読める。箱の手前の札と重なるため */
+body[data-world=bring] .deckrow .card .art{box-shadow:1px 3px 5px #000b;outline-width:3px}
+/* 山の厚み：下に同じ大きさのカードの縁を1〜2枚（data-pile は screens3d.js） */
+body[data-world=bring] .card[data-pile="2"]::before,body[data-world=bring] .card[data-pile="3"]::before,body[data-world=bring] .card[data-pile="3"]::after{
+  content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:590/860;border-radius:6px;background:#2b2219;border:1px solid #a08a62;box-sizing:border-box;z-index:-1;
+  translate:3px 3px;rotate:2.5deg;box-shadow:1px 3px 5px #000b}
+body[data-world=bring] .card[data-pile="3"]::after{translate:-3px 5px;rotate:-3deg}
+body[data-world=bring] .deckrow .card{isolation:isolate}
+/* 名前は、カードの下の縁に挟んだ紙の札。レア度は枠の色で見せ、上限に関わるレアだけ金の札を添える */
+body[data-world=bring] .card .name{position:relative;margin:-8px auto 0;width:max-content;max-width:none;overflow:visible;z-index:1;padding:1px 8px;font-size:20px;line-height:1.25;
+  background:#ece2c8;color:#2a2118;border-radius:2px;box-shadow:0 1px 4px #0009;rotate:-1deg}
+body[data-world=bring] .card .rarsm{display:none}
+body[data-world=bring] .card .rarsm.R{display:block;position:absolute;left:-8px;top:-8px;padding:0 6px;font-size:16px;line-height:22px;border-radius:2px;background:#e8c05a;color:#2a2118;rotate:-8deg;z-index:2}
+body[data-world=bring] .card .cnt{right:-12px;top:-10px;min-width:30px;padding:0 6px;font-size:25px;line-height:32px;border-radius:2px;background:#ece2c8;color:#2a2118;box-shadow:0 1px 4px #0009;rotate:4deg}
+body[data-world=bring] .card.off{opacity:.45}
+/* ボタンは木の札 */
+body[data-world=bring] .center>.btnrow{grid-area:btn;flex-direction:column;gap:12px}
+body[data-world=bring] .center>.btnrow button{padding:8px 26px;font-size:24px;font-weight:700;border:none;border-radius:4px;background:linear-gradient(#a77b4f,#7d5634);color:#fff4dc;
+  box-shadow:inset 0 1px 0 #d2a679,0 4px 8px #000a;word-break:keep-all}
+body[data-world=bring] .center>.btnrow button.primary{background:linear-gradient(#e6c98c,#c79f5c);color:#2a2118}
+
+/* 図鑑（§9.7、zukan3d.js）：机の上に開いたバインダー。紙のページに濃いインク、右の縁に付箋（§9.9） */
+body[data-world=flat] #app:has(.zk3d){background:#0006}
+#app .zk3d{padding:14px 190px 14px 60px;gap:0}
+.zk3d .book{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%;padding:12px;box-sizing:border-box;border-radius:10px;
+  background:linear-gradient(135deg,#5a3d26,#3a2616);box-shadow:inset 0 0 0 3px #2a1a0e,0 12px 30px #000c;touch-action:pan-y}
+.zk3d .book::after{content:"";position:absolute;left:50%;top:10%;bottom:10%;width:30px;translate:-50% 0;pointer-events:none;
+  background:radial-gradient(circle,transparent 6px,#d8c08a 7px 9px,#5d4a28 10px,transparent 11px) center/30px 25% repeat-y} /* バインダーの輪 */
+.zk3d .pg{position:relative;display:flex;flex-direction:column;min-height:0;padding:12px 24px;color:#2a2118;text-align:left;background:#efe4c8;word-break:keep-all;word-break:auto-phrase;overflow-x:hidden} /* 文の途中は文節で折る（auto-phrase の無い端末は keep-all） */
+.zk3d .pg.left{border-radius:4px 0 0 4px;background:linear-gradient(90deg,#efe4c8 88%,#d6c7a2)}
+.zk3d .pg.right{border-radius:0 4px 4px 0;background:linear-gradient(90deg,#d6c7a2,#efe4c8 12%);overflow-y:auto;gap:12px}
+.zk3d .pghead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #2a211855;padding-bottom:4px}
+.zk3d .pghead b{font-size:28px}.zk3d .pghead span{font-size:22px}
+.zk3d .grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);align-content:space-evenly;justify-items:center;--cw:96px}
+.zk3d .card .name{font-size:20px;overflow:visible;width:max-content;margin:2px auto 0;color:#2a2118}
+.zk3d .card .cnt{font-size:24px;padding:0 9px;right:-12px;top:-10px}
+.zk3d .card.sel .art,.zk3d .sel:not(.card){outline:4px solid #3a6ea5;outline-offset:3px}
+.zk3d .blank{width:var(--cw);aspect-ratio:590/860;border:2px dashed #2a211840;border-radius:6px;margin-bottom:28px}
+.zk3d .grid:not([data-tab=card]) .blank{width:96px;height:96px;aspect-ratio:auto}
+.zk3d .itemslot,.zk3d .sym{width:96px;height:96px;margin-bottom:28px;border:none;background:transparent;overflow:visible;padding:0;cursor:pointer;position:relative}
+.zk3d .itemslot .iname,.zk3d .sym .iname{position:absolute;top:100%;bottom:auto;left:50%;right:auto;translate:-50% 0;width:max-content;font-size:20px;font-weight:700;background:none;color:#2a2118}
+.zk3d .sym img{width:72px;height:72px;margin:12px;background:#3b3832;border-radius:10px;padding:6px;box-sizing:border-box}
+.zk3d .grid[data-tab=symbol]{grid-template-columns:repeat(3,84px);justify-content:space-between;margin:0 -8px}.zk3d .sym{width:84px}.zk3d .sym img{margin:12px 6px} /* 列の中心を離し、長い名前（腐土の贈り物 120px）と隣の名前の間に余白を残す */
+.zk3d .pgfoot{display:flex;justify-content:center;align-items:center;gap:28px;font-size:22px}
+.zk3d .turn{border:none;background:none;font-size:28px;color:#2a2118;padding:0 10px}.zk3d .turn:disabled{opacity:.2}
+.zk3d .empty{margin:auto;font-size:22px}
+.zk3d .dtop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.zk3d .dtop h3{margin:0;font-size:30px}.zk3d .dtop .sub{font-size:20px;width:100%}
+.zk3d .rar{font-size:20px;font-weight:700;padding:0 10px;border-radius:3px;color:#fff;background:#33312e}.zk3d .rar.U{background:#7d8894}.zk3d .rar.R{background:#b8902c}
+.zk3d .dbody{display:flex;gap:18px;align-items:flex-start}
+.zk3d .dbody>.card{--cw:150px;cursor:zoom-in}.zk3d .dbody>.card .name{display:none}
+.zk3d .fxlist{grid-template-columns:1fr;gap:10px;flex:1;min-width:0}.zk3d .fxrow{font-size:20px;align-items:flex-start}.zk3d .fxrow b{font-size:22px}.zk3d .fxrow img{width:44px;height:44px}
+.zk3d .pg.right h4{margin:4px 0 0;font-size:22px}
+.zk3d .drow{display:flex;flex-wrap:wrap;gap:12px 34px;--cw:78px;align-items:center;padding-bottom:6px}.zk3d .drow .card{cursor:zoom-in}
+.zk3d .rest{font-size:20px}
+.zk3d .dtop .itemslot.big{width:120px;height:120px;margin:0}.zk3d .dtop .itemslot.big .iname{display:none}
+.zk3d .desc{margin:0;font-size:22px;line-height:1.5}
+.zk3d .where{margin:0;font-size:20px;line-height:1.5;padding:8px 12px;background:#e2d5b3;border-radius:3px}
+/* 本の右の縁の付箋。いま開いている所は長く出る */
+.zk3d .stickies{position:absolute;left:100%;top:36px;display:flex;flex-direction:column;gap:8px}
+.zk3d .stickies button{width:144px;white-space:nowrap;padding:9px 12px 9px 14px;font-size:20px;font-weight:700;text-align:left;border:none;border-radius:0 6px 6px 0;color:#2a2118;
+  box-shadow:2px 3px 5px #0008;translate:-10px 0;transition:translate .15s}
+.zk3d .stickies button.on{translate:6px 0}
+.zk3d .stickies button:nth-child(1){background:#e9c46a}.zk3d .stickies button:nth-child(2){background:#a8c8a0}.zk3d .stickies button:nth-child(3){background:#e8a598}
+.zk3d .stickies button:nth-child(4){background:#a3c4dc}.zk3d .stickies button:nth-child(5){background:#cdb4db}
+.zk3d .close{position:absolute;right:18px;bottom:14px;padding:8px 22px;font-size:24px;font-weight:700;border:none;border-radius:4px;background:linear-gradient(#e6c98c,#c79f5c);color:#2a2118;box-shadow:inset 0 1px 0 #f5dfae,0 4px 8px #000a}
+#app:not(.phone) .zk3d .grid{--cw:150px}#app:not(.phone) .zk3d .dbody>.card{--cw:230px}#app:not(.phone) .zk3d .drow{--cw:110px}
+
+/* ランの地図（§9.4、map3d.js）：盤（.mapwrap）を机に寝かせ、紙・台・小物・駒は3Dで下に描く。マスの文字は台の手前の紙の札（大きさはここ、絵は紙に刷る） */
+body[data-world=map] #app{background:transparent;perspective:var(--F)}
+body[data-world=map] #app>.mapwrap{transform:var(--mat3d)}
+body[data-world=map] .mapscroll{overflow:visible;align-items:flex-end} /* 手前の端（スタート）を舞台の下にそろえ、盤は机の奥へ伸ばす */
+body[data-world=map] .board{background:none;border:none;box-shadow:none;margin:0 0 24px}
+body[data-world=map] .board svg,body[data-world=map] .board .piece{visibility:hidden} /* 道は紙の絵、駒は3D */
+body[data-world=map] .sq,body[data-world=map] .phone .sq{width:auto;height:auto;padding:2px 12px;font-size:26px;font-weight:700;color:#2a2118;
+  background:#efe4c8;border:none;border-radius:3px;box-shadow:0 2px 4px #0007}
+body[data-world=map] .sq.boss{font-size:28px} /* 札の位置（台の手前）は map3d.js が台の大きさから決める */
+body[data-world=map] .sq{opacity:0;animation:none;outline:none} /* 札の見た目は紙の絵（map3d.js が同じ箱に刷る）。ここは押す場所だけ */
+/* 左の札：ラン名と案内は1枚の紙、実験机は木の札（銀貨の山は札の右の机の上）、デッキは箱の手前の紙の札 */
+body[data-world=map] .mapside{gap:10px;width:220px}
+body[data-world=map] .mapside .label{white-space:nowrap}
+body[data-world=map] .mapside .label,body[data-world=map] .mapside .sub{margin:0;padding:6px 14px;background:#efe4c8;color:#2a2118;box-shadow:0 3px 6px #000a}
+body[data-world=map] .mapside .label{font-size:24px;font-weight:700;padding-bottom:0}
+body[data-world=map] .mapside .sub{font-size:20px;margin-top:-10px;word-break:keep-all;word-break:auto-phrase}
+body[data-world=map] .mapside>button:not(.deckbox){padding:8px 22px;font-size:24px;font-weight:700;border:none;border-radius:4px;background:linear-gradient(#e6c98c,#c79f5c);color:#2a2118;box-shadow:inset 0 1px 0 #f5dfae,0 4px 8px #000a}
+body[data-world=map] .mapside .coin img{display:none}
+body[data-world=map] button.deckbox,body[data-world=map] button.deckbox.open{white-space:normal;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(#efe4c8,#efe4c8) bottom/100% 34px no-repeat;border:none;box-shadow:none;color:#2a2118;font-size:20px;line-height:34px}
+/* 地図の選択（§9.3、map3d.js）：窓の枠と説明は出さず、ボタンを道しるべの駒の下の紙の札にする（位置は map3d.js が毎フレーム決める） */
+body[data-world=home] #app:has(.mapchoice) .home3d{visibility:hidden}
+.modal.mapchoice{background:none}
+.mapchoice .box,.mapchoice .btnrow{display:contents}
+.mapchoice h2,.mapchoice p{display:none}
+.mapchoice button{position:absolute;transform:translate(-50%,0);margin:0;padding:6px 18px;border:none;border-radius:3px;background:#efe4c8;color:#2a2118;
+  font-size:26px;font-weight:700;line-height:1.3;white-space:nowrap;box-shadow:0 3px 6px #000a}
+.mapchoice button small{display:block;font-size:22px;font-weight:400}
+/* 平面の画面の文字（§9.9）：スマホ（舞台1200×560を0.643倍で表示）で画面上 本文14px・札13px・数字16px太字を下回らないよう、舞台の大きさで 本文22・札21・数字26 にする。インクは濃い茶。
+   カードの名前は「…」で切らず、名前の幅に合わせて横だけ縮める（screens3d.js）。商店の説明は長いので縦に送る（仮置き） */
+body[data-world=flat] #app,body[data-world=flat] #app .sub{color:#2a2118}
+body[data-world=flat] #app.phone :is(.sub,.story,p,button,.stat-row,.itemcand p,.logbox){font-size:22px}
+body[data-world=flat] #app.phone :is(.card .name,.rarsm,.itemslot img+.iname){font-size:21px;line-height:25px;text-overflow:clip}
+body[data-world=flat] #app.phone :is(.coin,.stat-row b){font-size:26px;font-weight:700}
+body[data-world=flat] #app.phone .pack{width:150px;height:210px}
+body[data-world=flat] #app.phone .pk-logo{font-size:21px;letter-spacing:1px}
+body[data-world=flat] #app.phone .pk-name{font-size:24px}
+body[data-world=flat] #app.phone .pk-sub{font-size:21px}
+body[data-world=flat] #app :is(p,.sub,.story){word-break:keep-all;word-break:auto-phrase;overflow-wrap:anywhere} /* 句の途中で折らない。句が1行より長い時だけ折る */
+body[data-world=flat] #app.phone .center{gap:6px;padding-top:8px;padding-bottom:8px} /* 字を大きくした分、ピックの10枚が1段・画面の高さに収まるよう詰める */
+body[data-world=flat] #app.phone .iname{word-break:keep-all;word-break:auto-phrase;overflow-wrap:anywhere}
+body[data-world=flat] #app.phone .coin img{width:1.2em;height:1.2em}
+body[data-world=flat] #app.phone :is(.sub,p){line-height:1.3}
+body[data-world=flat] #app.phone .itemcand .itemslot{width:124px;height:124px} /* 札の名前（21px）が言葉の途中で折れない幅 */
+/* §9.9 の続き：窓・ホームの名札・地図の札もスマホで下限を下回らないように（舞台の大きさで 本文22・札21・数字26） */
+body[data-world] #app.phone .modal:not(.mapchoice) .box :is(p,.sub,.set,.label,button,li,small){font-size:22px}
+#app.phone .home3d button.tag{font-size:21px}#app.phone .home3d button small{font-size:21px}
+body[data-world=map] #app.phone .mapside .sub{font-size:22px}
+body[data-world=map] #app.phone button.deckbox{font-size:21px}
+body[data-world=map] #app.phone .mapside .coin{font-size:26px}
+/* 商店の6品が紙の幅で1段に並ぶ（説明は紙の中で縦に送る） */
+body[data-world=flat] #app.phone .itemrow{gap:8px}
+body[data-world=flat] #app.phone .itemcand{width:146px}
+body[data-world=flat] #app>.center:not(.title3d){overflow-x:hidden;justify-content:safe center}body[data-world=flat] #app>.center .logbox{width:100%;flex:none}
+body[data-world=flat] #app:not(:has(.zk3d)){background:transparent} /* 紙の外は机（白い膜を張らない） */
+body[data-world=flat] #app .itemrow{flex-wrap:wrap} /* 品が多い日は2段目へ（紙の中で縦に送る） */

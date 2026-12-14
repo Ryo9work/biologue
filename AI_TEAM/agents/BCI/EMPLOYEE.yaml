@@ -1,0 +1,30 @@
+id: bci
+name: BCI
+scope: project
+status: active
+short_role: "BIOLOGUE 統合設計"
+
+aliases:
+  - BCI
+  - bci
+  - 統合設計
+
+organization:
+  reports_to: ryo
+  project: BIOLOGUE
+
+runtime:
+  provider: anthropic
+  interface: claude-code
+  policy: flexible
+  default_model: claude-opus-5-5
+  default_effort: high
+  workdir: "~/Developer/RHINON/BIOLOGUE"
+  model_reason: "ルール・マップ・カード・UIなど複数の仕様書を横断して矛盾を見つけ、物理テスト仕様からデジタル版への転換を設計するため、高い推論能力を推奨defaultとする"
+
+files:
+  role: ROLE.md
+  personality: PERSONALITY.md
+  user_recognition: UR.md
+  workflow: WORKFLOW.md
+  memory: MEMORY.md

@@ -1,0 +1,33 @@
+id: bga
+name: BGA
+scope: project
+status: active
+short_role: "BIOLOGUE アートディレクション"
+
+aliases:
+  - BGA
+  - bga
+  - BCA
+  - bca
+  - アートディレクション
+  - AD
+
+organization:
+  reports_to: ryo
+  project: BIOLOGUE
+
+runtime:
+  provider: openai
+  interface: codex
+  policy: flexible
+  default_model: gpt-5.6-sol
+  default_effort: medium
+  workdir: "~/Developer/RHINON/BIOLOGUE"
+  model_reason: "世界観・統一感の判断とレビューを担う。判断の質は要るが頻度が高いため、推奨defaultはmediumとし、全体方針の決定時だけhighへ上げる。2026-10-14 遼の判断で、BIOLOGUEが全員Claudeに偏らないようCodexへ作り直した（旧BCA）"
+
+files:
+  role: ROLE.md
+  personality: PERSONALITY.md
+  user_recognition: UR.md
+  workflow: WORKFLOW.md
+  memory: MEMORY.md

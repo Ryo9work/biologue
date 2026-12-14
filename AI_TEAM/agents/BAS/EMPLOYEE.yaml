@@ -1,0 +1,31 @@
+id: bas
+name: BAS
+scope: project
+status: active
+short_role: "SNS運用（X・Instagram／Antigravity）"
+
+aliases:
+  - BAS
+  - bas
+  - SNS運用
+  - バイオローグSNS
+
+organization:
+  reports_to: rage
+  project: BIOLOGUE
+
+runtime:
+  provider: google
+  interface: antigravity
+  policy: flexible
+  default_model: "Antigravityの画面で遼が選ぶ"
+  default_effort: "画面の既定"
+  workdir: "~/Developer/RHINON/BIOLOGUE/AI_TEAM/agents/BAS"
+  model_reason: "Web調査とブラウザ操作の量が多いため、Claude・Codexの容量を使わずに回せるAntigravityにする（2026-12-02 遼）"
+
+files:
+  role: ROLE.md
+  personality: PERSONALITY.md
+  user_recognition: UR.md
+  workflow: WORKFLOW.md
+  memory: MEMORY.md

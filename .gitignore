@@ -1,0 +1,14 @@
+# macOS が自動生成するファイル
+.DS_Store
+
+# 素材原本とアーカイブは大容量のためgitに入れない（docs/folder-rules.md）
+/materials/*
+!/materials/INDEX.md
+/archive/*
+!/archive/INDEX.md
+
+# 個人ごとのClaude Code設定
+.claude/settings.local.json
+
+# 文字で遊ぶ道具の途中経過（毎手変わる。プレイログ run-*.log は入れる）
+/AI_TEAM/agents/BAT/logs/textplay-state.json

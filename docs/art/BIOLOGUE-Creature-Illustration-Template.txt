@@ -1,0 +1,51 @@
+Generate one standalone square 1:1 creature illustration only.
+
+Do not generate a card.
+No card frame, no UI, no text, no numbers, no symbols, no labels.
+
+Style:
+Painted trading card illustration.
+Illustrative realism, not photorealistic camera output.
+Creature-first composition.
+Natural anatomy, painterly texture, dramatic but natural lighting.
+
+Subject:
+[species name]
+
+Predator-prey viewpoint:
+The viewer is the prey.
+The prey itself is not visible, but the camera is placed at the prey’s vulnerable position.
+Use a first-person prey perspective.
+Show the predator from a low, threatened, close-range angle.
+The predator should feel like it is closing in, attacking, or about to seize the viewer.
+The image should communicate fear, immediacy, predatory pressure, and dynamic motion.
+
+Anatomy fidelity:
+The animal must be biologically plausible and clearly identifiable as [species name].
+It must preserve the following traits:
+- [trait 1]
+- [trait 2]
+- [trait 3]
+- [trait 4]
+- [trait 5]
+- [trait 6]
+
+Natural behavior:
+Depict the predator in a biologically plausible predatory behavior for this species.
+Show it [lunging / striking / looming / biting / grabbing / pursuing / hovering in attack position].
+
+Habitat:
+[biologically plausible habitat]
+
+Important:
+The head and predatory organs should be highly readable.
+The mouth / mandibles / jaws / chelicerae / beak should be clearly visible and correctly shaped.
+The subject must remain the dominant visual element.
+The background should support the scene without overpowering the predator.
+
+Do not:
+- turn the subject into a fantasy monster
+- confuse it with a different species or insect order
+- simplify the anatomy incorrectly
+- reduce or misplace the legs, wings, or mouthparts
+- let the background become the main focus

@@ -1,0 +1,76 @@
+Purpose
+This document defines the shared visual-generation rules for BIOLOGUE image assets.
+It is intended to keep all generated materials visually consistent across event backgrounds, battle board materials, object assets, and creature illustrations.
+
+1. Core Visual Identity
+
+BIOLOGUE visuals should not look like photographs or glossy game concept art.
+They should feel like painted natural-history illustrations with illustrative realism.
+The overall look should sit between a naturalist illustration, a biological field observation painting, and a painted trading card game illustration.
+
+2. Rendering Style
+Use painterly rendering, not photorealistic rendering.
+Preserve biological plausibility and observational credibility.
+The central focal subject should be relatively clear and readable.
+The middle area may be moderately detailed.
+Toward the outer edges, use broader, rougher brushstrokes and less layered detail.
+Do not render the entire image with uniform sharpness.
+Visible brushwork and a tactile painted quality are desirable.
+3. Lighting
+Use natural dramatic lighting.
+Prefer forest light, filtered daylight, overcast outdoor light, soft reflected light, or subtle environmental contrast.
+Avoid artificial glow, magical light effects, or overly cinematic fantasy lighting.
+Avoid crushed blacks and avoid excessive highlight bloom.
+4. Color
+Use restrained natural colors.
+Prefer muted greens, browns, moss tones, bark tones, soil tones, faded mineral tones, and controlled accent colors.
+Reserve stronger color accents for focal subjects only.
+The background should remain quieter than the focal subject.
+5. Composition
+The main subject must be visually dominant and immediately readable.
+The environment should support the subject without overpowering it.
+The image should often feel like a moment of discovery in the wild.
+When appropriate, use an exploratory or first-person natural encounter viewpoint.
+Maintain believable depth, but do not let composition become chaotic.
+6. Biological Grounding
+Plants, animals, fruits, fungi, and habitats should feel ecologically plausible.
+Stylization is allowed, but the image should remain grounded in real natural forms and structures.
+If a specific species is requested, preserve its essential identifiable traits.
+7. Negative Rules
+
+Do not:
+
+make the image photorealistic
+make the whole image uniformly sharp
+use glossy CGI-like rendering
+overdecorate the image
+let the background overpower the focal subject
+turn natural subjects into fantasy creatures unless explicitly requested
+use excessive magical glow or surreal effects by default
+8. Default UI / Text Rule
+
+Unless explicitly requested, do not generate:
+
+text
+labels
+numbers
+card frames
+UI panels
+icons
+logos
+9. Asset Category Workflow
+
+Each BIOLOGUE image generation task should be structured in three layers:
+
+Shared style rules from this document
+Asset-category template
+Project-specific scene instructions
+10. Main Asset Categories
+
+Current main categories include:
+
+creature illustrations
+event background illustrations
+battle board background materials
+object / relic / tool illustrations
+research / archive / naturalist support materials

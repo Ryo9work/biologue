@@ -1,0 +1,125 @@
+{
+  "purpose": "V5 attack/health blank stat frames from Ryo originals",
+  "status": "generated; Figma geometry normalized; awaiting Ryo review",
+  "date": "2026-11-10",
+  "tool": "built-in image_gen",
+  "references": [
+    "Figma 205:722 / /private/tmp/bga-ref-0.png",
+    "Figma 205:723 / /private/tmp/bga-ref-1.png"
+  ],
+  "outputs": [
+    "materials/frames/stats/STAT_ATTACK_EMPTY_V005.png",
+    "materials/frames/stats/STAT_HEALTH_EMPTY_V005.png"
+  ],
+  "prompts": {
+    "attack": "Use case: precise-object-edit.\nAsset type: reusable BIOLOGUE card-game stat frame, front-on flat artwork.\nEdit only the supplied reference badge. Remove the large numeral and the small emblem completely, including all their cast shadows. Reconstruct the missing interior with the same irregular, organic, mottled aged-paper/pigment texture already visible around them. Preserve the reference's complex subtle color variation and antique worn gold rim. This is not a modern polished metal UI: maintain the original hand-crafted old-paper card aesthetic.\nGeometric cleanup: make the complete badge outline exactly left/right AND top/bottom symmetric, a tall six-sided shield with aspect ratio width:height 7:10. Normalized vertices: (0.5,0),(1,0.25),(1,0.75),(0.5,1),(0,0.75),(0,0.25). The gold rim must follow the same symmetric nested contour with even thickness, preserving fine bevel ridges, small irregular material wear and soft antique highlights from the reference. Do not flatten the texture into solid fills.\nInterior should have only a narrow, subtle dark recess just inside the gold rim; do not make a broad black vignette or black central field. No bright radial spotlight, no glows, no new decorative patterns, no regular scratches, no speckles resembling stars.\nOutput one badge only, straight frontal view, centered, large with small transparent margins. True transparent background outside the badge, no scene, no ground, no outer drop shadow. No digits, text, labels, fangs, hearts, icons, logos, watermark, or comparison sheet. Do not add any additional objects. Keep the artifact rectangular image canvas but transparent outside the exact hexagonal outline.\nReference role: edit target for ATTACK. Preserve the deep oxidized reddish brown / dark russet aged-paper interior of the reference, its quiet warm variations and its antique gold rim. Remove the white 2 and ivory fangs.",
+    "health": "Use case: precise-object-edit.\nAsset type: reusable BIOLOGUE card-game stat frame, front-on flat artwork.\nEdit only the supplied reference badge. Remove the large numeral and the small emblem completely, including all their cast shadows. Reconstruct the missing interior with the same irregular, organic, mottled aged-paper/pigment texture already visible around them. Preserve the reference's complex subtle color variation and antique worn gold rim. This is not a modern polished metal UI: maintain the original hand-crafted old-paper card aesthetic.\nGeometric cleanup: make the complete badge outline exactly left/right AND top/bottom symmetric, a tall six-sided shield with aspect ratio width:height 7:10. Normalized vertices: (0.5,0),(1,0.25),(1,0.75),(0.5,1),(0,0.75),(0,0.25). The gold rim must follow the same symmetric nested contour with even thickness, preserving fine bevel ridges, small irregular material wear and soft antique highlights from the reference. Do not flatten the texture into solid fills.\nInterior should have only a narrow, subtle dark recess just inside the gold rim; do not make a broad black vignette or black central field. No bright radial spotlight, no glows, no new decorative patterns, no regular scratches, no speckles resembling stars.\nOutput one badge only, straight frontal view, centered, large with small transparent margins. True transparent background outside the badge, no scene, no ground, no outer drop shadow. No digits, text, labels, fangs, hearts, icons, logos, watermark, or comparison sheet. Do not add any additional objects. Keep the artifact rectangular image canvas but transparent outside the exact hexagonal outline.\nReference role: edit target for HEALTH. Preserve the dark moss green / olive aged-paper interior of the reference, its quiet organic variations and its antique gold rim. Remove the white 3 and gold heart."
+  },
+  "figma": {
+    "file": "gUZsXbWb8OvKxjAbhdLxCs",
+    "page": "120:131",
+    "componentSet": "288:1967",
+    "attack": "288:1965",
+    "health": "288:1966",
+    "comparison": "279:1732",
+    "column": "289:2090",
+    "geometry": [
+      112,
+      160
+    ],
+    "vertices": [
+      [
+        56,
+        0
+      ],
+      [
+        112,
+        40
+      ],
+      [
+        112,
+        120
+      ],
+      [
+        56,
+        160
+      ],
+      [
+        0,
+        120
+      ],
+      [
+        0,
+        40
+      ]
+    ],
+    "sourceCoordinates": [
+      {
+        "imageHash": "78b5605dac9485a96929333d0ade9cd5a94a79bd",
+        "points": [
+          [
+            524,
+            18
+          ],
+          [
+            1003,
+            411
+          ],
+          [
+            1003,
+            1045
+          ],
+          [
+            523,
+            1450
+          ],
+          [
+            44,
+            1045
+          ],
+          [
+            44,
+            411
+          ]
+        ],
+        "center": [
+          523.5,
+          734
+        ]
+      },
+      {
+        "imageHash": "63fa73d6badca9d2114da3c512bffa1025b848d9",
+        "points": [
+          [
+            523,
+            24
+          ],
+          [
+            1013,
+            424
+          ],
+          [
+            1013,
+            1045
+          ],
+          [
+            521,
+            1469
+          ],
+          [
+            33,
+            1045
+          ],
+          [
+            33,
+            424
+          ]
+        ],
+        "center": [
+          523,
+          746.5
+        ]
+      }
+    ]
+  }
+}

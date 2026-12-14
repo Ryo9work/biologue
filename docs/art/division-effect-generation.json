@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-11",
+  "status": "BGA制作・BCE納品用。遼の図案監査とゲーム内確認は未実施。",
+  "effect": {
+    "key": "division",
+    "en": "Division",
+    "jp": "株分け",
+    "timing": "永続",
+    "description": "生け贄にすると2体分として数える",
+    "card": "B19",
+    "values": {
+      "cost": 0,
+      "attack": 0,
+      "health": 1
+    }
+  },
+  "generation": {
+    "tool": "built-in image_gen",
+    "prompt": "Create one white effect icon on a pure black background for the card-game effect: Division.\nJapanese name: 株分け\n\nMeaning:\nWhen this creature is sacrificed, it counts as two creatures. This is a persistent biological division ability.\n\nRequired motif:\nOne shared root system below, branching into exactly TWO distinct short upward stems, each with a simple small pair of leaves. The two shoots arise from the same central living root crown. One becomes two.\n\nDesign goal:\nCommunicate vegetative propagation and two shoots from a single origin, not cooperation between separate organisms.\n\nComposition requirement:\nFit comfortably inside an invisible perfect circle. Do not draw a circle. Center the compact organic form; leave a generous margin like the reference icon. Readable at 48 pixels.\n\nDesign requirement:\n- one connected root crown with a few thick roots below\n- exactly two distinct shoots growing apart upward, clearly separated by an open gap\n- each shoot has two simple leaves\n- simple, balanced, biological, rustic and readable\n- use broad white shapes, not delicate line art\n\nVisibility requirement:\nBoth shoots and their shared root must remain individually readable at small size. The complete silhouette and essential gap must be clear.\n\nStyle requirement:\n- solid white icon only on pure black background\n- flat design, slight natural organic contours like the reference\n- no gradients, no shadows, no labels, no frame, no border, no drawn circular outline\n- one icon only, no multiple versions\n\nAvoid:\nNo arrows, no mathematical symbols, no text, no clover emblem, no ornamental vines, no fantasy plant. Do not draw two separate root systems or a third shoot. Do not overcomplicate the roots. Do not create a comparison sheet.\nReference image: matching weight and rustic white silhouette ONLY; do not copy its intertwined symbiosis motif.",
+    "reference": "app/assets/effects/symbiosis.png",
+    "source": "materials/effects/E_DIVISION_ICON_V001.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "1589f2a4229866c7e2af6d075d3848736569470e1ae5781fd809d41bbe48346e"
+  },
+  "delivery": {
+    "icon": "app/assets/effects/division.png",
+    "iconSize": [
+      96,
+      96
+    ],
+    "card": "app/assets/cards/B19.png",
+    "cardSize": [
+      242,
+      340
+    ],
+    "previousCardSha256": "000008ddfeb8309dccf83a9f4e4e843ea0afb2c0b7f1e25250b8a79e0c5e3beb",
+    "iconSha256": "dc711054049e82eddd54c374ed4b312f26623c26ffec3edf33904c9eb72256cc",
+    "cardSha256": "4e9c2201663ecf92b109ab8534ba56a0b4757004dba74e00fdc07f898b70964b"
+  },
+  "figma": {
+    "fileKey": "gUZsXbWb8OvKxjAbhdLxCs",
+    "page": "120:131",
+    "ringSource": "454:13946",
+    "ringSize": [
+      38,
+      38
+    ],
+    "ringPosition": [
+      102,
+      262
+    ],
+    "mask": "LUMINANCE",
+    "imageY": -6,
+    "review": "519:19823",
+    "icon": "519:19838",
+    "card": "519:19833",
+    "cleanMask": "522:19832",
+    "normalization": "Figma LINEAR_BURN RGB .98 + COLOR_DODGE RGB .02。原黒背景の2%以下のノイズを切り、白を復元。原本は保持。"
+  },
+  "validation": [
+    "親BGAが生成原本・比較区画・最終PNG2点を目視確認",
+    "sipsでアイコン96×96/カード242×340/両方alphaありを確認",
+    "B19は元PNG＋ring38角/icon38角at102,262のみ追加。カードの他要素を作り直していない",
+    "ゲーム内確認と組み込みはBCEへ依頼",
+    "アイコン外周12pxの全画素がalpha0で、背景の白粒がないことも確認した。"
+  ],
+  "pixelComparisonLimitation": "元PNGを土台に、他レイヤー・名前・コスト0・攻撃0・体力1・比率を変更せず効果1個を追加した。再書き出し後の画素比較では効果領域外にも50画素の差があり、Figmaの周縁再描画による可能性はあるが原因は未特定で、全画素不変とは扱わない。"
+}

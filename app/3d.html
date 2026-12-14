@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>BIOLOGUE 3D</title>
+<meta name="claude:search" content="Playable 3D wireframe of the BIOLOGUE card game for phones in landscape. A dark study desk lit by a lamp, with a terrarium, a map and a field guide; tapping them opens the game screens, and battles are played on a card mat laid on the desk, viewed from above at an angle. A deck-building roguelike prototype.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="src/world/world.css">
+<!-- glb を読む GLTFLoader（lib/jsm/）が import する 'three' を、three.min.js のグローバルの THREE へ向ける（lib/three-global.js） -->
+<script type="importmap">{ "imports": { "three": "./lib/three-global.js" } }</script>
+</head>
+<body class="w3d">
+<!-- 3D版の入口（docs/spec/product-3d.md §6.4）。2D版 index.html と同じ data・rules・画面を読み、3Dの部屋（src/world/）を奥に足す。
+     3Dの絵を読み込むため http で開く（file:// では絵が読めない） -->
+<canvas id="world"></canvas>
+<div id="app"></div>
+<button id="gear" type="button" title="設定">⚙</button>
+<button id="full" type="button" title="全画面">⛶</button>
+<button id="giveup" type="button" hidden>諦める</button>
+<div id="rotate">スマホを横向きにしてください</div>
+<!-- 読み込み順が重要：データ → ルール → 点検 → 画面 → 起動 -->
+<script src="src/version.js"></script>
+<script src="data/balance.js"></script>
+<script src="data/cards.js"></script>
+<script src="data/enemies.js"></script>
+<script src="data/map.js"></script>
+<script src="data/events.js"></script>
+<script src="data/items.js"></script>
+<script src="src/rules/battle.js"></script>
+<script src="src/rules/run.js"></script>
+<script src="src/rules/tutorial.js"></script>
+<script src="src/validate.js"></script>
+<script src="src/save.js"></script>
+<script src="src/sfx.js"></script>
+<script src="src/screens/card.js"></script>
+<script src="src/screens/title.js"></script>
+<script src="src/screens/home.js"></script>
+<script src="src/screens/pick.js"></script>
+<script src="src/screens/map.js"></script>
+<script src="src/screens/event.js"></script>
+<script src="src/screens/desk.js"></script>
+<script src="src/screens/runresult.js"></script>
+<script src="src/screens/battle.js"></script>
+<script src="src/screens/result.js"></script>
+<script src="src/screens/tutorial.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="src/world/world.js"></script>
+<script src="src/world/battle3d.js"></script>
+<script src="src/world/pack3d.js"></script>
+<script src="src/world/desk3d.js"></script>
+<script src="src/world/zukan3d.js"></script>
+<script src="src/world/map3d.js"></script>
+<script src="src/world/screens3d.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

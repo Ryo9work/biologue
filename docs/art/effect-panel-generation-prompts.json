@@ -1,0 +1,248 @@
+{
+  "purpose": "BIOLOGUE effect-panel empty frame first comparison",
+  "status": "確定：V7を遼が正式採用（2026-11-10）。V6以前は比較履歴。",
+  "date": "2026-11-10",
+  "tool": "built-in image_gen",
+  "references": [
+    {
+      "role": "edit target",
+      "path": "archive/2026-09-29_pre-vscode/カードFigma素材フォルダ/v1.0カードデザイン使用/背景抜き/v1.0効果枠切り抜き後.png",
+      "figma": "243:693"
+    },
+    {
+      "role": "material reference only",
+      "path": "materials/frames/stats/STAT_ATTACK_EMPTY_V005.png"
+    }
+  ],
+  "prompts": {
+    "V2": "Use case: precise-object-edit. Asset: one reusable empty BIOLOGUE card effect-panel frame, landscape, orthographic front view. Image 1 is the edit target: the original wide dark parchment effect panel with thin double antique gold outline. Image 2 is supporting MATERIAL reference only: approved V5 stat frame. Preserve image 1's dark charcoal-brown mottled aged-paper field, understated worn antique gold double rim, delicate fine granular paper detail, and wide low rectangular aspect ratio of its visible panel (about 2.83:1). Match the organic nuanced material of the originals, NOT polished modern chrome, not clean flat gradients, not a thick heavy rim, not glossy plastic. Uniformly thin two nested gold ridges with a narrow recessed dark seam, mild physically coherent highlights, subtle age variation. Large empty interior to later place separate effect symbols. Keep original overall silhouette dimensions and proportions. Show one panel only, centered, all edges visible, minimal transparent margin; true transparent background outside its shaped outline. No text, numerals, symbols, circles, emblems, logos, extra ornament, watermark, comparison sheet, ground or external shadow. Do not put transparent holes inside the dark paper. Corner refinement: retain the original small stepped concave cut-ins, but make all four corners exact mirrored counterparts with clean consistent curves, equal step lengths and equal fine rim thickness. Put one tiny old-gold fastening dot at the same corresponding center of the curved corner transition at each corner. Every corner should use the same restrained stepped design, correcting the original mismatched lower corners. No new decorations.",
+    "V3": "Use case: precise-object-edit. Asset: one reusable empty BIOLOGUE card effect-panel frame, landscape, orthographic front view. Image 1 is the edit target: the original wide dark parchment effect panel with thin double antique gold outline. Image 2 is supporting MATERIAL reference only: approved V5 stat frame. Preserve image 1's dark charcoal-brown mottled aged-paper field, understated worn antique gold double rim, delicate fine granular paper detail, and wide low rectangular aspect ratio of its visible panel (about 2.83:1). Match the organic nuanced material of the originals, NOT polished modern chrome, not clean flat gradients, not a thick heavy rim, not glossy plastic. Uniformly thin two nested gold ridges with a narrow recessed dark seam, mild physically coherent highlights, subtle age variation. Large empty interior to later place separate effect symbols. Keep original overall silhouette dimensions and proportions. Show one panel only, centered, all edges visible, minimal transparent margin; true transparent background outside its shaped outline. No text, numerals, symbols, circles, emblems, logos, extra ornament, watermark, comparison sheet, ground or external shadow. Do not put transparent holes inside the dark paper. Corner variation: replace each stepped corner ornament with ONE clean inward quarter-circle concave notch. All four corners are exact mirrored counterparts, same radius, joining straight rails smoothly, no multiple stair steps. Both thin gold ridges follow that one matching continuous circular recess. One tiny old-gold fastening dot at the diagonal midpoint along the curve, in the same corresponding place at all four corners. This is an understated single-curve simplification of the original, not an ornate redesign.",
+    "V4": "Use case: precise-object-edit. Edit target: supplied original BIOLOGUE wide empty effect panel. Make ONE minimal restoration edit: remove all four tiny round gold fastening dots/rivets near the corners, including their tiny cast shadows, and seamlessly restore the underlying paper/gold rail where each dot was. Preserve EVERYTHING else exactly as the source: same original outer silhouette including its deliberately different stepped top and bottom corner shapes, same exact thin double gold rails, same gold colors and highlights, same mottled dark brown paper texture, same dimensions and transparent padding. Do NOT redesign, symmetrize, simplify, smooth, round or normalize the frame. Do NOT add or move ornaments. Keep the original 666:375 image canvas aspect ratio and entire panel visible, in exactly the same position on the canvas, with transparent background outside the original silhouette. No dots anywhere, no text, symbols, icons, labels, new shadows or extra objects. The goal is a retouched original, not a new interpretation. One image only.",
+    "V6": "Use case: precise-object-edit.\nAsset: reusable empty BIOLOGUE effect-panel frame, exact orthographic front view with transparent outside.\nImage 1 EDIT TARGET: dot-free original effect frame. Image 2 MATERIAL REFERENCE ONLY: approved V5 attack frame, its warm old gold with richer light ochre highlights, granular aged-metal texture and subtle brown patina.\nPrimary request: carefully redraw and clean up image 1, retaining its original unmistakable silhouette and thin double gold rails, including the TWO-STAGE concave corner transitions/linked curves at the lower left and lower right. Do NOT simplify these into a single circular recess. Preserve top corner design and lower corner design; make left and right exact mirrored geometry with equal thickness, smoothly connected curves, no jagged seams. Keep the same broad low panel, its aspect and proportions, its large dark charcoal-brown mottled old-paper interior. Match ONLY the gold material's hue, warm highlights, worn texture and depth to image 2; do not make the thin effect frame as thick as the attack frame. Same cohesive antique paper/old-gold material family. No overly dark black metal areas. Interior stays dark aged paper, not red.\nNo gold rivets or dots at all, no symbols, numbers, text, emblems, rings, labels, extra ornaments, glow, drop shadow outside the frame, comparison sheets, or multiple panels.\nOutput: one entire panel, all edges visible, generous transparent margin, landscape canvas about 666:375. True alpha outside the exact silhouette; opaque dark paper inside. Keep the panel centered and original corner transitions. Production-quality clean edges."
+  },
+  "outputs": [
+    "materials/frames/effects/EFFECT_PANEL_EMPTY_V002.png",
+    "materials/frames/effects/EFFECT_PANEL_EMPTY_V003.png",
+    "materials/frames/effects/EFFECT_PANEL_NODOTS_RETOUCH_V004.png",
+    "materials/frames/effects/EFFECT_PANEL_EMPTY_V006.png"
+  ],
+  "observations": [
+    "V3 omitted the requested gold fastening dots; presented explicitly as a dot-free comparison, not an adopted requirement.",
+    "Generated bitmap texture, not all-vector. Coordinates and exact contour geometry remain provisional."
+  ],
+  "figma": {
+    "file": "gUZsXbWb8OvKxjAbhdLxCs",
+    "page": "120:131",
+    "review": "353:3065",
+    "componentSet": "353:3074",
+    "V2": "353:3070",
+    "V3": "353:3072",
+    "componentSize": [
+      480,
+      170
+    ],
+    "cardPlacement": [
+      55,
+      634
+    ],
+    "cards": [
+      "353:3081",
+      "353:3133",
+      "353:3187"
+    ]
+  },
+  "V4_V5": {
+    "review": "353:3065",
+    "set": "359:3167",
+    "V4": "359:3144",
+    "V5": "359:3152",
+    "rivet": "359:3150",
+    "rawComponentSize": [
+      515.3164672851562,
+      285.8342590332031
+    ],
+    "placement": [
+      34,
+      574
+    ],
+    "method": "Keep the original vector image-fill layer unchanged; cover only four old rivet neighborhoods with 9.8px rounded patches sampled from the generated no-dot retouch. V5 instances V4 and adds four cropped original gold rivet components. Not a full-image replacement.",
+    "rivetTopLeftPositions": [
+      [
+        36,
+        74
+      ],
+      [
+        476.2,
+        74
+      ],
+      [
+        40.5,
+        207
+      ],
+      [
+        469.3,
+        207
+      ]
+    ],
+    "status": "V4 dot-free direction adopted; V5 retained as comparison history"
+  },
+  "V6": {
+    "master": "369:3372",
+    "column": "369:3375",
+    "wolf": "369:3382",
+    "size": [
+      515.3164672851562,
+      285.8342590332031
+    ],
+    "review": "353:3065",
+    "method": "Generated bitmap texture using V4 no-dot retouch as shape reference and V5 attack frame as material reference. Two native vector contour halves sample the same left bitmap crop; the right half is mirrored exactly. Preserve upper corner and two-stage lower corner transitions. Not pixel-identical to the original.",
+    "imageHash": "bb4bb90c2249217d6eb37739d1831cc775bcf811",
+    "crop": [
+      [
+        0.4677033492822967,
+        0,
+        0.03229665071770335
+      ],
+      [
+        0,
+        0.6014877789585548,
+        0.20403825717321997
+      ]
+    ],
+    "status": "clean redraw candidate; adoption pending"
+  },
+  "V7": {
+    "date": "2026-11-10",
+    "status": "確定・遼正式採用。角の復元を親画像監査済み。",
+    "master": "398:6133",
+    "column": "401:7029",
+    "wolf": "401:7036",
+    "detailReview": "401:7086",
+    "comparison": "353:3065",
+    "size": [
+      515.3164672851562,
+      285.8342590332031
+    ],
+    "imageHash": "bb4bb90c2249217d6eb37739d1831cc775bcf811",
+    "sourceImage": "materials/frames/effects/EFFECT_PANEL_EMPTY_V006.png",
+    "newGeneration": false,
+    "cause": "V6 manually constructed vector clipping contour lay inside parts of the original PNG gold bevel and dark edge, discarding opaque image pixels near corner transitions. Root component clipping was not the cause.",
+    "analysis": {
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "method": "Read-only stdlib PNG alpha analysis; flatten V6 contour cubics, check opaque pixels outside contour in lower-left source ROI x20..239 y620..799.",
+      "opaquePixelsRemovedInROI": 401,
+      "removedPixelBoundsInROI": [
+        81,
+        661,
+        144,
+        754
+      ]
+    },
+    "repair": "Use original source alpha instead of manually cutting the texture to the V6 outline. Two half-canvas rectangles use the same left source half; right is mirrored. Original material and bevel retained; no new image, no change to master dimensions.",
+    "layers": [
+      {
+        "id": "398:6134",
+        "size": [
+          257.6582336425781,
+          285.8342590332031
+        ],
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "crop": [
+          [
+            0.5,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "398:6135",
+        "size": [
+          257.6582336425781,
+          285.8342590332031
+        ],
+        "transform": [
+          [
+            -1,
+            0,
+            515.3164672851562
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "crop": [
+          [
+            0.5,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "shadowPolicy": "Preserve the image original dark bevel/alpha at the edge. No rectangle drop shadow and no newly painted raster shadow. Outer transparent margins retained, clipsContent false.",
+    "detailZoom": {
+      "scale": 3,
+      "viewSize": [
+        224,
+        224
+      ],
+      "ROI": {
+        "topLeft": [
+          0,
+          40
+        ],
+        "topRight": [
+          440,
+          40
+        ],
+        "bottomLeft": [
+          0,
+          180
+        ],
+        "bottomRight": [
+          440,
+          180
+        ]
+      }
+    },
+    "unchanged": [
+      "V6 original and existing comparison columns",
+      "gold/paper source texture",
+      "component width/height",
+      "Wolf parts other than effect-frame instance",
+      "game assets and code"
+    ],
+    "approvedLibrary": {
+      "source": "395:6238",
+      "review": "395:6018",
+      "status": "確定・原本を移設し閲覧はinstanceで表示"
+    }
+  }
+}

@@ -1,0 +1,458 @@
+/* 画面は 1600x900 の舞台に固定し、ウィンドウに合わせて拡縮する（--s は main.js が入れる）。
+   配置を1つの大きさで決められ、どのPCでも同じ見え方になるため */
+html,body{height:100%;margin:0;background:#1b1916;overflow:hidden}
+#app{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--s,1));
+  background:#d8d4cb;color:#222;font-family:sans-serif;font-size:18px;overflow:hidden;box-sizing:border-box;
+  --cw:150px}
+#app.fade>*{animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.pop{animation:fade .25s ease-out}
+
+/* ボタン：押した感触（沈む）を出す */
+button{font:inherit;font-size:20px;padding:12px 30px;border:2px solid #555;border-radius:10px;background:#fff;cursor:pointer;
+  box-shadow:0 4px 0 #0003;transition:transform .06s,box-shadow .06s,background .15s}
+@media (hover:hover){button:hover:not(:disabled){background:#f0ede6}}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #0003}
+button:disabled{opacity:.4;cursor:default}
+button.primary{background:#3b3832;color:#fff;border-color:#3b3832;font-weight:bold}
+@media (hover:hover){button.primary:hover:not(:disabled){background:#56514a}}
+
+/* 画面中央に大きく置く共通の器 */
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;height:100%;text-align:center;box-sizing:border-box;padding:30px 40px}
+.center h1{font-size:96px;margin:0;letter-spacing:.08em}
+.edition{font-size:28px;margin:4px 0 28px;color:#555;letter-spacing:.1em}
+h2{font-size:40px;margin:0}
+h3{font-size:26px;margin:0}
+.label{font-size:16px;color:#555}
+.big{font-size:72px;font-weight:bold}
+.sub{font-size:22px;color:#444}
+.btnrow{display:flex;gap:16px;justify-content:center}
+.ver{position:absolute;right:14px;bottom:10px;font-size:14px;color:#777}
+.errors{background:#fff;border:3px solid #c00;padding:24px;font-size:20px;margin:40px;max-height:800px;overflow:auto}
+.errors li{margin:8px 0}
+
+/* カード（完成画像。印刷と違う値だけ上に重ねる） */
+.card{width:var(--cw);cursor:default;position:relative;flex:none}
+.card .art{position:relative;border-radius:6px;transition:transform .15s .3s;transform-origin:center}
+.card img{display:block;width:100%;border-radius:6px}
+@media (hover:hover){.card:hover .art{transform:scale(1.2);z-index:10;box-shadow:0 8px 22px #0008}}
+.card .name{font-size:14px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:20px}
+.card.sel .art{outline:5px solid #36c;outline-offset:1px}
+.card.sac .art{outline:5px solid #c33;outline-offset:1px}
+.card.sac img{filter:grayscale(.7) brightness(.8)}
+.card.off{opacity:.35;cursor:default}
+.card.clone .art::after{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,rgba(110,200,120,.18),rgba(70,170,90,.42));mix-blend-mode:screen;box-shadow:inset 0 0 18px rgba(80,190,100,.6)}
+.card.noimg .art{background:#fff;border:1px solid #555;padding:4px;aspect-ratio:242/340;box-sizing:border-box;font-size:13px}
+.ov{position:absolute;top:69%;width:21%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:bold;font-size:calc(var(--cw) * .17);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px #000}
+.ov.atk{left:4%}.ov.hp{right:4%}.ov.cost{top:3%;left:4%;width:17%}
+.ov.down{background:#c22}.ov.up{background:#2a7}
+.fxbox{position:absolute;left:28%;right:28%;top:76%;height:16%;background:#2b2926;display:flex;align-items:center;justify-content:center}
+/* 横一列・中央そろえ。3個まではカード幅の17%（印刷のシンボルと同じ大きさ）で間隔20%、4個からは15%（BGA確定の1〜4個の配置。docs/art/card-automation.md）。3個からは箱の左右へはみ出すが、印刷の効果欄の中に収まる（2026-11-25 遼） */
+.fxbox{gap:7.5%}.fxbox img{flex:none;width:38.6%;aspect-ratio:1;object-fit:contain;box-sizing:border-box;padding:0;border:1.5px solid #c8b27a;border-radius:50%}
+.fxbox.many img{width:33.9%}
+.poisonN{position:absolute;top:22%;left:24%;width:22%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:bold;font-size:calc(var(--cw) * .16);color:#fff;background:radial-gradient(circle at 35% 30%,#c34cf0,#6a0f9e 70%);border:2px solid #e9b8ff;box-shadow:0 0 8px #a020f0,0 1px 4px #000;pointer-events:none}
+.marks{position:absolute;top:24%;left:4%;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.mark{background:#222d;color:#fff;border-radius:3px;padding:0 5px;font-size:calc(var(--cw) * .085)}
+.stat{font-size:15px;font-weight:bold}
+.cnt{position:absolute;right:-6px;top:-6px;background:#3b3832;color:#fff;border-radius:12px;padding:0 8px;font-size:16px;font-weight:bold;z-index:2}
+
+/* 並べたカード（選択画面・デッキ） */
+.hand{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hand .card{cursor:pointer}
+.hand .card.off{cursor:default}
+.cands{--cw:220px;gap:28px}
+.desk{--cw:300px;gap:14px;cursor:pointer;min-height:100%;justify-content:center}
+.deckrow{--cw:110px;gap:8px;max-width:1500px}
+.tray{min-height:170px;--cw:110px}
+.story{max-width:900px;line-height:1.8;font-size:22px;margin:0}
+.warn{color:#a22;font-weight:bold;font-size:22px;margin:0}
+
+/* 右クリックの拡大表示 */
+.zoom{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:100;--cw:380px;cursor:pointer}
+.zoom .card:hover .art{transform:none;box-shadow:none}
+.zoom .card .name{color:#fff;font-size:22px;line-height:32px}
+.zoom .fxlist{color:#fff;margin-left:30px;max-width:480px;text-align:left}
+.zoom .fxrow{background:#000d;border-radius:12px;padding:10px 14px}
+
+/* ホーム */
+button.box{width:240px;height:170px;font-size:28px;padding:0 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+button.box small{font-size:16px;font-weight:normal}
+
+/* 地図：机（画面の地）に置いたすごろく盤を真上から見る。下がスタート、上がボス（docs/spec/map.md B2） */
+.mapwrap{display:flex;height:100%;box-sizing:border-box;position:relative}
+.mapscroll{flex:1;overflow-y:auto;display:flex;justify-content:center}
+.board{position:relative;flex:none;background:#efe6cf;border:6px solid #a8916a;border-radius:18px;box-shadow:0 10px 28px #0005;margin:24px 0;box-sizing:content-box}
+.board svg{position:absolute;inset:0}
+.board line{stroke:#a59a86;stroke-width:4;stroke-dasharray:2 9;stroke-linecap:round}
+.board line.bridge{stroke:#8b7b5c;stroke-dasharray:none;stroke-width:3}
+.board line.walked{stroke:#3b3832;stroke-width:8;stroke-dasharray:none}
+.sq{position:absolute;transform:translate(-50%,-50%);width:170px;height:58px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  background:#fffaf0;border:3px solid #7a756b;border-radius:12px;font-size:20px;font-weight:bold;color:#333;padding:0;box-shadow:0 3px 0 #0002;white-space:nowrap}
+.sq.battle{background:#f1d6cd}.sq.midboss{background:#e2a796;width:190px}.sq.boss{background:#b4473a;color:#fff;width:210px;height:66px;font-size:24px}
+.sq.itemget{background:#e6dcf0}.sq.pick{background:#f3e3a8}
+.pickc{display:flex;flex-direction:column;align-items:center;gap:4px}.pickc.sold{opacity:.45}
+.sq.start{background:#d9d2c3;border-style:dashed;color:#555}
+.sq.done{background:#e6e0d3;color:#a29b8c;border-color:#b9b2a3}
+button.sq{cursor:pointer;outline:5px solid #36c;outline-offset:3px;animation:pulse 1.1s infinite alternate}
+@media (hover:hover){button.sq:hover:not(:disabled){background:#fff;filter:brightness(1.05)}}
+button.sq:active{transform:translate(-50%,-50%) translateY(3px)}
+@keyframes pulse{to{outline-color:#36c3}}
+/* 駒：マスの右上に立てる。押したマスへ滑って動く */
+.piece{position:absolute;width:34px;height:34px;margin:-46px 0 0 62px;border-radius:50%;background:#2a5bd7;border:4px solid #fff;box-shadow:0 4px 6px #0006;
+  transition:left .4s ease-in-out,top .4s ease-in-out;z-index:2;pointer-events:none}
+.mapside{position:absolute;left:40px;top:40px;width:200px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.mapside .sub{font-size:18px}
+/* デッキの箱：押すとカードが盤の上に並ぶ */
+button.deckbox{white-space:pre-line;width:140px;height:110px;padding:0;margin-top:20px;background:#6d5a3f;color:#fff;border-color:#4a3c28;font-weight:bold;line-height:1.5;
+  box-shadow:0 6px 0 #4a3c28,0 10px 16px #0005}
+@media (hover:hover){button.deckbox:hover:not(:disabled){background:#7d6849}}
+button.deckbox.open{background:#3b3832}
+.deckspread{position:absolute;inset:0 0 0 260px;background:#1b1916d9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:5}
+.deckspread[hidden]{display:none}
+.deckspread .label,.deckspread .name{color:#fff}
+.deckspread .deckrow{justify-content:center;flex-wrap:wrap;max-width:1200px;--cw:120px}
+
+/* 戦闘（docs/spec/battle-screen.md。2026-11-12 遼確定）。数値はワイヤーの座標そのまま（左上が原点、PC 1600×900）。スマホは下の .phone で上書き
+   左：敵レリック・生命ゲージ・ベル・死亡トークン・説明書（左下で見切れる）　中央：予告列（小さく）・三角・敵の盤・自分の盤・手札
+   盤の右：情報と案内（ワイヤーに無いので空きに置いた）・墓地2つ・山札（下は画面外）　右端：アイテム（下から1→2→3）・自分レリック */
+.bt{position:relative;height:100%;overflow:clip;--cw:176px;--fw:126px}
+.mat{position:absolute;inset:0} /* 机に置く物のまとまり（battle.js）。3D版だけ机の上に寝かせる */
+.bt-left{position:absolute;left:0;top:0;width:304px;height:100%}
+.spot{position:absolute;white-space:pre-line;border:2px dashed #9a9488;border-radius:10px;background:#e6e2d9;color:#777;font-size:16px;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+.relic.e{left:124px;top:6px;width:180px;height:180px}.relic.p{left:1395px;top:660px;width:180px;height:180px}
+.gbox{position:absolute;left:85px;top:196px;width:138px;height:340px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.gbox .gauge{width:100%;height:auto;flex:1;box-sizing:border-box}
+.bt-left .bell{position:absolute;left:154px;top:567px;width:140px;height:140px;padding:0}
+.dtoken{left:154px;top:738px;width:140px;height:140px}
+button.manual{position:absolute;left:-31px;top:670px;width:169px;height:251px;padding:0 0 0 31px;font-size:20px;font-weight:bold}
+.bt-center{position:absolute;left:314px;top:8px;display:flex;flex-direction:column}
+.bt-center .row{gap:8px}
+.bt-center .row.pl{margin-top:8px}
+.bt-center .fcrow{gap:calc(var(--cw) + 8px - var(--fw))}
+.tris{display:flex;justify-content:center;gap:calc(var(--cw) + 8px - 20px);margin:8px 0 9px}
+.tris i{width:0;height:0;border:10px solid transparent;border-bottom:0;border-top:12px solid #8a857b}
+.info{position:absolute;left:1246px;top:8px;width:132px;padding:6px 8px;display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:1.3;box-sizing:border-box}
+.info b{font-size:16px}.info span:last-child{text-decoration:underline;color:#36c}
+.prompt{position:absolute;left:1246px;top:104px;width:132px;font-weight:bold;font-size:15px;line-height:1.35;color:#333}
+.prompt.err{color:#a22}
+.pile{position:absolute;left:1246px;width:132px;height:184px;box-sizing:border-box;border:2px solid #555;border-radius:8px;background:#3d3a35;color:#eee;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pile.open{cursor:pointer}
+.pile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.pile b{position:relative;font-size:36px}.pile small{position:relative;font-size:14px}
+.pile.ge{top:242px}.pile.gp{top:495px}.pile.dk{top:770px;justify-content:flex-start;padding-top:24px}
+.items{position:absolute;left:1397px;top:130px;width:173px;height:455px;box-sizing:border-box;padding:8px 0;border:2px solid #9a9488;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.items .glabel{height:20px}
+.itemslot{width:125px;height:125px;border:2px dashed #9a9488;border-radius:8px;background:#e6e2d9;box-sizing:border-box}
+button.itemslot{position:relative;padding:0;border:2px solid #6b5a45;background:#fffaf0;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.itemslot{position:relative;overflow:hidden}.itemslot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.itemslot .iname{position:relative;font-size:20px;font-weight:bold;color:#3f3326}
+.itemslot img+.iname{position:absolute;bottom:2px;left:0;right:0;font-size:13px;background:#fffaf0cc}
+button.itemslot.sel{outline:5px solid #36c;outline-offset:2px}
+.itemrow{display:flex;gap:24px;justify-content:center;margin:8px 0 16px}
+.itemcand{width:170px;display:flex;flex-direction:column;align-items:center}.itemcand p{font-size:14px;margin:6px 0 0}
+button.itemslot.drop{outline-color:#c33}
+.itemslot .jarcard{position:absolute;left:22%;top:12%;width:56%;border-radius:4px;opacity:.85}
+.slot.grab,.fc.grab{outline:5px solid #36c;outline-offset:2px}
+.fc.target{background:#cfe8cf;outline:3px solid #383;cursor:pointer}
+.zone{font-size:14px;color:#555;text-align:center;letter-spacing:.2em;margin:4px 0 2px}
+.row{display:flex;justify-content:center;gap:16px}
+.slot{width:var(--cw);height:calc(var(--cw) * 1.405);border:2px dashed #9a9488;border-radius:8px;background:#e6e2d9;box-sizing:border-box}
+.slot.target{background:#cfe8cf;border:3px solid #383;cursor:pointer}
+.gbox.target{outline:3px solid #383;border-radius:6px;cursor:pointer}
+.slot .card .name{display:none} /* 盤のマスはカードの大きさちょうど。名前はカード画像と右クリック／長押しで見る */
+.fc{width:var(--fw);height:calc(var(--fw) * 1.39);box-sizing:border-box;border:2px dashed #b3ada1;border-radius:6px;background:#ebe8e1;overflow:hidden;font-size:12px;text-align:center;position:relative}
+.fc img{width:100%;opacity:.7;filter:grayscale(.3)}
+.gauge{width:110px;height:400px;border:3px solid #555;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#bbb;position:relative}
+.gauge .e{background:#c66;display:flex;align-items:flex-start;justify-content:center;color:#fff;font-weight:bold;transition:height .3s}
+.gauge .p{background:#5a5;display:flex;align-items:flex-end;justify-content:center;color:#fff;font-weight:bold;transition:height .3s}
+.gauge span{padding:6px 0;font-size:22px}
+.glabel{font-size:15px;color:#555;text-align:center}
+.bell{white-space:pre-line;width:150px;height:150px;border-radius:50%;padding:0;font-size:22px;line-height:1.3;background:#b8913f;border-color:#7a5d20;color:#fff;font-weight:bold;box-shadow:0 6px 0 #6a5020}
+@media (hover:hover){.bell:hover:not(:disabled){background:#c9a252}}
+.bell:active:not(:disabled){box-shadow:0 2px 0 #6a5020;transform:translateY(4px)}
+/* 手札：角がわずかに重なる程度（7枚目からは詰める）。PCはカーソルで出す動きは無い。選んだカードだけ少し前へ */
+.fan{position:absolute;left:320px;width:var(--tw);top:721px;display:flex;justify-content:center;--cw:132px;--tw:900px;--gap:calc((var(--tw) - var(--n) * var(--cw)) / (var(--n) - 1));z-index:20}
+.fan .card{margin-left:min(var(--gap),-6px);transform:rotate(var(--r)) translateY(var(--y));transform-origin:bottom center;transition:transform .15s;cursor:pointer}.fan .card:first-child{margin-left:0}
+.fan .card .name{display:none}
+/* PC：手札のカードに乗ると、手札全体が盤のマスと同じ大きさ（132→176）までニュッと上がり、1枚も見切れずに全部見える。後ろは暗くする（2026-11-12 遼。
+   ワイヤーの「PCはカーソルで出す動きは無い」を置き換え）。空いている左右に乗っても上がらないよう、当たり判定はカードだけ */
+.fan{pointer-events:none;transform-origin:bottom center;transition:transform .15s}.fan .card{pointer-events:auto}
+@media (hover:hover){
+  #app:not(.phone) .fan:hover{transform:translateY(-30px) scale(1.333)}
+  #app:not(.phone) .bt:has(.fan:hover)::after{content:"";position:absolute;inset:0;background:#0006;z-index:19;pointer-events:none}
+}
+.fan .card.sel{transform:translateY(-22px);z-index:5}
+@media (hover:hover){.fan .card:hover .art{transform:none;box-shadow:0 8px 22px #0008}}
+.shade{position:absolute;inset:0;background:#0008;z-index:30}
+.panel{background:#ece9e2;border:1px solid #a49e92;border-radius:8px;padding:10px 14px}
+.panel h3{margin:0 0 6px;font-size:18px}
+.stat-row{display:flex;justify-content:space-between;margin:2px 0;font-size:17px}
+#log,.logfull{height:230px;overflow-y:auto;font-size:14px;background:#fff;padding:6px;border-radius:4px}
+.l.turn{font-weight:bold;margin-top:4px}.l.muted{color:#888}.l.fx{color:#640}.l.en{color:#a33}.l.pl{color:#262}
+
+/* 効果の一覧（図鑑・説明書） */
+.fxlist{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;text-align:left;max-width:1300px}
+.fxrow{display:flex;gap:12px;align-items:center;font-size:17px}
+.fxrow img{width:48px;height:48px;background:#3b3832;border-radius:8px;padding:4px;flex:none}
+.fxrow b{display:block;font-size:19px}
+.modal{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:50}
+.modal .box{background:#ece9e2;border-radius:12px;padding:30px;max-height:780px;overflow:auto}
+.toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:#222d;color:#fff;font-size:28px;padding:16px 32px;border-radius:12px;z-index:60;pointer-events:none;animation:toast 1.5s forwards}
+@keyframes toast{0%{opacity:0}10%,75%{opacity:1}100%{opacity:0}}
+.notes,.tutpick{position:relative}.tutpick h2{text-align:center;margin:0 40px}.notes .x,.tutpick .x{position:absolute;top:10px;right:10px;width:48px;height:48px;font-size:28px;padding:0}
+.rulebook{width:1000px;font-size:20px;line-height:1.6}.rulebook h3{margin:18px 0 4px}.rulebook p{margin:4px 0}
+.scroll{overflow-y:auto;max-height:640px;padding:8px}
+
+.logbox{width:1100px;height:420px;font-size:14px;box-sizing:border-box}
+
+/* 戦闘の演出（ルールの記録を順に再生する。src/screens/battle.js の play） */
+.card.lunge{animation:lunge .7s ease-in-out;z-index:20}
+@keyframes lunge{45%{transform:translate(var(--dx),var(--dy))}}
+.card.hit .art{animation:hit .35s}
+@keyframes hit{30%{transform:translateX(-6px);filter:brightness(1.6) sepia(1) hue-rotate(-40deg)}60%{transform:translateX(6px)}}
+.card.dying{animation:dying .7s forwards}
+@keyframes dying{30%{filter:grayscale(1)}to{filter:grayscale(1);opacity:0;transform:scale(.9)}}
+.pile.open{cursor:pointer}@media (hover:hover){.pile.open:hover .stack{outline:3px solid #36c}}
+.gravelist{display:flex;justify-content:center;padding:30px 60px 10px;--cw:150px;max-width:1300px}
+.gravelist .card{margin-left:-70px}.gravelist .card:first-child{margin-left:0}
+@media (hover:hover){.gravelist .card:hover{z-index:5}}
+#gear{position:fixed;left:12px;bottom:12px;z-index:200;font-size:26px;line-height:1;padding:6px 12px;opacity:.85}
+.fc{position:relative}
+.waitn{position:absolute;right:2px;bottom:2px;background:#a33;color:#fff;border-radius:4px;padding:0 5px;font-size:13px;font-weight:bold}
+
+/* カード獲得：裏向きのヒント・中ボスの報酬の箱（0.3.6） */
+.card.hint{cursor:pointer}
+.card.hint .face{aspect-ratio:242/340;box-sizing:border-box;background:#fbfaf6;border:2px solid #b9b2a3;border-radius:10px;box-shadow:inset 0 0 0 8px #fff,inset 0 0 0 10px #e3ddd0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:10px;padding:16px}
+.crop{--S:calc(var(--cw) * .55);width:var(--S);height:var(--S);border-radius:50%;background-repeat:no-repeat;background-size:calc(var(--S) * var(--iw, 242) / var(--w)) auto;background-position:calc(var(--S) * var(--x) / var(--w) * -1) calc(var(--S) * var(--y) / var(--w) * -1)}
+.hint .fxi{width:calc(var(--cw) * .38);padding:calc(var(--cw) * .05);box-sizing:border-box;background:#3b3832;border-radius:50%}
+.hint .rolei{width:calc(var(--cw) * .6);aspect-ratio:1;border-radius:50%}
+.hint .none{font-size:calc(var(--cw) * .16);color:#999}
+.cands .card .name{font-size:18px;line-height:28px}
+.card.passed{opacity:.55}
+.card.reveal{animation:fade .35s ease-out backwards;animation-delay:var(--d)}
+.chest{position:relative;width:280px;height:220px;margin:40px auto 10px;cursor:pointer}
+.chest .body{position:absolute;bottom:0;left:0;right:0;height:140px;background:linear-gradient(#8a5a2b,#5e3b1a);border:4px solid #3b2410;border-radius:8px;box-shadow:inset 0 0 0 10px #a8783e}
+.chest .lid{position:absolute;top:30px;left:-6px;right:-6px;height:60px;background:linear-gradient(#a06a33,#6d4520);border:4px solid #3b2410;border-radius:30px 30px 6px 6px;transform-origin:10% 100%;transition:transform .5s .35s;z-index:1}
+.chest.opening{animation:shake .35s}
+.chest.opening .lid{transform:rotate(-28deg) translateY(-20px)}
+.chest.opening::after{content:"";position:absolute;left:50%;top:60px;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 120px 90px #fff3b0;opacity:0;animation:glow .5s .4s forwards}
+@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes glow{to{opacity:1}}
+/* ランの結果：パック入手の演出（runresult.js）。黒い姿でだんだん強く震えて溜め→はじけて姿を見せる。レアは金色の光（レアカードと同じ色） */
+.pack.dark{filter:brightness(0);animation:charge 2.2s ease-in forwards}
+@keyframes charge{0%{transform:scale(.9)}20%{transform:scale(1) rotate(-1deg)}40%{transform:rotate(1deg)}55%{transform:rotate(-2deg)}68%{transform:rotate(2deg)}78%{transform:rotate(-3deg)}86%{transform:rotate(3deg)}93%{transform:rotate(-3deg) scale(1.04)}100%{transform:scale(1.06)}}
+.pack.shown{animation:packpop .45s ease-out}
+@keyframes packpop{0%{transform:scale(1.25);filter:brightness(2.5)}100%{transform:scale(1);filter:none}}
+.pack.rare.shown{box-shadow:0 0 0 4px #e8c05a,0 0 40px 10px #e8c05a;animation:packpop .45s ease-out,rareglow 1.2s .45s ease-in-out infinite alternate}
+@keyframes rareglow{to{box-shadow:0 0 0 4px #f3d27a,0 0 70px 24px #e8c05a}}
+.gotpack{min-height:30px;font-weight:bold}
+
+/* 0.3.9 設定・図鑑の3状態 */
+.settings{display:flex;flex-direction:column;gap:12px;font-size:20px;text-align:left;min-width:520px}
+.settings h3{margin:10px 0 0}
+.loglist{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.logrow{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:17px}
+.settings .logbox{width:100%;height:200px}
+.settings .set{display:flex;align-items:center;gap:12px;cursor:pointer}
+.settings input{width:22px;height:22px}
+.card.seen img{filter:grayscale(1)}
+.card.hiding .art>img{filter:grayscale(1) brightness(.75)}
+.hidebadge{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none}
+.hidebadge img{width:55%;filter:drop-shadow(0 2px 4px #000a)}
+.hidebadge span{background:#222d;color:#fff;border-radius:4px;padding:0 8px;font-size:calc(var(--cw) * .11)}
+/* 図鑑の未入手は、絵を隠した濃い灰色のカード一枚（2026-11-10 遼。動物の影は試して戻した） */
+.card.unknown .art{background:#5c5955}
+.card.unknown img{visibility:hidden}
+.card.unknown .art{transform:none!important;box-shadow:none!important}
+.card.zkR .art{outline:4px solid #e8c05a}.card.zkU .art{outline:4px solid #aeb8c4}.card.zkC .art{outline:4px solid #33312e}
+.rarsm{font-size:13px;font-weight:bold;line-height:16px}.rarsm.R{color:#c9971e}.rarsm.U{color:#8d97a3}.rarsm.C{color:#888}
+.tabs{display:flex;gap:8px;justify-content:center;margin:4px 0 10px}
+.tabs button.on{background:#3b3832;color:#fff}
+.fxlist.one{grid-template-columns:1fr;max-width:900px;margin:0 auto 8px;padding:6px 10px;border-radius:8px;cursor:pointer}
+.fxlist.one.on{background:#fff8}@media (hover:hover){.fxlist.one:hover{background:#fff8}}
+.rest{align-self:center;font-size:18px;color:#555;padding:0 16px}
+
+/* ===== スマホ横向き（2026-11-08 遼）=====
+   main.js が #app と body に .phone を付け、舞台を 1200x560 にする。PCの配置は上のまま、ここで上書きだけする */
+#app,#app *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#app textarea{-webkit-user-select:text;user-select:text}
+#app img{-webkit-user-drag:none}
+#full{display:none;position:fixed;left:72px;bottom:12px;z-index:200;font-size:26px;line-height:1;padding:6px 12px;opacity:.85}
+body.phone #full:not([hidden]){display:block}
+/* スマホでは歯車と全画面を左下に小さく縦に積む。画面側は左を60pxほど空けておく */
+/* スマホは指で押す大きさ（44px四方。Appleの推奨）にする（2026-11-12 遼） */
+body.phone #gear,body.phone #full{left:6px;font-size:22px;min-width:44px;min-height:44px;padding:4px 8px}
+body.phone #gear{bottom:6px}body.phone #full{bottom:56px}
+/* 諦める：ラン中だけ。地図でも戦闘でも同じ場所（PCは歯車の右、スマホは右下。左は地図の道とベルが近く押し間違えやすい）で、目立たせない（2026-11-09 遼） */
+#giveup{position:fixed;left:72px;bottom:12px;z-index:200;font-size:15px;padding:8px 12px;opacity:.7}
+#giveup[hidden]{display:none}
+body.phone #giveup{left:auto;right:6px;bottom:6px;font-size:14px;min-height:44px;padding:4px 10px}
+/* 戦闘中は3つとも左上の空き（敵レリックの左）にまとめる。下は説明書・レリックと重なるため（2026-11-12 遼） */
+body:has(#app .bt) #gear{top:8px;bottom:auto;left:8px}
+body:has(#app .bt) #giveup{top:64px;bottom:auto;left:8px;right:auto;max-width:84px;font-size:13px;padding:6px 8px}
+body.phone:has(#app .bt) #gear{top:6px}
+body.phone:has(#app .bt) #full{top:56px;bottom:auto}
+body.phone:has(#app .bt) #giveup{top:106px;left:2px;max-width:54px;font-size:13px;padding:4px 5px}
+#rotate{display:none}
+/* 縦向きのスマホだけ。指で操作するパソコン（タッチ画面）で窓が縦長だと、ここから進めなくなっていた（0.3.22で友人の報告。2026-11-09）。
+   スマホの判定（main.js の BL.phone：短い辺が600未満）と同じ基準にする */
+@media (orientation:portrait) and (pointer:coarse) and (max-width:599px){
+  #rotate{display:flex;position:fixed;inset:0;z-index:300;background:#1b1916;color:#eee;align-items:center;justify-content:center;font:bold 22px sans-serif;padding:20px;text-align:center}
+}
+#app.phone{width:1200px;height:560px;font-size:20px}
+.phone .center{justify-content:safe center;overflow-y:auto;padding:14px 80px;gap:12px}
+.phone .center h1{font-size:80px}
+.phone .edition{margin:0 0 16px}
+.phone h2{font-size:32px}
+.phone .label{font-size:18px}
+.phone button{padding:10px 26px;font-size:21px}
+.phone .card .name{font-size:16px}
+.phone .deckrow{--cw:96px;max-width:1040px}
+.phone .tray{min-height:150px}
+.phone .cands{--cw:165px}
+.phone .desk{--cw:200px}
+.phone .cands .card .name{font-size:19px}
+.phone .story{font-size:21px;line-height:1.6}
+.phone .chest{margin:10px auto 0;transform:scale(.8)}
+.phone .modal .box{max-height:520px;max-width:1100px;padding:16px 24px;box-sizing:border-box}
+.phone .zoom{--cw:250px}
+.phone .zoom .fxlist{max-width:560px}
+.phone .fxrow{font-size:18px}
+.phone .scroll{max-height:none;flex:1 1 auto;min-height:0}
+.phone .logbox{width:1000px;height:240px;font-size:15px;flex:none}
+.phone .settings{font-size:20px;min-width:0}
+.phone .settings .logbox{height:140px}
+/* 地図：盤を縦にスクロールし、駒の先3マスまで見せる */
+.phone .board{margin:12px 0}
+.phone .sq{width:150px;height:50px;font-size:18px}
+.phone .sq.midboss{width:170px}.phone .sq.boss{width:190px;height:56px;font-size:21px}
+.phone .mapside{left:60px;top:20px;width:170px}
+.phone button.deckbox{width:120px;height:92px;font-size:20px}
+.phone .deckspread{left:220px}
+.phone .deckspread .deckrow{--cw:96px;max-width:900px}
+/* 戦闘：スマホ 1200×560（docs/spec/battle-screen.md の右の列）。手札はふだん上半分だけ見え、タップで盤と同じ大きさに上がる */
+.phone button.box{width:210px;height:150px}
+.phone .bt{--cw:116px;--fw:80px}
+.phone .bt-left{width:260px}
+.phone .relic.e{left:114px;top:4px;width:146px;height:146px}.phone .relic.p{left:1018px;top:402px;width:150px;height:150px}
+.phone .gbox{left:74px;top:154px;width:120px;height:182px}
+.phone .gauge span{font-size:18px;padding:2px 0}
+.phone .glabel{font-size:12px}
+.phone .bt-left .bell{left:134px;top:340px;width:120px;height:105px;font-size:15px;padding:0}
+.phone .spot{font-size:13px}
+.phone .dtoken{left:134px;top:450px;width:120px;height:105px}
+.phone button.manual{left:-13px;top:430px;width:120px;height:163px;padding:0 0 30px 13px;font-size:16px}
+.phone .bt-center{left:266px}
+.phone .bt-center .row{gap:6px}
+.phone .bt-center .row.pl{margin-top:6px}
+.phone .bt-center .fcrow{gap:calc(var(--cw) + 6px - var(--fw))}
+.phone .tris{gap:calc(var(--cw) + 6px - 16px);margin:4px 0 7px}
+.phone .tris i{border-width:8px;border-bottom:0;border-top:10px solid #8a857b}
+.phone .zone{font-size:12px;line-height:12px;margin:0}
+.phone .waitn{font-size:13px}
+.phone .info{left:893px;top:4px;width:98px;font-size:12px;padding:3px 5px}.phone .info b{font-size:12px}
+.phone .prompt{left:893px;top:68px;width:98px;font-size:11px;line-height:1.25}
+.phone .pile{left:897px;width:90px;height:122px}
+.phone .pile b{font-size:26px}.phone .pile small{font-size:12px}
+.phone .pile.ge{top:159px}.phone .pile.gp{top:325px}.phone .pile.dk{top:487px;padding-top:10px}
+.phone .items{left:1014px;top:8px;width:157px;height:376px;gap:10px;padding:6px 0}
+.phone .items .glabel{height:14px}
+.phone .itemslot{width:105px;height:105px}
+.phone .logfull{width:900px;height:300px;font-size:17px}
+.phone .fan{left:263px;top:494px;--cw:86px;--tw:610px}
+.phone .fan.up{top:384px;--cw:116px;z-index:40}
+.phone .fan .card.sel{transform:translateY(-14px)}
+.phone .gravelist{--cw:110px;padding:10px 40px 10px 80px}
+.phone .gravelist .card{margin-left:-50px}
+
+/* チュートリアル：灰色の覆いに光る穴、文字は上に薄い灰色の帯＋白の太字・明朝（2026-11-09 遼 案B）。
+   文字が光らせる場所と重なる時だけ下へ。tut-lift は手札の隣のカードが穴に重ならないよう、光らせるカードを覆いの上へ出す */
+.tut{position:absolute;inset:0;z-index:150;pointer-events:none}
+.tutorial .modal{z-index:160} /* 「やめる」の確認や設定は、チュートリアルの覆いより上に出す */
+.tut-hole{position:absolute;border-radius:10px;box-shadow:0 0 0 4000px rgba(40,38,34,.5),0 0 0 3px #fffc inset}
+.tut-hole.none{box-shadow:0 0 0 4000px rgba(40,38,34,.5)}
+.tut.idle .tut-hole{box-shadow:none}
+.tut-text{position:absolute;left:0;right:0;top:0;min-height:3em;padding:14px 80px;background:rgba(20,20,20,.45);color:#fff;
+  font:800 34px/1.5 "Hiragino Mincho ProN","Yu Mincho",serif;text-shadow:0 2px 4px #000c;text-align:center;
+  display:flex;align-items:center;justify-content:center;white-space:pre-line} /* 1行でも帯の上下の真ん中に出す */
+.tut-lift{z-index:151!important}
+#app.tutorial .prompt{display:none}
+.phone .tut-text{font-size:24px;padding:8px 40px}
+/* パック（CSSだけの簡易版。2026-11-10 遼：通常＝黄土色、レア＝緑）。上下のギザギザは封の印、斜めの光で袋らしく */
+.packrow{display:flex;gap:36px;justify-content:center;margin:20px 0}
+.pack{position:relative;width:160px;height:230px;border:none;border-radius:6px;padding:0;color:#fff;font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 18px #0006;
+  --pbg:linear-gradient(115deg,#fff0 30%,#fff5 45%,#fff0 60%),linear-gradient(160deg,var(--p1),var(--p2));background:var(--pbg)}
+.pack::before,.pack::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,#0003 0 4px,#fff2 4px 8px)}
+.pack::before{top:0;border-radius:6px 6px 0 0}.pack::after{bottom:0;border-radius:0 0 6px 6px}
+.pack.normal{--pbg:linear-gradient(160deg,#9a9a96,#6b6b68)}.pack.rare{--p1:#f2d27a;--p2:#a87a1e}.pack.starter{--p1:#5fbf7a;--p2:#1f6b3c} /* 通常＝光沢なしの灰、レア＝光沢ありの金（銅・銀・金の並びで迷わないように。2026-11-10 遼） */
+.pk-logo{font:bold 18px serif;letter-spacing:2px;background:#0003;padding:4px 10px;border-radius:4px}
+.pk-name{font-size:22px;font-weight:bold;text-shadow:0 2px 4px #0006}
+.pk-sub{font-size:13px;opacity:.9}
+.pack .cnt{right:-10px;top:-10px;font-size:20px}
+button.pack{cursor:pointer}button.pack:disabled{opacity:.35;cursor:default}
+@media (hover:hover){button.pack:hover:not(:disabled){transform:translateY(-6px);background:var(--pbg)}} /* ボタン共通の白い背景にしない */
+@media (hover:hover){.desk .card:hover .art{transform:none;box-shadow:none}} /* 1枚ずつ見せる所では拡大しない（上の文字に重なるため） */
+.pack.lit{outline:5px solid #36c;outline-offset:4px;animation:pulse 1.1s infinite alternate}
+.rarehit{min-height:34px;font-size:28px;font-weight:bold;color:#a87a1e}
+.rartag{font-size:24px;font-weight:bold;min-height:32px}.rartag.R{color:#c9971e}.rartag.U{color:#8d97a3}.rartag.C{color:#888}
+.card.rarR .art,.desk .card.rarR:hover .art{box-shadow:0 0 0 4px #e8c05a,0 0 28px #e8c05a}
+.card.rarU .art,.desk .card.rarU:hover .art{box-shadow:0 0 0 4px #aeb8c4,0 0 30px #fff,0 0 14px #aeb8c4}
+.phone .pack{width:112px;height:160px;gap:6px}.phone .pk-name{font-size:16px}.phone .pk-logo{font-size:13px}.phone .packrow{gap:22px;margin:8px 0}
+.phone .rarehit{font-size:20px;min-height:24px}.phone .rartag{font-size:18px;min-height:24px}
+h2.mid{text-align:center}
+/* 実験机（desk.js）・ショップ */
+.desk{display:grid;grid-template-columns:420px 1fr 420px;gap:20px;padding:20px;box-sizing:border-box;min-height:100vh;background:#cdb894}
+.deskcol{display:flex;flex-direction:column;align-items:center;gap:10px}
+.desk .itemrow{gap:12px;margin:0;flex-wrap:wrap}
+.desk .itemslot{width:110px;height:110px}
+.vialcase{background:#8a6a45;padding:10px;border-radius:8px}
+.paper{background:#fffaf0;border:1px solid #9a9488;padding:12px;min-height:120px;width:100%;box-sizing:border-box;white-space:pre-line;font-size:16px;line-height:1.6;box-shadow:2px 3px 0 #0002}
+.deskdeck{--cw:100px;max-width:680px}
+.deskdeck .card .name{display:flex;justify-content:center}.deskdeck .name .n{overflow:hidden;text-overflow:ellipsis;min-width:0}.deskdeck .name .tb{flex:none} /* 机のカード名「オオカミ/獣」：切れるのは名前の方だけ（2026-11-26 遼） */
+.terrs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.terr{position:relative;width:190px;height:220px;padding:0;border:2px solid #6b5a45;border-radius:10px;background:#efe6d4;cursor:pointer}
+.terr img:first-child{width:100%;height:100%;object-fit:contain}
+.terr .tname{position:absolute;top:4px;left:6px;font-size:13px;background:#fffaf0cc;padding:0 4px;border-radius:4px}
+.terr .sticker{position:absolute;left:50%;bottom:14%;width:46px;height:46px;transform:translateX(-50%)}
+.sheet{background:#f4ecd8;border:1px dashed #9a9488;border-radius:8px;padding:10px;min-height:90px;width:100%;box-sizing:border-box}
+.sheet .itemslot{width:80px;height:80px;border-radius:50%}
+button.itemslot.label{background:transparent;border:none}
+.deskfoot{grid-column:1/-1;align-items:center}
+.coin{font-weight:bold;font-size:18px;display:inline-flex;align-items:center;gap:4px}
+.coin img{width:1.6em;height:1.6em;border-radius:50%}
+.itemcand.sold{opacity:.45}
+.phone .desk{grid-template-columns:300px 1fr 300px;padding:10px;gap:10px}
+.phone .desk .itemslot{width:80px;height:80px}.phone .terr{width:140px;height:160px}.phone .deskdeck{--cw:80px}
+.itemslot.label img+.iname{display:none}
+/* 特殊適応の演出：暗転して裏返り、光って新しいカードになる（2026-11-13 遼） */
+.adapt .box{text-align:center;white-space:pre-line}
+.adaptcard{display:inline-block;width:var(--cw,150px);transition:transform .5s,filter .5s}
+.adaptcard.dark{transform:rotateY(90deg);filter:brightness(0)}
+.adaptcard.lit{animation:adaptlit 1.2s ease-out}
+@keyframes adaptlit{0%{transform:rotateY(90deg);filter:brightness(2.5);box-shadow:0 0 60px #fff6c0}60%{transform:rotateY(0);filter:brightness(1.6)}100%{filter:none;box-shadow:0 0 24px #f3e08a}}
+/* 戦闘画面のテラリウム置き場（元のレリック）：持っている数だけ並べる */
+.relic.has{border-style:solid;background:#efe6d4;flex-wrap:wrap;gap:4px;padding:4px;align-content:center}
+.rterr{position:relative;width:calc(50% - 4px);height:calc(50% - 4px)}
+.relic.has .rterr:only-child{width:100%;height:100%}
+.rterr img:first-child{width:100%;height:100%;object-fit:contain}
+.rterr .sticker{position:absolute;left:50%;bottom:10%;width:34%;transform:translateX(-50%)}
+/* テラリウムのラベルで付いた効果：絵の右上に緑の印（2026-11-13 遼） */
+.labfx{position:absolute;top:20%;right:6%;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+.labfx img{width:calc(var(--cw) * .2);aspect-ratio:1;border-radius:50%;background:#2a7d33;border:2px solid #9be89f;box-shadow:0 0 6px #3ccf4e}
+.labfx .labn{font-weight:bold;font-size:calc(var(--cw) * .11);color:#1f8a2c;background:#effbe9;border:2px solid #2f9a3a;border-radius:6px;padding:0 3px;text-align:center}
+/* 図鑑のアイテム系タブ：まだ出会っていないものは黒いシルエット（2026-11-13 遼） */
+.itemslot.unknown img{filter:brightness(0);opacity:.8}
+.itemslot.unknown{background:#e6e2d9!important}
+.zkthings{flex-wrap:wrap;justify-content:center}
+.zkwhere{max-width:640px;margin:0 auto 8px;font-size:14px;text-align:center}
+.coachquit{position:absolute;right:12px;top:12px;z-index:152;pointer-events:auto}
+.coach .tut-text{white-space:pre-line;text-align:center}
+.tutorial .tut.over{z-index:170} /* 特殊適応の窓（.modal）の上に、覆いと文字を出す */
+.tutsils{display:flex;gap:28px;justify-content:center}
+.tutsil{display:flex;flex-direction:column;align-items:center;width:250px;position:relative}
+.tutsil img,.tutsil .blank{width:200px;height:200px;object-fit:contain}
+.tutsil .q{position:absolute;top:60px;font-size:72px;font-weight:bold;color:#fff;text-shadow:0 0 8px #000}
+.tutsil b{font-size:28px;margin-top:8px}
+.tutsil p{margin:4px 0 0}
